@@ -28,7 +28,7 @@ func Test_AllServers_MarshalJSON(t *testing.T) {
 			allServers: &AllServers{
 				Version: 1,
 				ProviderToServers: map[string]Servers{
-					providers.Cyberghost: {
+					providers.Custom: {
 						Version:   1,
 						Timestamp: 1000,
 						Servers: []Server{
@@ -36,7 +36,7 @@ func Test_AllServers_MarshalJSON(t *testing.T) {
 							{Country: "B"},
 						},
 					},
-					providers.Privado: {
+					providers.Protonvpn: {
 						Version:   2,
 						Timestamp: 2000,
 						Servers: []Server{
@@ -47,8 +47,8 @@ func Test_AllServers_MarshalJSON(t *testing.T) {
 				},
 			},
 			dataString: `{"version":1,` +
-				`"cyberghost":{"version":1,"timestamp":1000,"servers":[{"country":"A"},{"country":"B"}]},` +
-				`"privado":{"version":2,"timestamp":2000,"servers":[{"city":"C"},{"city":"D"}]}}`,
+				`"custom":{"version":1,"timestamp":1000,"servers":[{"country":"A"},{"country":"B"}]},` +
+				`"protonvpn":{"version":2,"timestamp":2000,"servers":[{"city":"C"},{"city":"D"}]}}`,
 		},
 	}
 
@@ -94,22 +94,14 @@ func Test_AllServers_UnmarshalJSON(t *testing.T) {
 			dataString: "{}",
 			allServers: AllServers{},
 		},
-		"two known providers": {
+		"one_known_and_one_unknown_provider": {
 			dataString: `{"version":1,` +
 				`"cyberghost":{"version":1,"timestamp":1000,"servers":[{"country":"A"},{"country":"B"}]},` +
-				`"privado":{"version":2,"timestamp":2000,"servers":[{"city":"C"},{"city":"D"}]}}`,
+				`"protonvpn":{"version":2,"timestamp":2000,"servers":[{"city":"C"},{"city":"D"}]}}`,
 			allServers: AllServers{
 				Version: 1,
 				ProviderToServers: map[string]Servers{
-					providers.Cyberghost: {
-						Version:   1,
-						Timestamp: 1000,
-						Servers: []Server{
-							{Country: "A"},
-							{Country: "B"},
-						},
-					},
-					providers.Privado: {
+					providers.Protonvpn: {
 						Version:   2,
 						Timestamp: 2000,
 						Servers: []Server{
@@ -147,15 +139,7 @@ func Test_AllServers_JSON_Marshal_Unmarshal(t *testing.T) {
 	allServers := &AllServers{
 		Version: 1,
 		ProviderToServers: map[string]Servers{
-			providers.Cyberghost: {
-				Version:   1,
-				Timestamp: 1000,
-				Servers: []Server{
-					{Country: "A"},
-					{Country: "B"},
-				},
-			},
-			providers.Privado: {
+			providers.Protonvpn: {
 				Version:   2,
 				Timestamp: 2000,
 				Servers: []Server{

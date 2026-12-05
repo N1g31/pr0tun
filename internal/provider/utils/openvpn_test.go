@@ -7,7 +7,6 @@ import (
 	"github.com/qdm12/gluetun/internal/configuration/settings"
 	"github.com/qdm12/gluetun/internal/constants"
 	"github.com/qdm12/gluetun/internal/constants/openvpn"
-	"github.com/qdm12/gluetun/internal/constants/providers"
 	"github.com/qdm12/gluetun/internal/models"
 	"github.com/stretchr/testify/assert"
 )
@@ -43,7 +42,7 @@ func Test_OpenVPNConfig(t *testing.T) {
 			openvpnSettings := settings.OpenVPN{
 				Version:     testCase.version,
 				ProcessUser: "nobody",
-			}.WithDefaults(providers.Custom)
+			}.WithDefaults()
 			connection := models.Connection{
 				IP:       netip.AddrFrom4([4]byte{1, 2, 3, 4}),
 				Port:     1194,

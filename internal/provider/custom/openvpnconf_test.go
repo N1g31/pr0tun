@@ -7,7 +7,6 @@ import (
 	"github.com/qdm12/gluetun/internal/configuration/settings"
 	"github.com/qdm12/gluetun/internal/constants"
 	"github.com/qdm12/gluetun/internal/constants/openvpn"
-	"github.com/qdm12/gluetun/internal/constants/providers"
 	"github.com/qdm12/gluetun/internal/models"
 	"github.com/stretchr/testify/assert"
 )
@@ -45,7 +44,7 @@ func Test_modifyConfig(t *testing.T) {
 				ProcessUser: "procuser",
 				Interface:   "tun3",
 				Verbosity:   intPtr(0),
-			}.WithDefaults(providers.Custom),
+			}.WithDefaults(),
 			connection: models.Connection{
 				IP:       netip.AddrFrom4([4]byte{1, 2, 3, 4}),
 				Port:     1194,
@@ -84,7 +83,7 @@ func Test_modifyConfig(t *testing.T) {
 			settings: settings.OpenVPN{
 				Version:     openvpn.Openvpn25,
 				ProcessUser: "procuser",
-			}.WithDefaults(providers.Custom),
+			}.WithDefaults(),
 			connection: models.Connection{
 				IP:       netip.AddrFrom4([4]byte{1, 2, 3, 4}),
 				Port:     1194,

@@ -294,9 +294,9 @@ func uint32RangeToString(value *[2]uint32) string {
 	return fmt.Sprintf("%d-%d", minimum, maximum)
 }
 
-func (a AmneziaWg) validate(vpnProvider string, ipv6Supported bool) error {
+func (a AmneziaWg) validate(ipv6Supported bool) error {
 	const amneziaWG = true
-	err := a.Wireguard.validate(vpnProvider, ipv6Supported, amneziaWG)
+	err := a.Wireguard.validate(ipv6Supported, amneziaWG)
 	if err != nil {
 		return fmt.Errorf("wireguard settings: %w", err)
 	}

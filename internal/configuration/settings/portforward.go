@@ -1,7 +1,6 @@
 package settings
 
 import (
-	"errors"
 	"fmt"
 	"path/filepath"
 	"slices"
@@ -46,13 +45,8 @@ type PortForwarding struct {
 	// the corresponding listening port.
 	ListeningPorts []uint16 `json:"listening_port"`
 	// PortsCount is the number of ports to forward. It is optional for ProtonVPN
-	// and be between 1 and 5. For other providers, it must be set to 1 if port
-	// forwarding is enabled.
+	// and be between 1 and 5.
 	PortsCount uint16 `json:"ports_count"`
-	// Username is only used for Private Internet Access port forwarding.
-	Username string `json:"username"`
-	// Password is only used for Private Internet Access port forwarding.
-	Password string `json:"password"`
 }
 
 func (p PortForwarding) Validate(vpnProvider string) (err error) {
@@ -65,12 +59,7 @@ func (p PortForwarding) Validate(vpnProvider string) (err error) {
 	if *p.Provider != "" {
 		providerSelected = *p.Provider
 	}
-	validProviders := []string{
-		providers.PrivateInternetAccess,
-		providers.Privatevpn,
-		providers.Protonvpn,
-	}
-	if err = validate.IsOneOf(providerSelected, validProviders...); err != nil {
+	if err = validate.IsOneOf(providerSelected, providers.Protonvpn); err != nil {
 		return fmt.Errorf("port forwarding cannot be enabled: %w", err)
 	}
 
@@ -82,27 +71,9 @@ func (p PortForwarding) Validate(vpnProvider string) (err error) {
 		}
 	}
 
-	switch providerSelected {
-	case providers.PrivateInternetAccess:
-		const maxPortsCount = 1
-		switch {
-		case p.PortsCount > maxPortsCount:
-			return fmt.Errorf("ports count too high: %d > %d", p.PortsCount, maxPortsCount)
-		case p.Username == "":
-			return errors.New("port forwarding username is empty")
-		case p.Password == "":
-			return errors.New("port forwarding password is empty")
-		}
-	case providers.Protonvpn:
-		const maxPortsCount = 5
-		if p.PortsCount > maxPortsCount {
-			return fmt.Errorf("ports count too high: %d > %d", p.PortsCount, maxPortsCount)
-		}
-	default:
-		const maxPortsCount = 1
-		if p.PortsCount > maxPortsCount {
-			return fmt.Errorf("ports count too high: %d > %d", p.PortsCount, maxPortsCount)
-		}
+	const maxPortsCount = 5
+	if p.PortsCount > maxPortsCount {
+		return fmt.Errorf("ports count too high: %d > %d", p.PortsCount, maxPortsCount)
 	}
 
 	if !slices.Equal(p.ListeningPorts, []uint16{0}) {
@@ -126,8 +97,6 @@ func (p *PortForwarding) Copy() (copied PortForwarding) {
 		UpCommand:      gosettings.CopyPointer(p.UpCommand),
 		DownCommand:    gosettings.CopyPointer(p.DownCommand),
 		ListeningPorts: gosettings.CopySlice(p.ListeningPorts),
-		Username:       p.Username,
-		Password:       p.Password,
 	}
 }
 
@@ -138,8 +107,6 @@ func (p *PortForwarding) OverrideWith(other PortForwarding) {
 	p.UpCommand = gosettings.OverrideWithPointer(p.UpCommand, other.UpCommand)
 	p.DownCommand = gosettings.OverrideWithPointer(p.DownCommand, other.DownCommand)
 	p.ListeningPorts = gosettings.OverrideWithSlice(p.ListeningPorts, other.ListeningPorts)
-	p.Username = gosettings.OverrideWithComparable(p.Username, other.Username)
-	p.Password = gosettings.OverrideWithComparable(p.Password, other.Password)
 }
 
 func (p *PortForwarding) setDefaults() {
@@ -191,12 +158,6 @@ func (p PortForwarding) toLinesNode() (node *gotree.Node) {
 		node.Appendf("Forwarded port down command: %s", *p.DownCommand)
 	}
 
-	if p.Username != "" {
-		credentialsNode := node.Appendf("Credentials:")
-		credentialsNode.Appendf("Username: %s", p.Username)
-		credentialsNode.Appendf("Password: %s", gosettings.ObfuscateKey(p.Password))
-	}
-
 	return node
 }
 
@@ -234,22 +195,6 @@ func (p *PortForwarding) read(r *reader.Reader) (err error) {
 	p.PortsCount, err = r.Uint16("VPN_PORT_FORWARDING_PORTS_COUNT")
 	if err != nil {
 		return err
-	}
-
-	usernameKeys := []string{"VPN_PORT_FORWARDING_USERNAME", "OPENVPN_USER", "USER"}
-	for _, key := range usernameKeys {
-		p.Username = r.String(key, reader.ForceLowercase(false))
-		if p.Username != "" {
-			break
-		}
-	}
-
-	passwordKeys := []string{"VPN_PORT_FORWARDING_PASSWORD", "OPENVPN_PASSWORD", "PASSWORD"}
-	for _, key := range passwordKeys {
-		p.Password = r.String(key, reader.ForceLowercase(false))
-		if p.Password != "" {
-			break
-		}
 	}
 
 	return nil

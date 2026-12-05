@@ -58,27 +58,27 @@ func Test_extractServersFromBytes(t *testing.T) {
 			errMessage: "decoding servers: invalid character 'g' looking for beginning of value",
 		},
 		"bad provider JSON": {
-			b:                 []byte(`{"cyberghost": "garbage"}`),
+			b:                 []byte(`{"protonvpn": "garbage"}`),
 			hardcodedVersions: populateProviderToVersion(map[string]uint16{}),
 			makeLogger:        func(_ *gomock.Controller) *MockLogger { return nil },
-			errMessage: "decoding servers version for provider Cyberghost: " +
+			errMessage: "decoding servers version for provider Protonvpn: " +
 				"json: cannot unmarshal string into Go value of type struct { Version uint16 \"json:\\\"version\\\"\"; " +
 				"Timestamp uint64 \"json:\\\"timestamp\\\"\"; " +
 				"Filepath string \"json:\\\"filepath\\\"\" }",
 		},
 		"bad servers array JSON": {
-			b: []byte(`{"cyberghost": {"version": 1, "servers": "garbage"}}`),
+			b: []byte(`{"protonvpn": {"version": 1, "servers": "garbage"}}`),
 			hardcodedVersions: populateProviderToVersion(map[string]uint16{
-				providers.Cyberghost: 1,
+				providers.Protonvpn: 1,
 			}),
 			makeLogger: func(_ *gomock.Controller) *MockLogger { return nil },
-			errMessage: "decoding servers for provider Cyberghost: " +
+			errMessage: "decoding servers for provider Protonvpn: " +
 				"json: cannot unmarshal string into Go struct field Servers.servers of type []models.Server",
 		},
 		"absent provider keys": {
 			b: []byte(`{}`),
 			hardcodedVersions: populateProviderToVersion(map[string]uint16{
-				providers.Cyberghost: 1,
+				providers.Protonvpn: 1,
 			}),
 			makeLogger: func(_ *gomock.Controller) *MockLogger { return nil },
 			persisted: models.AllServers{
@@ -87,28 +87,28 @@ func Test_extractServersFromBytes(t *testing.T) {
 		},
 		"same versions": {
 			b: []byte(`{
-					"cyberghost": {"version": 1, "timestamp": 0}
+					"protonvpn": {"version": 1, "timestamp": 0}
 				}`),
 			hardcodedVersions: populateProviderToVersion(map[string]uint16{
-				providers.Cyberghost: 1,
+				providers.Protonvpn: 1,
 			}),
 			makeLogger: func(_ *gomock.Controller) *MockLogger { return nil },
 			persisted: models.AllServers{
 				ProviderToServers: map[string]models.Servers{
-					providers.Cyberghost: {Version: 1},
+					providers.Protonvpn: {Version: 1},
 				},
 			},
 		},
 		"different versions": {
 			b: []byte(`{
-				"cyberghost": {"version": 1, "timestamp": 1}
+				"protonvpn": {"version": 1, "timestamp": 1}
 			}`),
 			hardcodedVersions: populateProviderToVersion(map[string]uint16{
-				providers.Cyberghost: 2,
+				providers.Protonvpn: 2,
 			}),
 			makeLogger: func(ctrl *gomock.Controller) *MockLogger {
 				logger := NewMockLogger(ctrl)
-				logger.EXPECT().Info("Cyberghost servers discarded because " +
+				logger.EXPECT().Info("Protonvpn servers discarded because " +
 					"they have version 1 and hardcoded servers have version 2")
 				return logger
 			},
@@ -118,14 +118,14 @@ func Test_extractServersFromBytes(t *testing.T) {
 		},
 		"preferred_different_versions": {
 			b: []byte(`{
-				"cyberghost": {"version": 1, "timestamp": 1, "preferred": true}
+				"protonvpn": {"version": 1, "timestamp": 1, "preferred": true}
 			}`),
 			hardcodedVersions: populateProviderToVersion(map[string]uint16{
-				providers.Cyberghost: 2,
+				providers.Protonvpn: 2,
 			}),
 			makeLogger: func(ctrl *gomock.Controller) *MockLogger {
 				logger := NewMockLogger(ctrl)
-				logger.EXPECT().Warn("Cyberghost preferred servers discarded because " +
+				logger.EXPECT().Warn("Protonvpn preferred servers discarded because " +
 					"they have version 1 and hardcoded servers have version 2")
 				return logger
 			},
@@ -163,14 +163,11 @@ func Test_extractServersFromBytes(t *testing.T) {
 		s := &Storage{}
 
 		allProviders := providers.All()
-		require.GreaterOrEqual(t, len(allProviders), 2)
+		require.NotEmpty(t, allProviders)
 
 		b := []byte(`{}`)
-		hardcodedVersions := map[string]uint16{
-			allProviders[0]: 1,
-			// Missing provider allProviders[1]
-		}
-		expectedPanicValue := fmt.Sprintf("provider %s not found in hardcoded servers map", allProviders[1])
+		hardcodedVersions := map[string]uint16{}
+		expectedPanicValue := fmt.Sprintf("provider %s not found in hardcoded servers map", allProviders[0])
 		assert.PanicsWithValue(t, expectedPanicValue, func() {
 			_, _ = s.extractServersFromBytes(b, hardcodedVersions)
 		})

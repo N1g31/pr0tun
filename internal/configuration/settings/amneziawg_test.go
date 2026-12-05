@@ -77,7 +77,7 @@ func Test_AmneziaWg_validate(t *testing.T) {
 
 			settings := testCase.makeSettings()
 
-			err := settings.validate("custom", true)
+			err := settings.validate(true)
 
 			if testCase.errMessage != "" {
 				assert.ErrorContains(t, err, testCase.errMessage)

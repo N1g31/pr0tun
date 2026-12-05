@@ -5,8 +5,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings/helpers"
-	"github.com/qdm12/gluetun/internal/configuration/settings/validation"
 	"github.com/qdm12/gluetun/internal/constants/providers"
 	"github.com/qdm12/gluetun/internal/constants/vpn"
 	"github.com/qdm12/gluetun/internal/models"
@@ -45,24 +43,22 @@ type ServerSelection struct {
 	// Hostnames is the list of hostnames to filter VPN servers with.
 	Hostnames []string `json:"hostnames"`
 	// OwnedOnly is true if VPN provider servers that are not owned
-	// should be filtered. This is used with Mullvad.
+	// should be filtered.
 	OwnedOnly *bool `json:"owned_only"`
 	// FreeOnly is true if VPN servers that are not free should
-	// be filtered. This is used with ProtonVPN and VPN Unlimited.
+	// be filtered. This is used with ProtonVPN.
 	FreeOnly *bool `json:"free_only"`
 	// PremiumOnly is true if VPN servers that are not premium should
-	// be filtered. This is used with VPN Secure.
-	// TODO extend to providers using FreeOnly.
+	// be filtered.
 	PremiumOnly *bool `json:"premium_only"`
 	// StreamOnly is true if VPN servers not for streaming should
-	// be filtered. This is used with ProtonVPN and VPNUnlimited.
+	// be filtered. This is used with ProtonVPN.
 	StreamOnly *bool `json:"stream_only"`
 	// MultiHopOnly is true if VPN servers that are not multihop
-	// should be filtered. This is used with Surfshark.
+	// should be filtered.
 	MultiHopOnly *bool `json:"multi_hop_only"`
 	// PortForwardOnly is true if VPN servers that don't support
-	// port forwarding should be filtered. This is used with PIA
-	// and ProtonVPN.
+	// port forwarding should be filtered. This is used with ProtonVPN.
 	PortForwardOnly *bool `json:"port_forward_only"`
 	// SecureCoreOnly is true if VPN servers without secure core should
 	// be filtered. This is used with ProtonVPN.
@@ -92,18 +88,7 @@ func (ss *ServerSelection) validate(vpnServiceProvider string,
 		return fmt.Errorf("the selection mode specified is not valid: %w", err)
 	}
 
-	filterChoices, err := getLocationFilterChoices(vpnServiceProvider, ss, filterChoicesGetter, warner)
-	if err != nil {
-		return err // already wrapped error
-	}
-
-	// Retro-compatibility
-	switch vpnServiceProvider {
-	case providers.Nordvpn:
-		*ss = nordvpnRetroRegion(*ss, filterChoices.Regions, filterChoices.Countries)
-	case providers.Surfshark:
-		*ss = surfsharkRetroRegion(*ss)
-	}
+	filterChoices := filterChoicesGetter.GetFilterChoices(vpnServiceProvider)
 
 	err = validateServerFilters(*ss, filterChoices, vpnServiceProvider, warner)
 	if err != nil {
@@ -133,28 +118,6 @@ func (ss *ServerSelection) validate(vpnServiceProvider string,
 	}
 
 	return nil
-}
-
-func getLocationFilterChoices(vpnServiceProvider string,
-	ss *ServerSelection, filterChoicesGetter FilterChoicesGetter, warner Warner) (
-	filterChoices models.FilterChoices, err error,
-) {
-	filterChoices = filterChoicesGetter.GetFilterChoices(vpnServiceProvider)
-
-	if vpnServiceProvider == providers.Surfshark {
-		// // Retro compatibility
-		// TODO v4 remove
-		newAndRetroRegions := append(filterChoices.Regions, validation.SurfsharkRetroLocChoices()...) //nolint:gocritic
-		err := atLeastOneIsOneOfCaseInsensitive(ss.Regions, newAndRetroRegions, warner)
-		if err != nil {
-			// Only return error comparing with newer regions, we don't want to confuse the user
-			// with the retro regions in the error message.
-			err = atLeastOneIsOneOfCaseInsensitive(ss.Regions, filterChoices.Regions, warner)
-			return models.FilterChoices{}, fmt.Errorf("the region specified is not valid: %w", err)
-		}
-	}
-
-	return filterChoices, nil
 }
 
 // validateServerFilters validates filters against the choices given as arguments.
@@ -191,9 +154,8 @@ func validateServerFilters(settings ServerSelection, filterChoices models.Filter
 		switch len(settings.Names) {
 		case 0:
 		case 1:
-			// Allow a single name to be specified for the custom provider in case
-			// the user wants to use VPN server side port forwarding with PIA
-			// which requires a server name for TLS verification.
+			// Allow a single name to be specified for the custom provider
+			// to be used as the connection server name.
 			filterChoices.Names = settings.Names
 		default:
 			return fmt.Errorf("name is not valid: "+
@@ -253,14 +215,10 @@ func atLeastOneIsOneOfCaseInsensitive(values, choices []string,
 
 func validateSubscriptionTierFilters(settings ServerSelection, vpnServiceProvider string) error {
 	switch {
-	case *settings.FreeOnly &&
-		!helpers.IsOneOf(vpnServiceProvider, providers.Protonvpn, providers.VPNUnlimited):
+	case *settings.FreeOnly && vpnServiceProvider != providers.Protonvpn:
 		return errors.New("free only filter is not supported")
-	case *settings.PremiumOnly &&
-		!helpers.IsOneOf(vpnServiceProvider, providers.VPNSecure):
+	case *settings.PremiumOnly:
 		return errors.New("premium only filter is not supported")
-	case *settings.FreeOnly && *settings.PremiumOnly:
-		return errors.New("free only and premium only filters are both set")
 	default:
 		return nil
 	}
@@ -268,22 +226,15 @@ func validateSubscriptionTierFilters(settings ServerSelection, vpnServiceProvide
 
 func validateFeatureFilters(settings ServerSelection, vpnServiceProvider string) error {
 	switch {
-	case *settings.OwnedOnly && vpnServiceProvider != providers.Mullvad:
+	case *settings.OwnedOnly:
 		return errors.New("owned only filter is not supported")
 	case vpnServiceProvider == providers.Protonvpn && *settings.FreeOnly && *settings.PortForwardOnly:
 		return errors.New("port forwarding only filter is not supported: together with free only filter")
-	case *settings.StreamOnly &&
-		!helpers.IsOneOf(vpnServiceProvider, providers.Protonvpn, providers.VPNUnlimited):
+	case *settings.StreamOnly && vpnServiceProvider != providers.Protonvpn:
 		return errors.New("stream only filter is not supported")
-	case *settings.MultiHopOnly && vpnServiceProvider != providers.Surfshark:
+	case *settings.MultiHopOnly:
 		return errors.New("multi hop only filter is not supported")
-	// PureVPN servers advertise port forwarding, but gluetun does not negotiate
-	// the forwarded port with them: it has to be enabled outside of gluetun,
-	// for example on the PureVPN website. The filter only keeps servers which
-	// support port forwarding.
-	case *settings.PortForwardOnly &&
-		!helpers.IsOneOf(vpnServiceProvider,
-			providers.PrivateInternetAccess, providers.Protonvpn, providers.Purevpn):
+	case *settings.PortForwardOnly && vpnServiceProvider != providers.Protonvpn:
 		return errors.New("port forwarding only filter is not supported")
 	case *settings.SecureCoreOnly && vpnServiceProvider != providers.Protonvpn:
 		return errors.New("secure core only filter is not supported")
@@ -352,8 +303,7 @@ func (ss *ServerSelection) setDefaults(vpnProvider string, portForwardingEnabled
 	ss.SecureCoreOnly = gosettings.DefaultPointer(ss.SecureCoreOnly, false)
 	ss.TorOnly = gosettings.DefaultPointer(ss.TorOnly, false)
 	ss.MultiHopOnly = gosettings.DefaultPointer(ss.MultiHopOnly, false)
-	defaultPortForwardOnly := portForwardingEnabled &&
-		helpers.IsOneOf(vpnProvider, providers.PrivateInternetAccess, providers.Protonvpn)
+	defaultPortForwardOnly := portForwardingEnabled && vpnProvider == providers.Protonvpn
 	ss.PortForwardOnly = gosettings.DefaultPointer(ss.PortForwardOnly, defaultPortForwardOnly)
 	ss.OpenVPN.setDefaults()
 	ss.Wireguard.setDefaults()
@@ -452,17 +402,11 @@ func (ss ServerSelection) WithDefaults(provider string) ServerSelection {
 	return ss
 }
 
-func (ss *ServerSelection) read(r *reader.Reader,
-	vpnProvider, vpnType string,
-) (err error) {
+func (ss *ServerSelection) read(r *reader.Reader, vpnType string) (err error) {
 	ss.VPN = vpnType
 	ss.Mode = r.String("SERVER_SELECTION_MODE")
 
-	countriesRetroKeys := []string{"COUNTRY"}
-	if vpnProvider == providers.Cyberghost {
-		countriesRetroKeys = append(countriesRetroKeys, "REGION")
-	}
-	ss.Countries = r.CSV("SERVER_COUNTRIES", reader.RetroKeys(countriesRetroKeys...))
+	ss.Countries = r.CSV("SERVER_COUNTRIES", reader.RetroKeys("COUNTRY"))
 
 	ss.Regions = r.CSV("SERVER_REGIONS", reader.RetroKeys("REGION"))
 	ss.Cities = r.CSV("SERVER_CITIES", reader.RetroKeys("CITY"))
@@ -475,31 +419,28 @@ func (ss *ServerSelection) read(r *reader.Reader,
 		return err
 	}
 
-	// Mullvad only
 	ss.OwnedOnly, err = r.BoolPtr("OWNED_ONLY", reader.RetroKeys("OWNED"))
 	if err != nil {
 		return err
 	}
 
-	// VPNUnlimited and ProtonVPN only
+	// ProtonVPN only
 	ss.FreeOnly, err = r.BoolPtr("FREE_ONLY")
 	if err != nil {
 		return err
 	}
 
-	// VPNSecure only
 	ss.PremiumOnly, err = r.BoolPtr("PREMIUM_ONLY")
 	if err != nil {
 		return err
 	}
 
-	// Surfshark only
 	ss.MultiHopOnly, err = r.BoolPtr("MULTIHOP_ONLY")
 	if err != nil {
 		return err
 	}
 
-	// VPNUnlimited and ProtonVPN only
+	// ProtonVPN only
 	ss.StreamOnly, err = r.BoolPtr("STREAM_ONLY")
 	if err != nil {
 		return err
@@ -517,7 +458,7 @@ func (ss *ServerSelection) read(r *reader.Reader,
 		return err
 	}
 
-	// PIA and ProtonVPN only
+	// ProtonVPN only
 	ss.PortForwardOnly, err = r.BoolPtr("PORT_FORWARD_ONLY")
 	if err != nil {
 		return err

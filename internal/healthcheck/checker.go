@@ -207,8 +207,6 @@ func (c *Checker) fullPeriodicCheck(ctx context.Context) error {
 }
 
 func tcpTLSCheck(ctx context.Context, dialer *net.Dialer, targetAddress string) error {
-	// TODO use mullvad API if current provider is Mullvad
-
 	address, err := makeAddressToDial(targetAddress)
 	if err != nil {
 		return err

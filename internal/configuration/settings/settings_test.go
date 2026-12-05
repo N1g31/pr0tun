@@ -23,7 +23,7 @@ func Test_Settings_String(t *testing.T) {
 			s: `Settings summary:
 ├── VPN settings:
 |   ├── VPN provider settings:
-|   |   ├── Name: private internet access
+|   |   ├── Name: protonvpn
 |   |   └── Server selection settings:
 |   |       ├── VPN type: openvpn
 |   |       ├── Selection mode: random

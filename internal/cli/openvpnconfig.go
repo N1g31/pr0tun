@@ -6,13 +6,11 @@ import (
 	"net/http"
 	"net/netip"
 	"strings"
-	"time"
 
 	"github.com/qdm12/gluetun/internal/configuration/settings"
 	"github.com/qdm12/gluetun/internal/netlink"
 	"github.com/qdm12/gluetun/internal/openvpn/extract"
 	"github.com/qdm12/gluetun/internal/provider"
-	"github.com/qdm12/gluetun/internal/restrictednet"
 	"github.com/qdm12/gluetun/internal/updater/resolver"
 	"github.com/qdm12/gosettings/reader"
 )
@@ -65,16 +63,12 @@ func (c *CLI) OpenvpnConfig(ctx context.Context, logger OpenvpnConfigLogger,
 	}
 
 	// Unused by this CLI command
-	unzipper := Unzipper(nil)
 	client := (*http.Client)(nil)
 	warner := Warner(nil)
-	parallelResolver := ParallelResolver(nil)
 	openvpnFileExtractor := extract.New()
 
-	const allowAPIWithoutVPN = false
-	providers := provider.NewProviders(storage, time.Now, warner, client,
-		unzipper, parallelResolver, openvpnFileExtractor, allSettings.Updater,
-		(*restrictednet.Client)(nil), allowAPIWithoutVPN)
+	providers := provider.NewProviders(storage, warner, client,
+		openvpnFileExtractor, allSettings.Updater)
 	providerConf := providers.Get(allSettings.VPN.Provider.Name)
 	connection, err := providerConf.GetConnection(ctx,
 		allSettings.VPN.Provider.ServerSelection, ipv6SupportLevel == netlink.IPv6Internet,

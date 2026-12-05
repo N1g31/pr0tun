@@ -39,7 +39,7 @@ func Test_ServerSelection_setDefaults_mode(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
-			testCase.initial.setDefaults(providers.Mullvad, false)
+			testCase.initial.setDefaults(providers.Protonvpn, false)
 
 			assert.Equal(t, testCase.expected, testCase.initial.Mode)
 		})
@@ -74,10 +74,10 @@ func Test_ServerSelection_validate_mode(t *testing.T) {
 			ctrl := gomock.NewController(t)
 			warner := NewMockWarner(ctrl)
 
-			ss := ServerSelection{}.WithDefaults(providers.Mullvad)
+			ss := ServerSelection{}.WithDefaults(providers.Protonvpn)
 			ss.Mode = testCase.mode
 
-			err := ss.validate(providers.Mullvad, noopFilterChoicesGetter{}, warner)
+			err := ss.validate(providers.Protonvpn, noopFilterChoicesGetter{}, warner)
 
 			if testCase.errMessage != "" {
 				assert.ErrorContains(t, err, testCase.errMessage)
@@ -96,19 +96,15 @@ func Test_validateFeatureFilters(t *testing.T) {
 		portForwardOnly bool
 		errMessage      string
 	}{
-		"purevpn_port_forward_only": {
-			provider:        providers.Purevpn,
+		"protonvpn_port_forward_only": {
+			provider:        providers.Protonvpn,
 			portForwardOnly: true,
 		},
-		"purevpn_no_port_forward_only": {
-			provider: providers.Purevpn,
+		"protonvpn_no_port_forward_only": {
+			provider: providers.Protonvpn,
 		},
-		"private_internet_access_port_forward_only": {
-			provider:        providers.PrivateInternetAccess,
-			portForwardOnly: true,
-		},
-		"mullvad_port_forward_only": {
-			provider:        providers.Mullvad,
+		"custom_port_forward_only": {
+			provider:        providers.Custom,
 			portForwardOnly: true,
 			errMessage:      "port forwarding only filter is not supported",
 		},

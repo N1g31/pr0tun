@@ -13,15 +13,14 @@ type Connection struct {
 	Port uint16 `json:"port"`
 	// Protocol can be "tcp" or "udp".
 	Protocol string `json:"protocol"`
-	// Hostname is used for IPVanish, IVPN, Privado
-	// and Windscribe for TLS verification.
+	// Hostname is the VPN server hostname.
 	Hostname string `json:"hostname"`
 	// PubKey is the public key of the VPN server,
 	// used only for Wireguard.
 	PubKey string `json:"pubkey"`
-	// ServerName is used for PIA for port forwarding
+	// ServerName is the VPN server name, if any.
 	ServerName string `json:"server_name,omitempty"`
-	// PortForward is used for PIA and ProtonVPN for port forwarding
+	// PortForward is used for ProtonVPN port forwarding.
 	PortForward bool `json:"port_forward"`
 }
 

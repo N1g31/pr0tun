@@ -15,13 +15,10 @@ type Settings struct {
 	Filepath       string
 	UpCommand      string
 	DownCommand    string
-	Interface      string // needed for PIA, PrivateVPN and ProtonVPN, tun0 for example
-	ServerName     string // needed for PIA
-	CanPortForward bool   // needed for PIA
+	Interface      string // tun0 for example
+	CanPortForward bool
 	ListeningPorts []uint16
 	PortsCount     uint16
-	Username       string // needed for PIA
-	Password       string // needed for PIA
 }
 
 func (s Settings) Copy() (copied Settings) {
@@ -31,12 +28,9 @@ func (s Settings) Copy() (copied Settings) {
 	copied.UpCommand = s.UpCommand
 	copied.DownCommand = s.DownCommand
 	copied.Interface = s.Interface
-	copied.ServerName = s.ServerName
 	copied.CanPortForward = s.CanPortForward
 	copied.ListeningPorts = gosettings.CopySlice(s.ListeningPorts)
 	copied.PortsCount = s.PortsCount
-	copied.Username = s.Username
-	copied.Password = s.Password
 	return copied
 }
 
@@ -47,12 +41,9 @@ func (s *Settings) OverrideWith(update Settings) {
 	s.UpCommand = gosettings.OverrideWithComparable(s.UpCommand, update.UpCommand)
 	s.DownCommand = gosettings.OverrideWithComparable(s.DownCommand, update.DownCommand)
 	s.Interface = gosettings.OverrideWithComparable(s.Interface, update.Interface)
-	s.ServerName = gosettings.OverrideWithComparable(s.ServerName, update.ServerName)
 	s.CanPortForward = gosettings.OverrideWithComparable(s.CanPortForward, update.CanPortForward)
 	s.ListeningPorts = gosettings.OverrideWithSlice(s.ListeningPorts, update.ListeningPorts)
 	s.PortsCount = gosettings.OverrideWithComparable(s.PortsCount, update.PortsCount)
-	s.Username = gosettings.OverrideWithComparable(s.Username, update.Username)
-	s.Password = gosettings.OverrideWithComparable(s.Password, update.Password)
 }
 
 func (s *Settings) Validate(forStartup bool) (err error) {
@@ -78,15 +69,6 @@ func (s *Settings) Validate(forStartup bool) (err error) {
 	}
 
 	switch s.PortForwarder.Name() {
-	case providers.PrivateInternetAccess:
-		switch {
-		case s.ServerName == "":
-			return errors.New("server name not set")
-		case s.Username == "":
-			return errors.New("username not set")
-		case s.Password == "":
-			return errors.New("password not set")
-		}
 	case providers.Protonvpn:
 		const maxPortsCount = 5
 		if s.PortsCount > maxPortsCount {

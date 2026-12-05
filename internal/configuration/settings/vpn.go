@@ -32,7 +32,6 @@ type VPN struct {
 
 // Validate validates VPN settings, using the filter choices getter (aka servers data storage),
 // and if IPv6 is supported or not.
-// TODO v4 remove pointer for receiver (because of Surfshark).
 func (v *VPN) Validate(filterChoicesGetter FilterChoicesGetter, ipv6Supported bool, warner Warner) (err error) {
 	// Validate Type
 	validVPNTypes := []string{vpn.AmneziaWg, vpn.OpenVPN, vpn.Wireguard}
@@ -47,7 +46,7 @@ func (v *VPN) Validate(filterChoicesGetter FilterChoicesGetter, ipv6Supported bo
 
 	switch v.Type {
 	case vpn.AmneziaWg:
-		err = v.AmneziaWg.validate(v.Provider.Name, ipv6Supported)
+		err = v.AmneziaWg.validate(ipv6Supported)
 		if err != nil {
 			return fmt.Errorf("AmneziaWG settings: %w", err)
 		}
@@ -58,7 +57,7 @@ func (v *VPN) Validate(filterChoicesGetter FilterChoicesGetter, ipv6Supported bo
 		}
 	case vpn.Wireguard:
 		const amneziawg = false
-		err := v.Wireguard.validate(v.Provider.Name, ipv6Supported, amneziawg)
+		err := v.Wireguard.validate(ipv6Supported, amneziawg)
 		if err != nil {
 			return fmt.Errorf("Wireguard settings: %w", err)
 		}
@@ -100,7 +99,7 @@ func (v *VPN) setDefaults() {
 	v.Type = gosettings.DefaultComparable(v.Type, vpn.OpenVPN)
 	v.Provider.setDefaults()
 	v.AmneziaWg.setDefaults(v.Provider.Name)
-	v.OpenVPN.setDefaults(v.Provider.Name)
+	v.OpenVPN.setDefaults()
 	v.Wireguard.setDefaults(v.Provider.Name)
 	v.PMTUD.setDefaults()
 	v.UpCommand = gosettings.DefaultPointer(v.UpCommand, "")

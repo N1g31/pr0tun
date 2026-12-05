@@ -63,12 +63,9 @@ func (l *Loop) Run(ctx context.Context, done chan<- struct{}) {
 				tcpAddrs:  settings.PMTUD.TCPAddresses,
 			},
 			serverIP:       connection.IP,
-			serverName:     connection.ServerName,
 			canPortForward: connection.PortForward,
 			portForwarder:  portForwarder,
 			vpnIntf:        vpnInterface,
-			username:       settings.Provider.PortForwarding.Username,
-			password:       settings.Provider.PortForwarding.Password,
 		}
 
 		vpnCtx, vpnCancel := context.WithCancel(context.Background())

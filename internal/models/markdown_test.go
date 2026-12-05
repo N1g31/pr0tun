@@ -21,31 +21,18 @@ func Test_Servers_ToMarkdown(t *testing.T) {
 			provider:   "unsupported",
 			errMessage: "getting markdown headers: markdown headers not defined: for unsupported",
 		},
-		providers.Cyberghost: {
-			provider: providers.Cyberghost,
+		providers.Protonvpn: {
+			provider: providers.Protonvpn,
 			servers: Servers{
 				Servers: []Server{
-					{Country: "a", UDP: true, Hostname: "xa"},
-					{Country: "b", TCP: true, Hostname: "xb"},
+					{Country: "a", Region: "b", City: "c", Hostname: "xa", VPN: vpn.OpenVPN, Free: true},
+					{Country: "d", Region: "e", City: "f", Hostname: "xb", VPN: vpn.Wireguard, PortForward: true},
 				},
 			},
-			formatted: "| Country | Hostname | TCP | UDP |\n" +
-				"| --- | --- | --- | --- |\n" +
-				"| a | `xa` | ❌ | ✅ |\n" +
-				"| b | `xb` | ✅ | ❌ |\n",
-		},
-		providers.Fastestvpn: {
-			provider: providers.Fastestvpn,
-			servers: Servers{
-				Servers: []Server{
-					{Country: "a", Hostname: "xa", VPN: vpn.OpenVPN, TCP: true},
-					{Country: "b", Hostname: "xb", VPN: vpn.OpenVPN, UDP: true},
-				},
-			},
-			formatted: "| Country | Hostname | VPN | TCP | UDP |\n" +
-				"| --- | --- | --- | --- | --- |\n" +
-				"| a | `xa` | openvpn | ✅ | ❌ |\n" +
-				"| b | `xb` | openvpn | ❌ | ✅ |\n",
+			formatted: "| Country | Region | City | Hostname | VPN | Free | Port forwarding | Secure | Tor |\n" +
+				"| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n" +
+				"| a | b | c | `xa` | openvpn | ✅ | ❌ |  |  |\n" +
+				"| d | e | f | `xb` | wireguard | ❌ | ✅ |  |  |\n",
 		},
 	}
 

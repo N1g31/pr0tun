@@ -50,7 +50,7 @@ services:
       - /yourpath:/gluetun
     environment:
       # See https://github.com/qdm12/gluetun-wiki/tree/main/setup#setup
-      - VPN_SERVICE_PROVIDER=ivpn
+      - VPN_SERVICE_PROVIDER=protonvpn
       - VPN_TYPE=openvpn
       # OpenVPN:
       - OPENVPN_USER=

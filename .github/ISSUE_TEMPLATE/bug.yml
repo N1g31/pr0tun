@@ -56,29 +56,8 @@ body:
     attributes:
       label: VPN service provider
       options:
-        - AirVPN
         - Custom
-        - Cyberghost
-        - ExpressVPN
-        - FastestVPN
-        - Giganews
-        - HideMyAss
-        - IPVanish
-        - IVPN
-        - Mullvad
-        - NordVPN
-        - Privado
-        - Private Internet Access
-        - PrivateVPN
         - ProtonVPN
-        - PureVPN
-        - SlickVPN
-        - Surfshark
-        - TorGuard
-        - VPNSecure.me
-        - VPNUnlimited
-        - VyprVPN
-        - Windscribe
     validations:
       required: true
   - type: dropdown

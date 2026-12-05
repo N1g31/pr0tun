@@ -21,22 +21,22 @@ func Test_Provider_read(t *testing.T) {
 		vpn      string
 		expected Provider
 	}{
-		"pia_allow_api_without_vpn_not_set": {
-			environ: []string{"VPN_SERVICE_PROVIDER=private internet access"},
+		"protonvpn_allow_api_without_vpn_not_set": {
+			environ: []string{"VPN_SERVICE_PROVIDER=protonvpn"},
 			vpn:     vpn.OpenVPN,
 			expected: Provider{
-				Name:            providers.PrivateInternetAccess,
+				Name:            providers.Protonvpn,
 				ServerSelection: ServerSelection{VPN: vpn.OpenVPN},
 			},
 		},
-		"pia_allow_api_without_vpn_on": {
+		"protonvpn_allow_api_without_vpn_on": {
 			environ: []string{
-				"VPN_SERVICE_PROVIDER=private internet access",
+				"VPN_SERVICE_PROVIDER=protonvpn",
 				"ALLOW_API_WITHOUT_VPN=on",
 			},
 			vpn: vpn.OpenVPN,
 			expected: Provider{
-				Name:               providers.PrivateInternetAccess,
+				Name:               providers.Protonvpn,
 				ServerSelection:    ServerSelection{VPN: vpn.OpenVPN},
 				AllowAPIWithoutVPN: new(true),
 			},
@@ -64,7 +64,7 @@ func Test_Provider_setDefaults(t *testing.T) {
 	t.Parallel()
 
 	expected := Provider{
-		Name: providers.PrivateInternetAccess,
+		Name: providers.Protonvpn,
 		ServerSelection: ServerSelection{
 			VPN:             vpn.OpenVPN,
 			Mode:            "random",

@@ -26,7 +26,7 @@ func Test_Storage_FilterServers(t *testing.T) {
 	standard := models.Server{
 		VPN:        vpn.OpenVPN,
 		Country:    "Canada",
-		Hostname:   "ca1937.nordvpn.com",
+		Hostname:   "ca1937.protonvpn.net",
 		Categories: []string{"Standard VPN servers"},
 		UDP:        true,
 		IPs:        []netip.Addr{ipA},
@@ -34,7 +34,7 @@ func Test_Storage_FilterServers(t *testing.T) {
 	dedicatedA := models.Server{
 		VPN:        vpn.OpenVPN,
 		Country:    "Canada",
-		Hostname:   "ca1700.nordvpn.com",
+		Hostname:   "ca1700.protonvpn.net",
 		Categories: []string{"Dedicated IP"},
 		Dedicated:  true,
 		UDP:        true,
@@ -43,7 +43,7 @@ func Test_Storage_FilterServers(t *testing.T) {
 	dedicatedB := models.Server{
 		VPN:        vpn.OpenVPN,
 		Country:    "France",
-		Hostname:   "fr100.nordvpn.com",
+		Hostname:   "fr100.protonvpn.net",
 		Categories: []string{"Dedicated IP"},
 		Dedicated:  true,
 		UDP:        true,
@@ -79,28 +79,28 @@ func Test_Storage_FilterServers(t *testing.T) {
 	}{
 		"no_filter_drops_dedicated_servers": {
 			servers:   []models.Server{standard, dedicatedA, dedicatedB},
-			hostnames: []string{"ca1937.nordvpn.com"},
+			hostnames: []string{"ca1937.protonvpn.net"},
 		},
 		"category_filter_excludes_dedicated_servers": {
 			servers:          []models.Server{standard, dedicatedA},
 			filterCategories: []string{"Standard VPN servers"},
-			hostnames:        []string{"ca1937.nordvpn.com"},
+			hostnames:        []string{"ca1937.protonvpn.net"},
 		},
 		"dedicated_servers_kept_when_category_selected": {
 			servers:          []models.Server{standard, dedicatedA, dedicatedB},
 			filterCategories: []string{"Dedicated IP"},
-			hostnames:        []string{"ca1700.nordvpn.com", "fr100.nordvpn.com"},
+			hostnames:        []string{"ca1700.protonvpn.net", "fr100.protonvpn.net"},
 		},
 		"dedicated_servers_kept_when_category_and_country_selected": {
 			servers:          []models.Server{standard, dedicatedA, dedicatedB},
 			filterCategories: []string{"Dedicated IP"},
 			filterCountries:  []string{"France"},
-			hostnames:        []string{"fr100.nordvpn.com"},
+			hostnames:        []string{"fr100.protonvpn.net"},
 		},
 		"dedicated_server_kept_when_hostname_selected": {
 			servers:         []models.Server{standard, dedicatedA},
-			filterHostnames: []string{"ca1700.nordvpn.com"},
-			hostnames:       []string{"ca1700.nordvpn.com"},
+			filterHostnames: []string{"ca1700.protonvpn.net"},
+			hostnames:       []string{"ca1700.protonvpn.net"},
 		},
 		"dedicated_servers_dropped_when_no_other_server_matches": {
 			servers:    []models.Server{dedicatedA, dedicatedB},
@@ -124,10 +124,10 @@ func Test_Storage_FilterServers(t *testing.T) {
 
 			storage, err := New(noopLogger{}, false, "", "")
 			require.NoError(t, err)
-			err = storage.SetServers(providers.Nordvpn, testCase.servers)
+			err = storage.SetServers(providers.Protonvpn, testCase.servers)
 			require.NoError(t, err)
 
-			servers, err := storage.FilterServers(providers.Nordvpn, serverSelection)
+			servers, err := storage.FilterServers(providers.Protonvpn, serverSelection)
 			if testCase.errMessage != "" {
 				assert.ErrorContains(t, err, testCase.errMessage)
 				return

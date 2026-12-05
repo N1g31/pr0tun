@@ -17,73 +17,35 @@ func Test_OpenVPNSelection_validate(t *testing.T) {
 		customPort uint16
 		errMessage string
 	}{
-		"purevpn_udp_no_custom_port": {
-			provider: providers.Purevpn,
-		},
-		"purevpn_tcp_no_custom_port": {
-			provider: providers.Purevpn,
-			protocol: constants.TCP,
-		},
-		// PureVPN server ports depend on the servers data, so any port is
-		// accepted and servers not supporting it are filtered out.
-		"purevpn_udp_custom_port_15021": {
-			provider:   providers.Purevpn,
+		"custom_udp_custom_port_any": {
+			provider:   providers.Custom,
 			customPort: 15021,
 		},
-		"purevpn_udp_custom_port_5565": {
-			provider:   providers.Purevpn,
-			customPort: 5565,
+		"protonvpn_udp_no_custom_port": {
+			provider: providers.Protonvpn,
 		},
-		"purevpn_tcp_custom_port_8080": {
-			provider:   providers.Purevpn,
-			protocol:   constants.TCP,
-			customPort: 8080,
-		},
-		// NordVPN is progressively converting its servers,
-		// both the legacy and new ports are available.
-		"nordvpn_udp_no_custom_port": {
-			provider: providers.Nordvpn,
-		},
-		"nordvpn_tcp_no_custom_port": {
-			provider: providers.Nordvpn,
+		"protonvpn_tcp_no_custom_port": {
+			provider: providers.Protonvpn,
 			protocol: constants.TCP,
 		},
-		"nordvpn_udp_custom_port_53": {
-			provider:   providers.Nordvpn,
-			customPort: 53,
-		},
-		"nordvpn_udp_custom_port_1194": {
-			provider:   providers.Nordvpn,
+		"protonvpn_udp_custom_port_1194": {
+			provider:   providers.Protonvpn,
 			customPort: 1194,
 		},
-		"nordvpn_udp_custom_port_443": {
-			provider:   providers.Nordvpn,
-			customPort: 443,
+		"protonvpn_udp_custom_port_5995": {
+			provider:   providers.Protonvpn,
+			customPort: 5995,
 			errMessage: "custom endpoint port is not allowed",
 		},
-		"nordvpn_tcp_custom_port_80": {
-			provider:   providers.Nordvpn,
+		"protonvpn_tcp_custom_port_5995": {
+			provider:   providers.Protonvpn,
 			protocol:   constants.TCP,
-			customPort: 80,
+			customPort: 5995,
 		},
-		"nordvpn_tcp_custom_port_443": {
-			provider:   providers.Nordvpn,
+		"protonvpn_tcp_custom_port_1194": {
+			provider:   providers.Protonvpn,
 			protocol:   constants.TCP,
-			customPort: 443,
-		},
-		"nordvpn_udp_custom_port_1231": {
-			provider:   providers.Nordvpn,
-			customPort: 1231,
-		},
-		"nordvpn_tcp_custom_port_1234": {
-			provider:   providers.Nordvpn,
-			protocol:   constants.TCP,
-			customPort: 1234,
-		},
-		"nordvpn_tcp_custom_port_8443": {
-			provider:   providers.Nordvpn,
-			protocol:   constants.TCP,
-			customPort: 8443,
+			customPort: 1194,
 			errMessage: "custom endpoint port is not allowed",
 		},
 	}

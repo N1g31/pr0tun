@@ -11,8 +11,7 @@ import (
 )
 
 type Server struct {
-	VPN string `json:"vpn,omitempty"`
-	// Surfshark: country is also used for multi-hop
+	VPN              string       `json:"vpn,omitempty"`
 	Country          string       `json:"country,omitempty"`
 	Region           string       `json:"region,omitempty"`
 	City             string       `json:"city,omitempty"`
@@ -98,8 +97,7 @@ func comparablesAreEqualNoOrder[T comparable](a, b []T) bool {
 }
 
 // Key identifies the server, and is used to match persisted servers to keep
-// with the hardcoded ones. Distinct servers can share a hostname (e.g. several
-// Private Internet Access regions use the same regional hostname), so the
+// with the hardcoded ones. Distinct servers can share a hostname, so the
 // server name is part of the key.
 func (s *Server) Key() (key string) {
 	var protocols []string

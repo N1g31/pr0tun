@@ -8,23 +8,16 @@ import (
 // PortForwardObjects contains fields that may or may not need to be set
 // depending on the port forwarding provider code.
 type PortForwardObjects struct {
-	// Logger is a logger, used by both Private Internet Access and ProtonVPN.
+	// Logger is a logger, used by ProtonVPN.
 	Logger Logger
-	// Gateway is the VPN gateway IP address, used by Private Internet Access
-	// and ProtonVPN.
+	// Gateway is the VPN gateway IP address, used by ProtonVPN.
 	Gateway netip.Addr
-	// InternalIP is the VPN internal IP address assigned, used by PrivateVPN.
+	// InternalIP is the VPN internal IP address assigned.
 	InternalIP netip.Addr
-	// Client is used to query the VPN gateway for Private Internet Access.
+	// Client is an HTTP client to query the VPN gateway.
 	Client *http.Client
-	// ServerName is used by Private Internet Access for port forwarding.
-	ServerName string
-	// CanPortForward is used by Private Internet Access for port forwarding.
+	// CanPortForward is used by ProtonVPN for port forwarding.
 	CanPortForward bool
-	// Username is used by Private Internet Access for port forwarding.
-	Username string
-	// Password is used by Private Internet Access for port forwarding.
-	Password string
 	// PortsCount is used by ProtonVPN for port forwarding.
 	PortsCount uint16
 }

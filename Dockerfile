@@ -76,7 +76,7 @@ LABEL \
     org.opencontainers.image.source="https://github.com/passteque/gluetun" \
     org.opencontainers.image.title="VPN swiss-knife like client for multiple VPN providers" \
     org.opencontainers.image.description="VPN swiss-knife like client to tunnel to multiple VPN servers using OpenVPN, IPtables, DNS over TLS, Shadowsocks, an HTTP proxy and Alpine Linux"
-ENV VPN_SERVICE_PROVIDER=pia \
+ENV VPN_SERVICE_PROVIDER=protonvpn \
     VPN_TYPE=openvpn \
     # Common VPN options
     VPN_INTERFACE=tun0 \
@@ -167,37 +167,20 @@ ENV VPN_SERVICE_PROVIDER=pia \
     SERVER_CITIES= \
     SERVER_HOSTNAMES= \
     SERVER_CATEGORIES= \
-    # # Mullvad only:
-    ISP= \
-    OWNED_ONLY=no \
-    # # Private Internet Access only:
-    VPN_PORT_FORWARDING_USERNAME= \
-    VPN_PORT_FORWARDING_PASSWORD= \
-    # # Cyberghost only:
+    # # OpenVPN client certificate and key:
     OPENVPN_CERT= \
     OPENVPN_KEY= \
     OPENVPN_CLIENTCRT_SECRETFILE=/run/secrets/openvpn_clientcrt \
     OPENVPN_CLIENTKEY_SECRETFILE=/run/secrets/openvpn_clientkey \
-    # # VPNSecure only:
     OPENVPN_ENCRYPTED_KEY= \
     OPENVPN_ENCRYPTED_KEY_SECRETFILE=/run/secrets/openvpn_encrypted_key \
     OPENVPN_KEY_PASSPHRASE= \
     OPENVPN_KEY_PASSPHRASE_SECRETFILE=/run/secrets/openvpn_key_passphrase \
-    # # Nordvpn only:
-    SERVER_NUMBER= \
-    # # PIA only:
-    SERVER_NAMES= \
-    # # VPNUnlimited and ProtonVPN only:
+    # # ProtonVPN only:
     STREAM_ONLY= \
     FREE_ONLY= \
-    # # ProtonVPN only:
     SECURE_CORE_ONLY= \
     TOR_ONLY= \
-    # # Surfshark only:
-    MULTIHOP_ONLY= \
-    # # VPN Secure only:
-    PREMIUM_ONLY= \
-    # # PIA and ProtonVPN only:
     PORT_FORWARD_ONLY= \
     # Firewall
     FIREWALL_ENABLED_DISABLING_IT_SHOOTS_YOU_IN_YOUR_FOOT=on \

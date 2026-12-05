@@ -39,10 +39,7 @@ func (s *Service) Start(ctx context.Context) (runError <-chan error, err error) 
 		Gateway:        gateway,
 		InternalIP:     internalIP,
 		Client:         s.client,
-		ServerName:     s.settings.ServerName,
 		CanPortForward: s.settings.CanPortForward,
-		Username:       s.settings.Username,
-		Password:       s.settings.Password,
 		PortsCount:     s.settings.PortsCount,
 	}
 	internalToExternalPorts, err := s.settings.PortForwarder.PortForward(ctx, obj)
