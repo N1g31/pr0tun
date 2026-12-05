@@ -154,19 +154,18 @@ jobs:
 
   publish:
     if: |
-      github.repository == 'passteque/gluetun' &&
+      github.repository == 'v1kt0r-ux/pr0tun1.2' &&
       (
         (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) ||
         github.event_name == 'release' ||
         (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
       )
-    needs: [verify, verify-private, codeql]
+    needs: [verify, codeql]
     permissions:
       actions: read
       contents: read
       packages: write
     runs-on: ubuntu-latest
-    environment: secrets
     steps:
       - uses: actions/checkout@v7
 
@@ -179,9 +178,7 @@ jobs:
           flavor: |
             latest=${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
           images: |
-            ghcr.io/qdm12/gluetun
-            qmcgaw/gluetun
-            qmcgaw/private-internet-access
+            ghcr.io/v1kt0r-ux/pr0tun1.2
           tags: |
             type=ref,event=pr
             type=semver,pattern=v{{major}}.{{minor}}.{{patch}}
@@ -194,14 +191,9 @@ jobs:
 
       - uses: docker/login-action@v4
         with:
-          username: qmcgaw
-          password: ${{ secrets.DOCKERHUB_PASSWORD }}
-
-      - uses: docker/login-action@v4
-        with:
           registry: ghcr.io
-          username: qdm12
-          password: ${{ secrets.GHCR_PAT }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Short commit
         id: shortcommit

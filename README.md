@@ -4,7 +4,7 @@
 
 - [Setup](#setup)
 - [Features](#features)
-- Problem?
+- [Issues](https://github.com/v1kt0r-ux/pr0tun1.2/issues)
 
 ## Features
 
@@ -28,16 +28,27 @@
 
 ## Setup
 
-Here's a docker-compose.yml for the laziest:
+The image is published to the GitHub container registry as `ghcr.io/v1kt0r-ux/pr0tun1.2`:
+
+- `latest` is built from the `master` branch
+- `pr-<number>` is built for each pull request
+
+Requirements:
+
+- Docker with the [Compose plugin](https://docs.docker.com/compose/install/)
+- A ProtonVPN account, with either:
+  - your [OpenVPN / IKEv2 credentials](https://account.protonvpn.com/account-password#openvpn) (not your account login); or
+  - a [WireGuard private key](https://account.protonvpn.com/downloads#wireguard-configuration) from a generated WireGuard configuration
+
+### Docker Compose
+
+Create a `docker-compose.yml`:
 
 ```yml
----
 services:
   gluetun:
-    image: qmcgaw/gluetun
-    # container_name: gluetun
-    # line above must be uncommented to allow external containers to connect.
-    # See https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md#external-container-to-gluetun
+    image: ghcr.io/v1kt0r-ux/pr0tun1.2:latest
+    container_name: gluetun
     cap_add:
       - NET_ADMIN
     devices:
@@ -47,27 +58,93 @@ services:
       - 8388:8388/tcp # Shadowsocks
       - 8388:8388/udp # Shadowsocks
     volumes:
-      - /yourpath:/gluetun
+      - ./gluetun:/gluetun
     environment:
-      # See https://github.com/qdm12/gluetun-wiki/tree/main/setup#setup
       - VPN_SERVICE_PROVIDER=protonvpn
-      - VPN_TYPE=openvpn
-      # OpenVPN:
-      - OPENVPN_USER=
-      - OPENVPN_PASSWORD=
       # Wireguard:
-      # - WIREGUARD_PRIVATE_KEY=wOEI9rqqbDwnN8/Bpp22sVz48T71vJ4fYmFWujulwUU=
-      # - WIREGUARD_ADDRESSES=10.64.222.21/32
-      # Timezone for accurate log times
-      - TZ=
-      # Server list updater
-      # See https://github.com/qdm12/gluetun-wiki/blob/main/setup/servers.md#update-the-vpn-servers-list
-      - UPDATER_PERIOD=
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=
+      # OpenVPN (instead of Wireguard):
+      # - VPN_TYPE=openvpn
+      # - OPENVPN_USER=
+      # - OPENVPN_PASSWORD=
+      # Optional server filters:
+      # - SERVER_COUNTRIES=Netherlands
+      # - FREE_ONLY=on
+      # Optional port forwarding (paid plans, add +pmp to OPENVPN_USER for OpenVPN):
+      # - VPN_PORT_FORWARDING=on
+      # Optional proxies:
+      # - HTTPPROXY=on
+      # - SHADOWSOCKS=on
+      - TZ=Europe/London
+    restart: unless-stopped
 ```
+
+Then start it and follow the logs:
+
+```sh
+docker compose up -d
+docker compose logs -f gluetun
+```
+
+To route another container through the VPN, add `network_mode: "service:gluetun"` to that service and publish its ports on the `gluetun` service instead.
+
+### Docker run
+
+Wireguard:
+
+```sh
+docker run -d --name gluetun \
+  --cap-add=NET_ADMIN \
+  --device /dev/net/tun:/dev/net/tun \
+  -p 8888:8888/tcp -p 8388:8388/tcp -p 8388:8388/udp \
+  -v "$(pwd)/gluetun:/gluetun" \
+  -e VPN_SERVICE_PROVIDER=protonvpn \
+  -e VPN_TYPE=wireguard \
+  -e WIREGUARD_PRIVATE_KEY=your_private_key \
+  -e TZ=Europe/London \
+  --restart unless-stopped \
+  ghcr.io/v1kt0r-ux/pr0tun1.2:latest
+```
+
+OpenVPN:
+
+```sh
+docker run -d --name gluetun \
+  --cap-add=NET_ADMIN \
+  --device /dev/net/tun:/dev/net/tun \
+  -p 8888:8888/tcp -p 8388:8388/tcp -p 8388:8388/udp \
+  -v "$(pwd)/gluetun:/gluetun" \
+  -e VPN_SERVICE_PROVIDER=protonvpn \
+  -e VPN_TYPE=openvpn \
+  -e OPENVPN_USER=your_openvpn_username \
+  -e OPENVPN_PASSWORD=your_openvpn_password \
+  -e TZ=Europe/London \
+  --restart unless-stopped \
+  ghcr.io/v1kt0r-ux/pr0tun1.2:latest
+```
+
+Check the VPN public IP address with `docker exec gluetun wget -qO- https://ipinfo.io/ip`.
+
+### Custom provider
+
+Any other Wireguard or OpenVPN server can be used with `VPN_SERVICE_PROVIDER=custom`, see [the custom provider documentation](https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers/custom.md).
+
+### Build the image yourself
+
+```sh
+git clone https://github.com/v1kt0r-ux/pr0tun1.2.git
+cd pr0tun1.2
+docker build -t pr0tun1.2 .
+```
+
+Then replace `ghcr.io/v1kt0r-ux/pr0tun1.2:latest` with `pr0tun1.2` in the examples above.
+
+All available options are listed as `ENV` instructions in the [Dockerfile](Dockerfile).
 
 - **DISCLAIMER:**
 - **this is a personal project. Due credit goes to Upstream and they provide the documentation, refer to it. i take no credit. You are responsible for how you use this fork**
 
 ## License
 
-[![MIT](https://img.shields.io/github/license/passteque/gluetun)](https://github.com/passteque/gluetun/blob/master/LICENSE)
+[![MIT](https://img.shields.io/github/license/v1kt0r-ux/pr0tun1.2)](https://github.com/v1kt0r-ux/pr0tun1.2/blob/master/LICENSE)

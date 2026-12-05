@@ -73,7 +73,7 @@ Example: %s dump-cred protonvpn wireguard`, os.Args[0], os.Args[0])
 		if len(os.Args) < runMinArgs {
 			fmt.Fprintf(os.Stderr,
 				`Usage: %s run <provider> <vpn-type> [extra docker flags...]
-Example: %s run mullvad wireguard -e SERVER_COUNTRIES=USA`, os.Args[0], os.Args[0])
+Example: %s run protonvpn wireguard -e SERVER_COUNTRIES=USA`, os.Args[0], os.Args[0])
 			os.Exit(1)
 		}
 		provider := os.Args[2]
