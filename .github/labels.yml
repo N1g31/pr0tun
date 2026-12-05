@@ -74,8 +74,6 @@
 - name: "Category: updater ♻️"
   color: "ffc7ea"
   description: "Concerns the code to update servers data"
-- name: "Category: New provider 🆕"
-  color: "ffc7ea"
 - name: "Category: AmneziaWG 🔐"
   color: "ffc7ea"
 - name: "Category: OpenVPN 🔐"

@@ -30,7 +30,6 @@ Add one credential entry to the encrypted store:
 
 ```sh
 go run ./cmd/main.go add-cred protonvpn openvpn
-go run ./cmd/main.go add-cred mullvad wireguard
 ```
 
 Behavior:
@@ -72,7 +71,6 @@ Run a container using the image `qmcgaw/gluetun` and the encrypted credentials w
 For example:
 
 ```sh
-go run ./cmd/main.go run mullvad wireguard
 go run ./cmd/main.go run protonvpn wireguard -e PORT_FORWARDING=on -p 8000:8000/tcp
 ```
 
@@ -92,7 +90,6 @@ Internally, the encrypted file stores a binary-encoded map keyed by provider nam
 
 Conceptually, the stored data looks like this:
 
-- provider `mullvad`: contains `wireguard`
 - provider `protonvpn`: contains `wireguard`
 - provider `protonvpn`: contains `openvpn`
 
