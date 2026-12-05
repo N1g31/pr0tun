@@ -35,6 +35,7 @@ func Test_modifyConfig(t *testing.T) {
 				"tun-ipv6",
 				"keep me here",
 				"auth bla",
+				"fast-io",
 			},
 			settings: settings.OpenVPN{
 				User:        stringPtr("user"),
@@ -79,7 +80,7 @@ func Test_modifyConfig(t *testing.T) {
 			},
 		},
 		"openvpn_2.5": {
-			lines: []string{"keep me here"},
+			lines: []string{"keep me here", "fast-io"},
 			settings: settings.OpenVPN{
 				Version:     openvpn.Openvpn25,
 				ProcessUser: "procuser",
@@ -92,6 +93,7 @@ func Test_modifyConfig(t *testing.T) {
 			ipv6Supported: true,
 			modified: []string{
 				"keep me here",
+				"fast-io",
 				"proto udp",
 				"remote 1.2.3.4 1194",
 				"dev tun0",

@@ -61,7 +61,7 @@ func OpenVPNConfig(provider OpenVPNProviderSettings,
 	lines.add("auth-nocache")             // do not cache auth credentials
 	lines.add("mute-replay-warnings")     // these are often ignored by some VPN providers
 	lines.add("auth-retry", "nointeract") // retry authenticating without interaction
-	lines.add("suppress-timestamps")      // do not log timestamps, the Gluetun logger takes care of it
+	lines.add("suppress-timestamps")      // do not log timestamps, the pr0tun logger takes care of it
 	lines.add("hand-window", "20")        // default is 60 seconds which is too long
 	lines.add("dev", settings.Interface)
 	lines.add("verb", fmt.Sprint(*settings.Verbosity))
@@ -120,12 +120,6 @@ func OpenVPNConfig(provider OpenVPNProviderSettings,
 		lines.add("tls-cipher", provider.TLSCipher)
 	}
 
-	// OpenVPN 2.7 ignores --fast-io (the option became broken with the event loop
-	// rework) and warns that it is deprecated, so only set it for older versions.
-	if provider.FastIO && settings.Version != openvpn.Openvpn27 {
-		lines.add("fast-io")
-	}
-
 	ciphers := defaultStringSlice(settings.Ciphers, provider.Ciphers)
 	cipherLines := CipherLines(ciphers)
 	lines.addLines(cipherLines)
@@ -162,6 +156,11 @@ func OpenVPNConfig(provider OpenVPNProviderSettings,
 
 	if connection.Protocol == constants.UDP {
 		lines.add("explicit-exit-notify")
+		// OpenVPN 2.7 ignores --fast-io (the option became broken with the event loop
+		// rework) and warns that it is deprecated, so only set it for older versions.
+		if provider.FastIO && settings.Version != openvpn.Openvpn27 {
+			lines.add("fast-io")
+		}
 		lines.addLines(provider.UDPLines)
 	}
 
