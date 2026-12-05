@@ -1,6 +1,6 @@
 {
     // See https://containers.dev/implementors/json_reference/
-    "name": "gluetun-dev",
+    "name": "pr0tun-dev",
     // The image builds an unprivileged account (uid/gid 1000 by default, name `user`)
     // and runs as it, so no "remoteUser" is set: the container's own user applies.
     "containerEnv": {

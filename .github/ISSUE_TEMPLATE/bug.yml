@@ -15,7 +15,6 @@ body:
       label: Is this bug present on the latest image (`:master` branch)?
       description: |
         Don't forget to re-pull the latest image to make sure you are running the last pushed `:latest` image tag.
-        Note this is NOT the same as the latest stable release (i.e. `:v3.41.3`).
       options:
         - "No"
         - "Yes"
@@ -26,7 +25,7 @@ body:
     attributes:
       label: Is this bug present on the last stable image?
       description: |
-        Make sure you use the latest `:v3.x.y` release tag from [here](https://github.com/passteque/gluetun/releases)
+        Make sure you use the latest release tag from [here](https://github.com/v1kt0r-ux/pr0tun/releases), if any
         Answering this allows to find if this is a regression bug or not.
       options:
         - "No"

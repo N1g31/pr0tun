@@ -2,7 +2,6 @@ package version
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"net/http"
 	"sort"
@@ -12,6 +11,8 @@ import (
 	"github.com/qdm12/gluetun/internal/models"
 )
 
+const githubRepositoryAPIURL = "https://api.github.com/repos/v1kt0r-ux/pr0tun"
+
 // GetMessage returns a message for the user describing if there is a newer version
 // available. It should only be called once the tunnel is established.
 func GetMessage(ctx context.Context, buildInfo models.BuildInformation,
@@ -19,10 +20,14 @@ func GetMessage(ctx context.Context, buildInfo models.BuildInformation,
 ) (message string, err error) {
 	if buildInfo.Version == "latest" {
 		// Find # of commits between current commit and latest commit
-		commitsSince, err := getCommitsSince(ctx, client, buildInfo.Commit)
-		if err != nil {
+		commitsSince, found, err := getCommitsSince(ctx, client, buildInfo.Commit)
+		switch {
+		case err != nil:
 			return "", fmt.Errorf("getting commits: %w", err)
-		} else if commitsSince == 0 {
+		case !found:
+			return fmt.Sprintf("Commit %s is not in the recent history of the default branch, "+
+				"it may be from a pull request, a fork or be very old", buildInfo.Commit), nil
+		case commitsSince == 0:
 			return fmt.Sprintf("You are running on the bleeding edge of %s!", buildInfo.Version), nil
 		}
 		commits := "commits"
@@ -31,11 +36,13 @@ func GetMessage(ctx context.Context, buildInfo models.BuildInformation,
 		}
 		return fmt.Sprintf("You are running %d %s behind the most recent %s", commitsSince, commits, buildInfo.Version), nil
 	}
-	tagName, name, releaseTime, err := getLatestRelease(ctx, client)
-	if err != nil {
+	tagName, name, releaseTime, found, err := getLatestRelease(ctx, client)
+	switch {
+	case err != nil:
 		return "", fmt.Errorf("getting latest release: %w", err)
-	}
-	if tagName == buildInfo.Version {
+	case !found:
+		return fmt.Sprintf("You are running version %s and no release is published yet", buildInfo.Version), nil
+	case tagName == buildInfo.Version:
 		return fmt.Sprintf("You are running the latest release %s", buildInfo.Version), nil
 	}
 	timeSinceRelease := format.FriendlyDuration(time.Since(releaseTime))
@@ -44,12 +51,14 @@ func GetMessage(ctx context.Context, buildInfo models.BuildInformation,
 		nil
 }
 
-func getLatestRelease(ctx context.Context, client *http.Client) (tagName, name string, time time.Time, err error) {
+func getLatestRelease(ctx context.Context, client *http.Client) (
+	tagName, name string, publishedAt time.Time, found bool, err error,
+) {
 	var releases []githubRelease
-	const url = "https://api.github.com/repos/passteque/gluetun/releases"
+	const url = githubRepositoryAPIURL + "/releases"
 	err = getJSON(ctx, client, url, &releases)
 	if err != nil {
-		return "", "", time, err
+		return "", "", publishedAt, false, err
 	}
 	// Sort releases by tag names (semver)
 	sort.Slice(releases, func(i, j int) bool {
@@ -59,23 +68,25 @@ func getLatestRelease(ctx context.Context, client *http.Client) (tagName, name s
 		if release.Prerelease {
 			continue
 		}
-		return release.TagName, release.Name, release.PublishedAt, nil
+		return release.TagName, release.Name, release.PublishedAt, true, nil
 	}
-	return "", "", time, errors.New("release not found")
+	return "", "", publishedAt, false, nil
 }
 
-func getCommitsSince(ctx context.Context, client *http.Client, commitShort string) (n int, err error) {
-	const url = "https://api.github.com/repos/passteque/gluetun/commits"
+func getCommitsSince(ctx context.Context, client *http.Client, commitShort string) (
+	n int, found bool, err error,
+) {
+	const url = githubRepositoryAPIURL + "/commits?per_page=100"
 	var commits []githubCommit
 	err = getJSON(ctx, client, url, &commits)
 	if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	for i := range commits {
-		if commits[i].Sha[:7] == commitShort {
-			return n, nil
+		if len(commits[i].Sha) >= len(commitShort) && commits[i].Sha[:len(commitShort)] == commitShort {
+			return n, true, nil
 		}
 		n++
 	}
-	return 0, fmt.Errorf("commit not found: %s", commitShort)
+	return 0, false, nil
 }

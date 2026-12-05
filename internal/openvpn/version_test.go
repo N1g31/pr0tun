@@ -41,7 +41,7 @@ func Test_versionError(t *testing.T) {
 			runErr:  signaledErr,
 			expectedErrorContains: []string{
 				"signal: killed",
-				"gluetun killed it when the version check timed out",
+				"pr0tun killed it when the version check timed out",
 			},
 		},
 		"killed_by_shutdown": {
@@ -50,7 +50,7 @@ func Test_versionError(t *testing.T) {
 			runErr:  signaledErr,
 			expectedErrorContains: []string{
 				"signal: killed",
-				"gluetun killed it because it is shutting down",
+				"pr0tun killed it because it is shutting down",
 			},
 		},
 		"killed_by_external_actor": {

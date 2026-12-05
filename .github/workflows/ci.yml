@@ -113,7 +113,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - run: docker build -t qmcgaw/gluetun .
+      - run: docker build -t pr0tun .
 
       - name: Setup Go for CI utility
         uses: actions/setup-go@v7
@@ -123,13 +123,13 @@ jobs:
       - name: Build utility
         run: go build -C ./ci -o runner ./cmd/main.go
 
-      - name: Run Gluetun container with ProtonVPN Wireguard and port forwarding
+      - name: Run pr0tun container with ProtonVPN Wireguard and port forwarding
           configuration
         run:
           echo -e "${{ secrets.PROTONVPN_WIREGUARD_PRIVATE_KEY }}" | ./ci/runner
           protonvpn-wireguard-port-forwarding
 
-      - name: Run Gluetun container with ProtonVPN OpenVPN and port forwarding
+      - name: Run pr0tun container with ProtonVPN OpenVPN and port forwarding
           configuration
         run: echo -e "${{ secrets.PROTONVPN_OPENVPN_USER }}\n${{
           secrets.PROTONVPN_OPENVPN_PASSWORD }}" | ./ci/runner
@@ -154,7 +154,7 @@ jobs:
 
   publish:
     if: |
-      github.repository == 'v1kt0r-ux/pr0tun1.2' &&
+      github.repository == 'v1kt0r-ux/pr0tun' &&
       (
         (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) ||
         github.event_name == 'release' ||
@@ -178,7 +178,7 @@ jobs:
           flavor: |
             latest=${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
           images: |
-            ghcr.io/v1kt0r-ux/pr0tun1.2
+            ghcr.io/v1kt0r-ux/pr0tun
           tags: |
             type=ref,event=pr
             type=semver,pattern=v{{major}}.{{minor}}.{{patch}}

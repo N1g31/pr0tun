@@ -23,7 +23,7 @@ func (s *Service) writePortForwardedFile(ports []uint16) (err error) {
 	}
 
 	// TODO v4: is it necessary/desirable to chown to PUID?
-	// Once owned by PUID, gluetun needs CAP_DAC_OVERRIDE to update the
+	// Once owned by PUID, pr0tun needs CAP_DAC_OVERRIDE to update the
 	// file and CAP_FOWNER to chmod it if its permissions changed, and
 	// PGID already has read/write access after the chmod. To keep the
 	// file UID unchanged, use statusfile.Write(filepath, fileData, -1, s.pgid).

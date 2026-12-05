@@ -104,7 +104,7 @@ Commands:
 	dump-cred <provider> <vpn-type>
 				Print credentials for a provider and VPN type pair.
 	run <provider> <vpn-type> [flags...]
-				Decrypt credentials and run a Gluetun container.
+				Decrypt credentials and run a pr0tun container.
 				Extra flags (e.g. -e PORT_FORWARDING=on) are passed to docker run.`,
 		os.Args[0])
 }

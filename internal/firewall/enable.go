@@ -110,7 +110,7 @@ func (c *Config) enable(ctx context.Context) (err error) {
 	}
 
 	// Allows packets from any IP address to go through eth0 / local network
-	// to reach Gluetun.
+	// to reach pr0tun.
 	for _, network := range c.localNetworks {
 		if err := c.impl.AcceptInputToSubnet(ctx, network.InterfaceName, network.IPNet); err != nil {
 			return err

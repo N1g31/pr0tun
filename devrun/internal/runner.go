@@ -28,7 +28,7 @@ type containerOptions struct {
 	capAdd  []string
 }
 
-// Run decrypts credentials, builds the container environment, and runs a Gluetun container.
+// Run decrypts credentials, builds the container environment, and runs a pr0tun container.
 // extraArgs is the list of additional flags (e.g. ["-e", "PORT_FORWARDING=on", "-v", "/host:/container"]).
 func Run(ctx context.Context, provider, vpnType string, extraArgs []string,
 	forceKill <-chan struct{},
@@ -216,7 +216,7 @@ func runContainer(ctx context.Context, opts containerOptions, forceKill <-chan s
 	hasTTY := term.IsTerminal(int(os.Stdout.Fd()))
 
 	containerConfig := &container.Config{
-		Image:  "qmcgaw/gluetun",
+		Image:  "pr0tun",
 		Env:    opts.env,
 		Labels: opts.labels,
 		Tty:    hasTTY,
@@ -245,7 +245,7 @@ func runContainer(ctx context.Context, opts containerOptions, forceKill <-chan s
 
 	platform := (*v1.Platform)(nil)
 
-	const containerName = "gluetun"
+	const containerName = "pr0tun"
 	response, err := dockerClient.ContainerCreate(ctx, containerConfig, hostConfig, networkConfig, platform, containerName)
 	if err != nil {
 		return fmt.Errorf("creating container: %w", err)

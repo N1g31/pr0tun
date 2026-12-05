@@ -16,6 +16,6 @@ Please tick which one the following applies to your pull request:
 
 <!-- Optionally link to the issue(s) this change relates to. -->
 
-# Gluetun wiki associated pull request (optional)
+# Upstream Gluetun wiki associated pull request (optional)
 
 <!-- Optionally link to the pull request for the Gluetun wiki -->

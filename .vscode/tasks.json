@@ -15,14 +15,14 @@
             ],
         },
         {
-            "label": "Add a Gluetun Github Git remote",
+            "label": "Add a pr0tun Github Git remote",
             "type": "shell",
             "command": "git",
             "args": [
                 "remote",
                 "add",
                 "${input:githubRemoteUsername}",
-                "git@github.com:${input:githubRemoteUsername}/gluetun.git"
+                "git@github.com:${input:githubRemoteUsername}/pr0tun.git"
             ],
         },
         {

@@ -1,18 +1,18 @@
 # devrun
 
-`devrun` is a small development helper for starting a local `qmcgaw/gluetun` Docker container with provider credentials stored in an encrypted file.
+`devrun` is a small development helper for starting a local `pr0tun` Docker container with provider credentials stored in an encrypted file.
 
 It solves two practical problems for local development:
 
 - keeping VPN credentials out of the shell history and out of a plaintext file once setup is complete;
-- quickly starting a Gluetun container for a specific provider and VPN type with a small set of extra Docker runtime options.
+- quickly starting a pr0tun container for a specific provider and VPN type with a small set of extra Docker runtime options.
 
 The tool has four commands:
 
 - `add-cred`: add or replace credentials for one provider and one VPN type in the encrypted store `credentials`;
 - `delete-cred`: remove credentials for one provider and one VPN type from the encrypted store `credentials`;
 - `dump-cred`: print credentials for one provider and one VPN type from the encrypted store `credentials`;
-- `run`: decrypt credentials on demand, build the required Gluetun environment variables, and run a `qmcgaw/gluetun` container.
+- `run`: decrypt credentials on demand, build the required pr0tun environment variables, and run a `pr0tun` container.
 
 ## Prerequisites
 
@@ -67,7 +67,8 @@ This asks for the credentials password first and then prints the selected provid
 
 ### Container run
 
-Run a container using the image `qmcgaw/gluetun` and the encrypted credentials with the `run` command.
+Run a container using the image `pr0tun` and the encrypted credentials with the `run` command.
+Build that image first from the repository root with `docker build -t pr0tun .`, or tag the published image with `docker tag ghcr.io/v1kt0r-ux/pr0tun pr0tun`.
 For example:
 
 ```sh
@@ -141,8 +142,8 @@ While the container is running:
 
 ## Notes and limitations
 
-- The container image is fixed to `qmcgaw/gluetun`.
-- The container name is fixed to `gluetun`.
+- The container image is fixed to `pr0tun`.
+- The container name is fixed to `pr0tun`.
 - Credentials are decrypted in memory only during execution.
 - If the requested provider or VPN type is not present in the encrypted credentials file, the command fails with an explicit error.
 - The encrypted credential store file is named `credentials`.

@@ -58,7 +58,7 @@ That error usually happens because either:
 
 3. Your Internet connection is not working 🤯, ensure it works
 
-4. Something else ➡️ https://github.com/qdm12/gluetun/issues/new/choose
+4. Something else ➡️ https://github.com/v1kt0r-ux/pr0tun/issues/new/choose
 `
 		level = levelWarn
 	default:
