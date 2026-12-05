@@ -110,59 +110,11 @@ func (s *Servers) toMarkdown(vpnProvider string) (formatted string, err error) {
 
 func getMarkdownHeaders(vpnProvider string) (headers []string, err error) {
 	switch vpnProvider {
-	case providers.Airvpn:
-		return []string{
-			regionHeader, countryHeader, cityHeader, vpnHeader,
-			udpHeader, tcpHeader, hostnameHeader, nameHeader,
-		}, nil
-	case providers.Cyberghost:
-		return []string{countryHeader, hostnameHeader, tcpHeader, udpHeader}, nil
-	case providers.Expressvpn:
-		return []string{countryHeader, cityHeader, hostnameHeader, tcpHeader, udpHeader}, nil
-	case providers.Fastestvpn:
-		return []string{countryHeader, hostnameHeader, vpnHeader, tcpHeader, udpHeader}, nil
-	case providers.Giganews:
-		return []string{regionHeader, hostnameHeader, tcpHeader, udpHeader}, nil
-	case providers.HideMyAss:
-		return []string{countryHeader, regionHeader, cityHeader, hostnameHeader, tcpHeader, udpHeader}, nil
-	case providers.Ipvanish:
-		return []string{countryHeader, cityHeader, hostnameHeader, tcpHeader, udpHeader}, nil
-	case providers.Ivpn:
-		return []string{countryHeader, cityHeader, ispHeader, hostnameHeader, vpnHeader, tcpHeader, udpHeader}, nil
-	case providers.Mullvad:
-		return []string{countryHeader, cityHeader, ispHeader, ownedHeader, hostnameHeader, vpnHeader}, nil
-	case providers.Nordvpn:
-		return []string{countryHeader, regionHeader, cityHeader, hostnameHeader, vpnHeader, categoriesHeader}, nil
-	case providers.Privado:
-		return []string{countryHeader, regionHeader, cityHeader, hostnameHeader}, nil
-	case providers.PrivateInternetAccess:
-		return []string{regionHeader, hostnameHeader, nameHeader, tcpHeader, udpHeader, portForwardHeader}, nil
-	case providers.Privatevpn:
-		return []string{countryHeader, cityHeader, hostnameHeader}, nil
 	case providers.Protonvpn:
 		return []string{
 			countryHeader, regionHeader, cityHeader, hostnameHeader, vpnHeader,
 			freeHeader, portForwardHeader, secureHeader, torHeader,
 		}, nil
-	case providers.Purevpn:
-		return []string{countryHeader, regionHeader, cityHeader, hostnameHeader, tcpHeader, udpHeader}, nil
-	case providers.SlickVPN:
-		return []string{regionHeader, countryHeader, cityHeader, hostnameHeader}, nil
-	case providers.Surfshark:
-		return []string{
-			regionHeader, countryHeader, cityHeader, hostnameHeader,
-			vpnHeader, multiHopHeader, tcpHeader, udpHeader,
-		}, nil
-	case providers.Torguard:
-		return []string{countryHeader, cityHeader, hostnameHeader, tcpHeader, udpHeader}, nil
-	case providers.VPNSecure:
-		return []string{regionHeader, cityHeader, hostnameHeader, premiumHeader}, nil
-	case providers.VPNUnlimited:
-		return []string{countryHeader, cityHeader, hostnameHeader, freeHeader, streamHeader, tcpHeader, udpHeader}, nil
-	case providers.Vyprvpn:
-		return []string{regionHeader, hostnameHeader, tcpHeader, udpHeader}, nil
-	case providers.Windscribe:
-		return []string{regionHeader, cityHeader, hostnameHeader, vpnHeader}, nil
 	default:
 		return nil, fmt.Errorf("markdown headers not defined: for %s", vpnProvider)
 	}

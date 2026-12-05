@@ -131,8 +131,6 @@ func filterServer(server models.Server,
 		return true
 	}
 
-	// TODO filter port forward server for PIA
-
 	return false
 }
 

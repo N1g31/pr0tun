@@ -2,8 +2,6 @@ package settings
 
 import (
 	"fmt"
-	"slices"
-	"sort"
 	"strings"
 
 	"github.com/qdm12/gluetun/internal/constants/providers"
@@ -31,7 +29,6 @@ type Provider struct {
 	AllowAPIWithoutVPN *bool `json:"allow_api_without_vpn"`
 }
 
-// TODO v4 remove pointer for receiver (because of Surfshark).
 func (p *Provider) validate(vpnType string, filterChoicesGetter FilterChoicesGetter, warner Warner) (err error) {
 	// Validate Name
 	var validNames []string
@@ -40,23 +37,10 @@ func (p *Provider) validate(vpnType string, filterChoicesGetter FilterChoicesGet
 		validNames = []string{providers.Custom}
 	case vpn.OpenVPN:
 		validNames = providers.AllWithCustom()
-		validNames = append(validNames, "pia") // Retro-compatibility
-		// Remove Mullvad since it no longer supports OpenVPN as of January 15th, 2026
-		mullvadIndex := slices.Index(validNames, providers.Mullvad)
-		validNames[mullvadIndex], validNames[len(validNames)-1] = validNames[len(validNames)-1], validNames[mullvadIndex]
-		validNames = validNames[:len(validNames)-1]
-		sort.Strings(validNames)
 	case vpn.Wireguard:
 		validNames = []string{
-			providers.Airvpn,
 			providers.Custom,
-			providers.Fastestvpn,
-			providers.Ivpn,
-			providers.Mullvad,
-			providers.Nordvpn,
 			providers.Protonvpn,
-			providers.Surfshark,
-			providers.Windscribe,
 		}
 	}
 	if err = validate.IsOneOf(p.Name, validNames...); err != nil {
@@ -93,7 +77,7 @@ func (p *Provider) overrideWith(other Provider) {
 }
 
 func (p *Provider) setDefaults() {
-	p.Name = gosettings.DefaultComparable(p.Name, providers.PrivateInternetAccess)
+	p.Name = gosettings.DefaultComparable(p.Name, providers.Protonvpn)
 	p.PortForwarding.setDefaults()
 	p.ServerSelection.setDefaults(p.Name, *p.PortForwarding.Enabled)
 	p.AllowAPIWithoutVPN = gosettings.DefaultPointer(p.AllowAPIWithoutVPN, false)
@@ -117,7 +101,7 @@ func (p Provider) toLinesNode() (node *gotree.Node) {
 func (p *Provider) read(r *reader.Reader, vpnType string) (err error) {
 	p.Name = readVPNServiceProvider(r, vpnType)
 
-	err = p.ServerSelection.read(r, p.Name, vpnType)
+	err = p.ServerSelection.read(r, vpnType)
 	if err != nil {
 		return fmt.Errorf("server selection: %w", err)
 	}
@@ -145,10 +129,5 @@ func readVPNServiceProvider(r *reader.Reader, vpnType string) (vpnProvider strin
 		return ""
 	}
 
-	vpnProvider = strings.ToLower(vpnProvider)
-	if vpnProvider == "pia" { // retro compatibility
-		return providers.PrivateInternetAccess
-	}
-
-	return vpnProvider
+	return strings.ToLower(vpnProvider)
 }

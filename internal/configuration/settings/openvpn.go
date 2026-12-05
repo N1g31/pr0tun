@@ -4,7 +4,6 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
-	"regexp"
 	"strings"
 
 	"github.com/qdm12/gluetun/internal/constants/openvpn"
@@ -45,12 +44,10 @@ type OpenVPN struct {
 	// It is ignored if it is set to the empty string.
 	Auth *string `json:"auth"`
 	// Cert is the base64 encoded DER of an OpenVPN certificate for the <cert> block.
-	// This is notably used by Cyberghost and VPN secure.
 	// It can be set to the empty string to be ignored.
 	// It cannot be nil in the internal state.
 	Cert *string `json:"cert"`
 	// Key is the base64 encoded DER of an OpenVPN key.
-	// This is used by Cyberghost and VPN Unlimited.
 	// It can be set to the empty string to be ignored.
 	// It cannot be nil in the internal state.
 	Key *string `json:"key"`
@@ -82,8 +79,6 @@ type OpenVPN struct {
 	Flags []string `json:"flags"`
 }
 
-var ivpnAccountID = regexp.MustCompile(`^(i|ivpn)\-[a-zA-Z0-9]{4}\-[a-zA-Z0-9]{4}\-[a-zA-Z0-9]{4}$`)
-
 func (o OpenVPN) validate(vpnProvider string) (err error) {
 	// Validate version
 	validVersions := []string{openvpn.Openvpn25, openvpn.Openvpn27}
@@ -92,19 +87,13 @@ func (o OpenVPN) validate(vpnProvider string) (err error) {
 	}
 
 	isCustom := vpnProvider == providers.Custom
-	isUserRequired := !isCustom &&
-		vpnProvider != providers.Airvpn &&
-		vpnProvider != providers.VPNSecure
-
-	if isUserRequired && *o.User == "" {
-		return errors.New("user is empty")
-	}
-
-	passwordRequired := isUserRequired &&
-		(vpnProvider != providers.Ivpn || !ivpnAccountID.MatchString(*o.User))
-
-	if passwordRequired && *o.Password == "" {
-		return errors.New("password is empty")
+	if !isCustom {
+		switch {
+		case *o.User == "":
+			return errors.New("user is empty")
+		case *o.Password == "":
+			return errors.New("password is empty")
+		}
 	}
 
 	err = validateOpenVPNConfigFilepath(isCustom, *o.ConfFile)
@@ -112,17 +101,17 @@ func (o OpenVPN) validate(vpnProvider string) (err error) {
 		return fmt.Errorf("custom configuration file: %w", err)
 	}
 
-	err = validateOpenVPNClientCertificate(vpnProvider, *o.Cert)
+	err = validateBase64(*o.Cert)
 	if err != nil {
 		return fmt.Errorf("client certificate: %w", err)
 	}
 
-	err = validateOpenVPNClientKey(vpnProvider, *o.Key)
+	err = validateBase64(*o.Key)
 	if err != nil {
 		return fmt.Errorf("client key: %w", err)
 	}
 
-	err = validateOpenVPNEncryptedKey(vpnProvider, *o.EncryptedKey)
+	err = validateBase64(*o.EncryptedKey)
 	if err != nil {
 		return fmt.Errorf("encrypted key: %w", err)
 	}
@@ -172,69 +161,13 @@ func validateOpenVPNConfigFilepath(isCustom bool,
 	return nil
 }
 
-func validateOpenVPNClientCertificate(vpnProvider,
-	clientCert string,
-) (err error) {
-	switch vpnProvider {
-	case
-		providers.Airvpn,
-		providers.Cyberghost,
-		providers.VPNSecure,
-		providers.VPNUnlimited:
-		if clientCert == "" {
-			return errors.New("missing value")
-		}
-	}
-
-	if clientCert == "" {
+func validateBase64(value string) (err error) {
+	if value == "" {
 		return nil
 	}
 
-	_, err = base64.StdEncoding.DecodeString(clientCert)
-	if err != nil {
-		return err
-	}
-	return nil
-}
-
-func validateOpenVPNClientKey(vpnProvider, clientKey string) (err error) {
-	switch vpnProvider {
-	case
-		providers.Airvpn,
-		providers.Cyberghost,
-		providers.VPNUnlimited:
-		if clientKey == "" {
-			return errors.New("missing value")
-		}
-	}
-
-	if clientKey == "" {
-		return nil
-	}
-
-	_, err = base64.StdEncoding.DecodeString(clientKey)
-	if err != nil {
-		return err
-	}
-	return nil
-}
-
-func validateOpenVPNEncryptedKey(vpnProvider,
-	encryptedPrivateKey string,
-) (err error) {
-	if vpnProvider == providers.VPNSecure && encryptedPrivateKey == "" {
-		return errors.New("missing value")
-	}
-
-	if encryptedPrivateKey == "" {
-		return nil
-	}
-
-	_, err = base64.StdEncoding.DecodeString(encryptedPrivateKey)
-	if err != nil {
-		return err
-	}
-	return nil
+	_, err = base64.StdEncoding.DecodeString(value)
+	return err
 }
 
 func (o *OpenVPN) copy() (copied OpenVPN) {
@@ -278,14 +211,10 @@ func (o *OpenVPN) overrideWith(other OpenVPN) {
 	o.Flags = gosettings.OverrideWithSlice(o.Flags, other.Flags)
 }
 
-func (o *OpenVPN) setDefaults(vpnProvider string) {
+func (o *OpenVPN) setDefaults() {
 	o.Version = gosettings.DefaultComparable(o.Version, openvpn.Openvpn27)
 	o.User = gosettings.DefaultPointer(o.User, "")
-	if vpnProvider == providers.Mullvad {
-		o.Password = gosettings.DefaultPointer(o.Password, "m")
-	} else {
-		o.Password = gosettings.DefaultPointer(o.Password, "")
-	}
+	o.Password = gosettings.DefaultPointer(o.Password, "")
 
 	o.ConfFile = gosettings.DefaultPointer(o.ConfFile, "")
 	o.Auth = gosettings.DefaultPointer(o.Auth, "")
@@ -355,8 +284,8 @@ func (o OpenVPN) toLinesNode() (node *gotree.Node) {
 
 // WithDefaults is a shorthand using setDefaults.
 // It's used in unit tests in other packages.
-func (o OpenVPN) WithDefaults(provider string) OpenVPN {
-	o.setDefaults(provider)
+func (o OpenVPN) WithDefaults() OpenVPN {
+	o.setDefaults()
 	return o
 }
 

@@ -30,28 +30,20 @@ func Test_Wireguard_validate(t *testing.T) {
 				Interface:                   "wg0",
 				Implementation:              "auto",
 			},
-			vpnProvider: providers.Nordvpn,
+			vpnProvider: providers.Protonvpn,
 		},
 		"private_key_not_set": {
 			settings: Wireguard{
 				PrivateKey: new(""),
 			},
-			vpnProvider: providers.Nordvpn,
+			vpnProvider: providers.Protonvpn,
 			errMessage:  "private key is not set",
 		},
-		"private_key_access_token_nordvpn": {
+		"private_key_invalid": {
 			settings: Wireguard{
 				PrivateKey: new(strings.Repeat("a", 64)), // 48 bytes once base64 decoded
 			},
-			vpnProvider: providers.Nordvpn,
-			errMessage: "private key is not valid: wgtypes: incorrect key size: 48 - " +
-				"you might be using your access token instead of the Wireguard private key",
-		},
-		"private_key_access_token_mullvad": {
-			settings: Wireguard{
-				PrivateKey: new(strings.Repeat("a", 64)), // 48 bytes once base64 decoded
-			},
-			vpnProvider: providers.Mullvad,
+			vpnProvider: providers.Protonvpn,
 			errMessage:  "private key is not valid: wgtypes: incorrect key size: 48",
 		},
 	}
@@ -60,7 +52,7 @@ func Test_Wireguard_validate(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
-			err := testCase.settings.validate(testCase.vpnProvider, testCase.ipv6Supported, testCase.amneziawg)
+			err := testCase.settings.validate(testCase.ipv6Supported, testCase.amneziawg)
 
 			if testCase.errMessage == "" {
 				assert.NoError(t, err)
@@ -79,28 +71,11 @@ func Test_Wireguard_setDefaults(t *testing.T) {
 		vpnProvider string
 		expected    Wireguard
 	}{
-		"nordvpn_default_address": {
-			vpnProvider: providers.Nordvpn,
-			expected: Wireguard{
-				PrivateKey:   new(""),
-				PreSharedKey: new(""),
-				Addresses:    []netip.Prefix{netip.MustParsePrefix("10.5.0.2/32")},
-				AllowedIPs: []netip.Prefix{
-					netip.MustParsePrefix("0.0.0.0/0"),
-					netip.MustParsePrefix("::/0"),
-				},
-				Interface:                   "wg0",
-				PersistentKeepaliveInterval: new(time.Duration(0)),
-				MTU:                         new(uint32(0)),
-				Implementation:              "auto",
-				GSO:                         new(true),
-			},
-		},
-		"nordvpn_user_addresses_kept": {
+		"custom_user_addresses_kept": {
 			settings: Wireguard{
 				Addresses: []netip.Prefix{netip.MustParsePrefix("1.2.3.4/32")},
 			},
-			vpnProvider: providers.Nordvpn,
+			vpnProvider: providers.Custom,
 			expected: Wireguard{
 				PrivateKey:   new(""),
 				PreSharedKey: new(""),

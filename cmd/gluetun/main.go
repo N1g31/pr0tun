@@ -16,8 +16,6 @@ import (
 	_ "time/tzdata"
 
 	_ "github.com/breml/rootcerts"
-	"github.com/qdm12/dns/v2/pkg/doh"
-	dnsprovider "github.com/qdm12/dns/v2/pkg/provider"
 	"github.com/qdm12/gluetun/internal/alpine"
 	"github.com/qdm12/gluetun/internal/boringpoll"
 	"github.com/qdm12/gluetun/internal/cli"
@@ -40,15 +38,12 @@ import (
 	"github.com/qdm12/gluetun/internal/pprof"
 	"github.com/qdm12/gluetun/internal/provider"
 	"github.com/qdm12/gluetun/internal/publicip"
-	"github.com/qdm12/gluetun/internal/restrictednet"
 	"github.com/qdm12/gluetun/internal/routing"
 	"github.com/qdm12/gluetun/internal/server"
 	"github.com/qdm12/gluetun/internal/shadowsocks"
 	"github.com/qdm12/gluetun/internal/socks5"
 	"github.com/qdm12/gluetun/internal/storage"
 	updater "github.com/qdm12/gluetun/internal/updater/loop"
-	"github.com/qdm12/gluetun/internal/updater/resolver"
-	"github.com/qdm12/gluetun/internal/updater/unzip"
 	"github.com/qdm12/gluetun/internal/vpn"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/reader/sources/env"
@@ -428,35 +423,11 @@ func _main(ctx context.Context, buildInfo models.BuildInformation,
 	go healthcheckServer.Run(healthServerCtx, healthServerDone)
 	healthChecker := healthcheck.NewChecker(healthLogger)
 
-	// Note: we use a separate DoH dialer for the VPN servers data updater, separate from the
-	// main DNS local server to make sure no request is blocked by filters.
-	dohDialer, err := doh.New(doh.Settings{
-		UpstreamResolvers: []dnsprovider.Provider{dnsprovider.Cloudflare(), dnsprovider.Google()},
-	})
-	if err != nil {
-		return fmt.Errorf("creating updater DoH dialer: %w", err)
-	}
 	updaterLogger := logger.New(log.SetComponent("updater"))
 
-	// Used by providers making a single API request when the VPN is not
-	// connected yet, to get dynamic information such as the default ports.
-	// The client is only used by a provider when the user allows API access
-	// without the VPN tunnel, which is off by default.
-	restrictedNetClient := restrictednet.New(restrictednet.Settings{
-		DefaultInterface: defaultRoutes[0].NetInterface,
-		IPv6Supported:    new(ipv6Supported),
-		Firewall:         firewallConf,
-		UpstreamResolvers: []dnsprovider.Provider{
-			dnsprovider.Cloudflare(), dnsprovider.Google(),
-		},
-	})
-
-	unzipper := unzip.New(httpClient)
-	parallelResolver := resolver.NewParallelResolver(dohDialer)
 	openvpnFileExtractor := extract.New()
-	providers := provider.NewProviders(storage, time.Now, updaterLogger,
-		httpClient, unzipper, parallelResolver, openvpnFileExtractor, allSettings.Updater,
-		restrictedNetClient, *allSettings.VPN.Provider.AllowAPIWithoutVPN)
+	providers := provider.NewProviders(storage, updaterLogger, httpClient,
+		openvpnFileExtractor, allSettings.Updater)
 
 	boringPollLogger := logger.New(log.SetComponent("boring poll"))
 	boringPoll := boringpoll.New(httpClient, boringPollLogger, allSettings.BoringPoll)

@@ -5,7 +5,6 @@ import (
 	"net/netip"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings/helpers"
 	"github.com/qdm12/gluetun/internal/constants"
 	"github.com/qdm12/gluetun/internal/constants/providers"
 	"github.com/qdm12/gosettings"
@@ -50,78 +49,17 @@ func (o OpenVPNSelection) validate(vpnProvider string) (err error) {
 		return fmt.Errorf("network protocol: %w", err)
 	}
 
-	// Validate TCP
-	if o.Protocol == constants.TCP && helpers.IsOneOf(
-		vpnProvider,
-		providers.Giganews,
-		providers.Ipvanish,
-		providers.Vyprvpn,
-	) {
-		return fmt.Errorf("TCP protocol is not supported: for VPN service provider %s", vpnProvider)
-	}
-
 	// Validate CustomPort
-	if *o.CustomPort != 0 {
-		switch vpnProvider {
-		// no restriction on port
-		case providers.Custom, providers.Cyberghost, providers.HideMyAss,
-			providers.Privatevpn, providers.Purevpn, providers.Torguard:
-		// no custom port allowed
-		case providers.Expressvpn, providers.Fastestvpn,
-			providers.Giganews, providers.Ipvanish,
-			providers.Surfshark, providers.VPNSecure,
-			providers.VPNUnlimited, providers.Vyprvpn:
-			return fmt.Errorf("custom endpoint port is not allowed: for VPN service provider %s", vpnProvider)
-		default:
-			var allowedTCP, allowedUDP []uint16
-			switch vpnProvider {
-			case providers.Airvpn:
-				allowedTCP = []uint16{
-					53, 80, 443, // IP in 1, 3
-					1194, 2018, 41185, // IP in 1, 2, 3, 4
-				}
-				allowedUDP = []uint16{53, 80, 443, 1194, 2018, 41185}
-			case providers.Ivpn:
-				allowedTCP = []uint16{80, 443, 1143}
-				allowedUDP = []uint16{53, 1194, 2049, 2050}
-			case providers.Mullvad:
-				allowedTCP = []uint16{80, 443, 1401}
-				allowedUDP = []uint16{53, 1194, 1195, 1196, 1197, 1300, 1301, 1302, 1303, 1400}
-			case providers.Nordvpn:
-				// Servers are being converted one at a time, the newest ones serving
-				// tcp 80 and udp 53, the previous generation tcp 443 and udp 1194,
-				// and the legacy server archives also exposing 1231 and 1234.
-				allowedTCP = []uint16{80, 443, 1231, 1234}
-				allowedUDP = []uint16{53, 1194, 1231, 1234}
-			case providers.Privado:
-				allowedTCP = []uint16{443, 1194, 8080, 8443}
-				allowedUDP = []uint16{443, 1194, 8080, 8443}
-			case providers.PrivateInternetAccess:
-				// Ports of the groups served by their API, plus legacy ports of the
-				// retired *.privacy.network estate, for servers data not updated yet.
-				allowedTCP = []uint16{80, 110, 443, 501, 502, 853, 8443}
-				allowedUDP = []uint16{53, 123, 853, 1194, 1197, 1198, 8080, 9201}
-			case providers.Protonvpn:
-				allowedTCP = []uint16{443, 5995, 8443}
-				allowedUDP = []uint16{80, 443, 1194, 4569, 5060, 51820}
-			case providers.SlickVPN:
-				allowedTCP = []uint16{443, 8080, 8888}
-				allowedUDP = []uint16{443, 8080, 8888}
-			case providers.Windscribe:
-				allowedTCP = []uint16{21, 22, 80, 123, 143, 443, 587, 1194, 3306, 8080, 54783}
-				allowedUDP = []uint16{53, 80, 123, 443, 1194, 54783}
-			default:
-				panic(fmt.Sprintf("VPN provider %s has no registered allowed ports", vpnProvider))
-			}
-
-			allowedPorts := allowedUDP
-			if o.Protocol == constants.TCP {
-				allowedPorts = allowedTCP
-			}
-			err = validate.IsOneOf(*o.CustomPort, allowedPorts...)
-			if err != nil {
-				return fmt.Errorf("custom endpoint port is not allowed: for VPN service provider %s: %w", vpnProvider, err)
-			}
+	if *o.CustomPort != 0 && vpnProvider == providers.Protonvpn {
+		allowedTCP := []uint16{443, 5995, 8443}
+		allowedUDP := []uint16{80, 443, 1194, 4569, 5060, 51820}
+		allowedPorts := allowedUDP
+		if o.Protocol == constants.TCP {
+			allowedPorts = allowedTCP
+		}
+		err = validate.IsOneOf(*o.CustomPort, allowedPorts...)
+		if err != nil {
+			return fmt.Errorf("custom endpoint port is not allowed: for VPN service provider %s: %w", vpnProvider, err)
 		}
 	}
 

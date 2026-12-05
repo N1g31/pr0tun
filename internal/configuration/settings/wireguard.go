@@ -59,25 +59,14 @@ var regexpInterfaceName = regexp.MustCompile(`^[a-zA-Z0-9_]+$`)
 
 // Validate validates Wireguard settings.
 // It should only be ran if the VPN type chosen is Wireguard or AmneziaWg.
-func (w Wireguard) validate(vpnProvider string, ipv6Supported, amneziawg bool) (err error) {
+func (w Wireguard) validate(ipv6Supported, amneziawg bool) (err error) {
 	// Validate PrivateKey
 	if *w.PrivateKey == "" {
 		return errors.New("private key is not set")
 	}
 	_, err = wgtypes.ParseKey(*w.PrivateKey)
 	if err != nil {
-		err = fmt.Errorf("private key is not valid: %w", err)
-		if vpnProvider == providers.Nordvpn &&
-			strings.HasSuffix(err.Error(), "wgtypes: incorrect key size: 48") {
-			err = fmt.Errorf("%w - you might be using your access token instead of the Wireguard private key", err)
-		}
-		return err
-	}
-
-	if vpnProvider == providers.Airvpn {
-		if *w.PreSharedKey == "" {
-			return errors.New("pre-shared key is not set")
-		}
+		return fmt.Errorf("private key is not valid: %w", err)
 	}
 
 	// Validate PreSharedKey
@@ -168,12 +157,7 @@ func (w *Wireguard) overrideWith(other Wireguard) {
 func (w *Wireguard) setDefaults(vpnProvider string) {
 	w.PrivateKey = gosettings.DefaultPointer(w.PrivateKey, "")
 	w.PreSharedKey = gosettings.DefaultPointer(w.PreSharedKey, "")
-	switch vpnProvider {
-	case providers.Nordvpn:
-		defaultNordVPNAddress := netip.AddrFrom4([4]byte{10, 5, 0, 2})
-		defaultNordVPNPrefix := netip.PrefixFrom(defaultNordVPNAddress, defaultNordVPNAddress.BitLen())
-		w.Addresses = gosettings.DefaultSlice(w.Addresses, []netip.Prefix{defaultNordVPNPrefix})
-	case providers.Protonvpn:
+	if vpnProvider == providers.Protonvpn {
 		defaultAddresses := []netip.Prefix{
 			netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 2, 0, 2}), netip.IPv4Unspecified().BitLen()),
 			// 2a07:b944::2:2/128
@@ -260,7 +244,7 @@ func (w *Wireguard) read(r *reader.Reader, amneziaWG bool) (err error) {
 
 	addressStrings := r.CSV(prefix+"_ADDRESSES", reader.RetroKeys(prefix+"_ADDRESS"))
 	// WARNING: do not initialize w.Addresses to an empty slice
-	// or the defaults for nordvpn will not work.
+	// or the defaults for protonvpn will not work.
 	for _, addressString := range addressStrings {
 		addressString = strings.TrimSpace(addressString)
 		if addressString == "" {

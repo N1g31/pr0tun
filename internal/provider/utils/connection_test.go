@@ -42,7 +42,7 @@ func Test_GetConnection(t *testing.T) {
 				{VPN: vpn.OpenVPN, UDP: true},
 			},
 			serverSelection: settings.ServerSelection{}.
-				WithDefaults(providers.Mullvad),
+				WithDefaults(providers.Protonvpn),
 			defaults: ConnectionDefaults{
 				OpenVPNTCPPort: 1,
 				OpenVPNUDPPort: 1,
@@ -61,7 +61,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: settings.ServerSelection{}.
-				WithDefaults(providers.Mullvad),
+				WithDefaults(providers.Protonvpn),
 			defaults:   NewConnectionDefaults(443, 1194, 58820),
 			randSource: rand.NewSource(0),
 			connections: []models.Connection{{
@@ -83,7 +83,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: settings.ServerSelection{}.
-				WithDefaults(providers.Mullvad),
+				WithDefaults(providers.Protonvpn),
 			defaults:   NewConnectionDefaults(443, 1194, 58820),
 			randSource: rand.NewSource(0),
 			connections: []models.Connection{{
@@ -105,7 +105,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: func() settings.ServerSelection {
-				ss := settings.ServerSelection{}.WithDefaults(providers.Mullvad)
+				ss := settings.ServerSelection{}.WithDefaults(providers.Protonvpn)
 				ss.OpenVPN.Protocol = constants.TCP
 				return ss
 			}(),
@@ -130,7 +130,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: settings.ServerSelection{}.
-				WithDefaults(providers.Mullvad),
+				WithDefaults(providers.Protonvpn),
 			defaults:   NewConnectionDefaults(443, 1194, 58820),
 			randSource: rand.NewSource(0),
 			connections: []models.Connection{{
@@ -152,7 +152,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: func() settings.ServerSelection {
-				ss := settings.ServerSelection{}.WithDefaults(providers.Mullvad)
+				ss := settings.ServerSelection{}.WithDefaults(providers.Protonvpn)
 				*ss.OpenVPN.CustomPort = 1194
 				return ss
 			}(),
@@ -177,7 +177,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: func() settings.ServerSelection {
-				ss := settings.ServerSelection{}.WithDefaults(providers.Mullvad)
+				ss := settings.ServerSelection{}.WithDefaults(providers.Protonvpn)
 				*ss.OpenVPN.CustomPort = 1194
 				return ss
 			}(),
@@ -201,7 +201,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: settings.ServerSelection{}.
-				WithDefaults(providers.Mullvad),
+				WithDefaults(providers.Protonvpn),
 			defaults:   NewConnectionDefaults(443, 1194, 58820),
 			randSource: rand.NewSource(0),
 			connections: []models.Connection{{
@@ -223,7 +223,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: settings.ServerSelection{}.
-				WithDefaults(providers.Mullvad),
+				WithDefaults(providers.Protonvpn),
 			defaults:      NewConnectionDefaults(443, 1194, 58820),
 			ipv6Supported: true,
 			randSource:    rand.NewSource(0),
@@ -253,7 +253,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 			},
 			serverSelection: settings.ServerSelection{}.
-				WithDefaults(providers.Mullvad),
+				WithDefaults(providers.Protonvpn),
 			defaults:   NewConnectionDefaults(443, 1194, 58820),
 			randSource: rand.NewSource(0),
 			connections: []models.Connection{{
@@ -291,7 +291,7 @@ func Test_GetConnection(t *testing.T) {
 				VPN:       vpn.OpenVPN,
 				Mode:      "ordered",
 				Countries: []string{"Poland", "Germany"},
-			}.WithDefaults(providers.Mullvad),
+			}.WithDefaults(providers.Protonvpn),
 			defaults: NewConnectionDefaults(443, 1194, 58820),
 			connections: []models.Connection{{
 				Type:     vpn.OpenVPN,
@@ -325,7 +325,7 @@ func Test_GetConnection(t *testing.T) {
 				Mode:      "ordered",
 				Countries: []string{"Germany", "Poland"},
 				Cities:    []string{"Berlin", "Warsaw"},
-			}.WithDefaults(providers.Mullvad),
+			}.WithDefaults(providers.Protonvpn),
 			defaults: NewConnectionDefaults(443, 1194, 58820),
 			connections: []models.Connection{{
 				Type:     vpn.OpenVPN,
@@ -352,7 +352,7 @@ func Test_GetConnection(t *testing.T) {
 				VPN:       vpn.OpenVPN,
 				Mode:      "ordered",
 				Countries: []string{"Poland"},
-			}.WithDefaults(providers.Mullvad),
+			}.WithDefaults(providers.Protonvpn),
 			defaults:      NewConnectionDefaults(443, 1194, 58820),
 			ipv6Supported: true,
 			connections: []models.Connection{{
@@ -384,7 +384,7 @@ func Test_GetConnection(t *testing.T) {
 				VPN:       vpn.OpenVPN,
 				Mode:      "ordered",
 				Countries: []string{"Poland", "Germany"},
-			}.WithDefaults(providers.Mullvad),
+			}.WithDefaults(providers.Protonvpn),
 			defaults:      NewConnectionDefaults(443, 1194, 58820),
 			ipv6Supported: true,
 			connections: []models.Connection{{
@@ -406,7 +406,7 @@ func Test_GetConnection(t *testing.T) {
 				},
 				Hostname: "name",
 			}},
-			serverSelection: settings.ServerSelection{}.WithDefaults(providers.Mullvad),
+			serverSelection: settings.ServerSelection{}.WithDefaults(providers.Protonvpn),
 			defaults:        NewConnectionDefaults(443, 1194, 58820),
 			connections: []models.Connection{
 				{Type: vpn.OpenVPN, IP: netip.AddrFrom4([4]byte{1, 1, 1, 1}), Protocol: constants.UDP, Port: 5565, Hostname: "name"}, //nolint:lll
@@ -486,7 +486,7 @@ func Test_GetConnection_ordered_selection_mode_fallback(t *testing.T) {
 		VPN:       vpn.OpenVPN,
 		Mode:      "ordered",
 		Countries: []string{"Poland", "Germany", "Czechia"},
-	}.WithDefaults(providers.Mullvad)
+	}.WithDefaults(providers.Protonvpn)
 	defaults := NewConnectionDefaults(443, 1194, 58820)
 
 	storage := common.NewMockStorage(ctrl)

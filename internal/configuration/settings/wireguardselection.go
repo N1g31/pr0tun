@@ -8,7 +8,6 @@ import (
 	"github.com/qdm12/gluetun/internal/constants/providers"
 	"github.com/qdm12/gosettings"
 	"github.com/qdm12/gosettings/reader"
-	"github.com/qdm12/gosettings/validate"
 	"github.com/qdm12/gotree"
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 )
@@ -22,10 +21,8 @@ type WireguardSelection struct {
 	// It can never be the zero value in the internal state.
 	EndpointIP netip.Addr `json:"endpoint_ip"`
 	// EndpointPort is a the server port to use for the VPN server.
-	// It is optional for VPN providers IVPN, Mullvad, Surfshark
-	// and Windscribe, and compulsory for the others.
-	// When optional, it can be set to 0 to indicate not use
-	// a custom endpoint port. It cannot be nil in the internal
+	// It is compulsory for the custom provider and cannot be
+	// set for other providers. It cannot be nil in the internal
 	// state.
 	EndpointPort *uint16 `json:"endpoint_port"`
 	// PublicKey is the server public key.
@@ -37,69 +34,24 @@ type WireguardSelection struct {
 // Validate validates WireguardSelection settings.
 // It should only be ran if the VPN type chosen is Wireguard.
 func (w WireguardSelection) validate(vpnProvider string) (err error) {
-	// Validate EndpointIP
 	switch vpnProvider {
-	case providers.Airvpn, providers.Fastestvpn, providers.Ivpn,
-		providers.Mullvad, providers.Nordvpn, providers.Protonvpn,
-		providers.Surfshark, providers.Windscribe:
-		// endpoint IP addresses are baked in
 	case providers.Custom:
-		if !w.EndpointIP.IsValid() || w.EndpointIP.IsUnspecified() {
+		switch {
+		case !w.EndpointIP.IsValid() || w.EndpointIP.IsUnspecified():
 			return errors.New("endpoint IP is not set")
-		}
-	default: // Providers not supporting Wireguard
-	}
-
-	// Validate EndpointPort
-	switch vpnProvider {
-	// EndpointPort is required
-	case providers.Custom:
-		if *w.EndpointPort == 0 {
+		case *w.EndpointPort == 0:
 			return errors.New("endpoint port is not set")
+		case w.PublicKey == "":
+			return errors.New("public key is not set")
 		}
-	// EndpointPort cannot be set
-	case providers.Fastestvpn, providers.Nordvpn,
-		providers.Protonvpn, providers.Surfshark:
+	case providers.Protonvpn:
+		// endpoint IP addresses are baked in
 		if *w.EndpointPort != 0 {
 			return errors.New("endpoint port is set")
 		}
-	case providers.Airvpn, providers.Ivpn, providers.Mullvad, providers.Windscribe:
-		// EndpointPort is optional and can be 0
-		if *w.EndpointPort == 0 {
-			break // no custom endpoint port set
-		}
-		if vpnProvider == providers.Mullvad {
-			break // no restriction on custom endpoint port value
-		}
-		var allowed []uint16
-		switch vpnProvider {
-		case providers.Airvpn:
-			allowed = []uint16{1637, 47107}
-		case providers.Ivpn:
-			allowed = []uint16{2049, 2050, 53, 30587, 41893, 48574, 58237}
-		case providers.Windscribe:
-			allowed = []uint16{53, 80, 123, 443, 1194, 65142}
-		}
-
-		err = validate.IsOneOf(*w.EndpointPort, allowed...)
-		if err == nil {
-			break
-		}
-		return fmt.Errorf("endpoint port is not allowed: for VPN service provider %s: %w", vpnProvider, err)
 	default: // Providers not supporting Wireguard
 	}
 
-	// Validate PublicKey
-	switch vpnProvider {
-	case providers.Fastestvpn, providers.Ivpn, providers.Mullvad,
-		providers.Surfshark, providers.Windscribe:
-		// public keys are baked in
-	case providers.Custom:
-		if w.PublicKey == "" {
-			return errors.New("public key is not set")
-		}
-	default: // Providers not supporting Wireguard
-	}
 	if w.PublicKey != "" {
 		_, err := wgtypes.ParseKey(w.PublicKey)
 		if err != nil {

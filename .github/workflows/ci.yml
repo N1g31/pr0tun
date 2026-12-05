@@ -71,8 +71,7 @@ jobs:
       - name: Run integration tests in test container
         run: |
           docker run --rm --cap-add=NET_ADMIN --entrypoint go test-container test -tags=integration \
-          ./internal/restrictednet ./internal/configuration/settings \
-          ./internal/provider/privateinternetaccess
+          ./internal/restrictednet ./internal/configuration/settings
 
       - name: Verify dev cross platform compatibility
         run: docker build --target xcompile .
@@ -124,10 +123,6 @@ jobs:
       - name: Build utility
         run: go build -C ./ci -o runner ./cmd/main.go
 
-      - name: Run Gluetun container with Mullvad configuration
-        run: echo -e "${{ secrets.MULLVAD_WIREGUARD_PRIVATE_KEY }}\n${{
-          secrets.MULLVAD_WIREGUARD_ADDRESS }}" | ./ci/runner mullvad
-
       - name: Run Gluetun container with ProtonVPN Wireguard and port forwarding
           configuration
         run:
@@ -139,29 +134,6 @@ jobs:
         run: echo -e "${{ secrets.PROTONVPN_OPENVPN_USER }}\n${{
           secrets.PROTONVPN_OPENVPN_PASSWORD }}" | ./ci/runner
           protonvpn-openvpn-port-forwarding
-
-      # - name:
-      #     Run Gluetun container with Private Internet Access OpenVPN and port
-      #     forwarding configuration
-      #   run: echo -e "${{ secrets.PRIVATEINTERNETACCESS_OPENVPN_USER }}\n${{
-      #     secrets.PRIVATEINTERNETACCESS_OPENVPN_PASSWORD }}" | ./ci/runner
-      #     private-internet-access-openvpn-port-forwarding
-
-      - name: Run Gluetun container with AirVPN Wireguard configuration
-        run: echo -e "${{ secrets.AIRVPN_WIREGUARD_PRIVATE_KEY }}\n${{
-          secrets.AIRVPN_WIREGUARD_PRESHARED_KEY }}\n${{
-          secrets.AIRVPN_WIREGUARD_ADDRESSES }}" | ./ci/runner airvpn-wireguard
-
-      - name: Run Gluetun container with AirVPN OpenVPN configuration
-        run: echo -e "${{ secrets.AIRVPN_OPENVPN_KEY }}\n${{ secrets.AIRVPN_OPENVPN_CERT }}" | ./ci/runner airvpn-openvpn
-
-      - name: Run Gluetun container with Windscribe Wireguard configuration
-        run: echo -e "${{ secrets.WINDSCRIBE_WIREGUARD_PRIVATE_KEY }}\n${{
-          secrets.WINDSCRIBE_WIREGUARD_PRESHARED_KEY }}\n${{
-          secrets.WINDSCRIBE_WIREGUARD_ADDRESSES }}" | ./ci/runner windscribe-wireguard
-
-      - name: Run Gluetun container with Windscribe OpenVPN configuration
-        run: echo -e "${{ secrets.WINDSCRIBE_OPENVPN_USER }}\n${{ secrets.WINDSCRIBE_OPENVPN_PASSWORD }}" | ./ci/runner windscribe-openvpn
 
   codeql:
     runs-on: ubuntu-latest

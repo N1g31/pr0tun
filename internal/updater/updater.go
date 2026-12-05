@@ -62,8 +62,6 @@ func (u *Updater) UpdateServers(ctx context.Context, providers []string,
 		u.logger.Info("updating " + caser.String(providerName) + " servers...")
 
 		fetcher := u.providers.Get(providerName)
-		// TODO support servers offering only TCP or only UDP
-		// for NordVPN and PureVPN
 		err := u.updateProvider(ctx, fetcher, manifest, minRatio)
 		switch {
 		case err == nil:
