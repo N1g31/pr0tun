@@ -68,6 +68,7 @@ This asks for the credentials password first and then prints the selected provid
 ### Container run
 
 Run a container using the image `pr0tun` and the encrypted credentials with the `run` command.
+Build that image first from the repository root with `docker build -t pr0tun .`, or tag the published image with `docker tag ghcr.io/v1kt0r-ux/pr0tun pr0tun`.
 For example:
 
 ```sh
