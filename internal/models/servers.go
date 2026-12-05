@@ -120,7 +120,7 @@ func (a *AllServers) UnmarshalJSON(data []byte) (err error) {
 
 	for key, value := range keyValues {
 		if _, ok := allProvidersSet[key]; !ok {
-			// not a provider known by Gluetun
+			// not a provider known by pr0tun
 			// or a non-servers field.
 			continue
 		}

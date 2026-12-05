@@ -32,7 +32,7 @@ func Test_Unzipper_FetchAndExtract(t *testing.T) {
 		"default user agent": {
 			ctxModifiers:      func(ctx context.Context) context.Context { return ctx },
 			serverStatusCode:  http.StatusOK,
-			expectedUserAgent: "gluetun",
+			expectedUserAgent: "pr0tun",
 			expectedSecFetch:  "",
 			expectedContents:  map[string][]byte{"server.ovpn": []byte(ovpnContent)},
 		},
@@ -48,7 +48,7 @@ func Test_Unzipper_FetchAndExtract(t *testing.T) {
 		"browser navigation": {
 			ctxModifiers:      WithBrowserNavigation,
 			serverStatusCode:  http.StatusOK,
-			expectedUserAgent: "gluetun",
+			expectedUserAgent: "pr0tun",
 			expectedSecFetch:  "navigate",
 			expectedContents:  map[string][]byte{"server.ovpn": []byte(ovpnContent)},
 		},
@@ -65,7 +65,7 @@ func Test_Unzipper_FetchAndExtract(t *testing.T) {
 		"status code not ok": {
 			ctxModifiers:       WithBrowserNavigation,
 			serverStatusCode:   http.StatusForbidden,
-			expectedUserAgent:  "gluetun",
+			expectedUserAgent:  "pr0tun",
 			expectedSecFetch:   "navigate",
 			expectedErrMessage: "HTTP status code not OK",
 		},

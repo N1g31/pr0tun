@@ -168,17 +168,13 @@ func _main(ctx context.Context, buildInfo models.BuildInformation,
 		return err
 	}
 	splashSettings := gosplash.Settings{
-		User:         "qdm12",
-		Repository:   "gluetun",
-		Emails:       []string{"quentin.mcgaw@gmail.com"},
+		User:         "v1kt0r-ux",
+		Repository:   "pr0tun",
 		Version:      buildInfo.Version,
 		Commit:       buildInfo.Commit,
 		Created:      buildInfo.Created,
 		Announcement: "Your servers data files are now migrated to /gluetun/servers/",
 		AnnounceExp:  announcementExp,
-		// Sponsor information
-		PaypalUser:    "qmcgaw",
-		GithubSponsor: "qdm12",
 	}
 	for _, line := range gosplash.MakeLines(splashSettings) {
 		fmt.Println(line)
@@ -305,7 +301,7 @@ func _main(ctx context.Context, buildInfo models.BuildInformation,
 
 	if err := routingConf.Setup(); err != nil {
 		if strings.Contains(err.Error(), "operation not permitted") {
-			logger.Warn("💡 Tip: Are you passing NET_ADMIN capability to gluetun?")
+			logger.Warn("💡 Tip: Are you passing NET_ADMIN capability to pr0tun?")
 		}
 		return fmt.Errorf("setting up routing: %w", err)
 	}
@@ -499,7 +495,7 @@ func _main(ctx context.Context, buildInfo models.BuildInformation,
 	<-httpServerReady
 	controlGroupHandler.Add(httpServerHandler)
 
-	orderHandler := goshutdown.NewOrderHandler("gluetun",
+	orderHandler := goshutdown.NewOrderHandler("pr0tun",
 		order.OptionTimeout(totalShutdownTimeout),
 		order.OptionOnSuccess(defaultShutdownOnSuccess),
 		order.OptionOnFailure(defaultShutdownOnFailure))

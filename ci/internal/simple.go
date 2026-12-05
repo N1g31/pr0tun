@@ -34,7 +34,7 @@ func runContainerTest(ctx context.Context, env []string,
 	defer client.Close()
 
 	config := &container.Config{
-		Image:       "qmcgaw/gluetun",
+		Image:       "pr0tun",
 		StopTimeout: ptrTo(3),
 		Env:         env,
 	}

@@ -67,15 +67,14 @@ ARG VERSION=unknown
 ARG CREATED="an unknown date"
 ARG COMMIT=unknown
 LABEL \
-    org.opencontainers.image.authors="quentin.mcgaw@gmail.com" \
     org.opencontainers.image.created=$CREATED \
     org.opencontainers.image.version=$VERSION \
     org.opencontainers.image.revision=$COMMIT \
-    org.opencontainers.image.url="https://github.com/passteque/gluetun" \
-    org.opencontainers.image.documentation="https://github.com/passteque/gluetun" \
-    org.opencontainers.image.source="https://github.com/passteque/gluetun" \
-    org.opencontainers.image.title="VPN swiss-knife like client for multiple VPN providers" \
-    org.opencontainers.image.description="VPN swiss-knife like client to tunnel to multiple VPN servers using OpenVPN, IPtables, DNS over TLS, Shadowsocks, an HTTP proxy and Alpine Linux"
+    org.opencontainers.image.url="https://github.com/v1kt0r-ux/pr0tun" \
+    org.opencontainers.image.documentation="https://github.com/v1kt0r-ux/pr0tun" \
+    org.opencontainers.image.source="https://github.com/v1kt0r-ux/pr0tun" \
+    org.opencontainers.image.title="pr0tun - ProtonVPN client fork of Gluetun" \
+    org.opencontainers.image.description="VPN client to tunnel to ProtonVPN or custom VPN servers using Wireguard or OpenVPN, with a firewall kill switch, DNS over TLS, Shadowsocks, SOCKS5 and HTTP proxies, on Alpine Linux"
 ENV VPN_SERVICE_PROVIDER=protonvpn \
     VPN_TYPE=openvpn \
     # Common VPN options

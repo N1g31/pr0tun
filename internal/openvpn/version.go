@@ -36,7 +36,7 @@ func (c *Configurator) version(ctx context.Context, binName string) (version str
 
 // versionError explains how the `openvpn --version` command terminated.
 // The raw error alone, for example `signal: killed`, does not tell whether
-// gluetun killed the process with its context or whether an external actor,
+// pr0tun killed the process with its context or whether an external actor,
 // like the Linux out-of-memory killer, killed it.
 // The elapsed duration is part of the message because the version check
 // timeout is shared between the Alpine, OpenVPN and firewall queries: an
@@ -50,12 +50,12 @@ func versionError(ctx context.Context, binName string, elapsed time.Duration,
 	if terminatedBySignal(runErr) {
 		switch {
 		case errors.Is(ctx.Err(), context.DeadlineExceeded):
-			explanation = " - gluetun killed it when the version check timed out," +
+			explanation = " - pr0tun killed it when the version check timed out," +
 				" a timeout shared with the Alpine and firewall checks"
 		case errors.Is(ctx.Err(), context.Canceled):
-			explanation = " - gluetun killed it because it is shutting down"
+			explanation = " - pr0tun killed it because it is shutting down"
 		default:
-			explanation = " - an external actor killed it, since gluetun was still running it." +
+			explanation = " - an external actor killed it, since pr0tun was still running it." +
 				" Check the host kernel log for an out-of-memory kill, and for any kill or pkill" +
 				" command run from the host targeting openvpn"
 		}
