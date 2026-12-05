@@ -35,7 +35,7 @@ func Test_modifyConfig(t *testing.T) {
 				"tun-ipv6",
 				"keep me here",
 				"auth bla",
-				"fast-io",
+				"fast-io\r",
 			},
 			settings: settings.OpenVPN{
 				User:        stringPtr("user"),

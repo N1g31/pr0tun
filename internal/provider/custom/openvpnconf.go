@@ -46,7 +46,7 @@ func modifyConfig(lines []string, connection models.Connection,
 			line == "persist-tun",
 			line == "persist-key",
 			// OpenVPN 2.7 warns --fast-io is deprecated and ignores it
-			settings.Version == openvpn.Openvpn27 && line == "fast-io",
+			settings.Version == openvpn.Openvpn27 && strings.TrimSpace(line) == "fast-io",
 			// Remove values always modified
 			strings.HasPrefix(line, "verb "),
 			strings.HasPrefix(line, "auth-user-pass "),
