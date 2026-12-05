@@ -54,9 +54,11 @@ services:
     devices:
       - /dev/net/tun:/dev/net/tun
     ports:
-      - 8888:8888/tcp # HTTP proxy
-      - 8388:8388/tcp # Shadowsocks
-      - 8388:8388/udp # Shadowsocks
+      # Proxy ports are bound to localhost only, use a LAN IP instead of
+      # 127.0.0.1 to share them, and always set proxy credentials.
+      - 127.0.0.1:8888:8888/tcp # HTTP proxy
+      - 127.0.0.1:8388:8388/tcp # Shadowsocks
+      - 127.0.0.1:8388:8388/udp # Shadowsocks
     volumes:
       - ./gluetun:/gluetun
     environment:
@@ -73,9 +75,12 @@ services:
       # - FREE_ONLY=on
       # Optional port forwarding (paid plans, add +pmp to OPENVPN_USER for OpenVPN):
       # - VPN_PORT_FORWARDING=on
-      # Optional proxies:
+      # Optional proxies, keep credentials set:
       # - HTTPPROXY=on
+      # - HTTPPROXY_USER=
+      # - HTTPPROXY_PASSWORD=
       # - SHADOWSOCKS=on
+      # - SHADOWSOCKS_PASSWORD=
       - TZ=Europe/London
     restart: unless-stopped
 ```
@@ -97,7 +102,7 @@ Wireguard:
 docker run -d --name gluetun \
   --cap-add=NET_ADMIN \
   --device /dev/net/tun:/dev/net/tun \
-  -p 8888:8888/tcp -p 8388:8388/tcp -p 8388:8388/udp \
+  -p 127.0.0.1:8888:8888/tcp -p 127.0.0.1:8388:8388/tcp -p 127.0.0.1:8388:8388/udp \
   -v "$(pwd)/gluetun:/gluetun" \
   -e VPN_SERVICE_PROVIDER=protonvpn \
   -e VPN_TYPE=wireguard \
@@ -113,7 +118,7 @@ OpenVPN:
 docker run -d --name gluetun \
   --cap-add=NET_ADMIN \
   --device /dev/net/tun:/dev/net/tun \
-  -p 8888:8888/tcp -p 8388:8388/tcp -p 8388:8388/udp \
+  -p 127.0.0.1:8888:8888/tcp -p 127.0.0.1:8388:8388/tcp -p 127.0.0.1:8388:8388/udp \
   -v "$(pwd)/gluetun:/gluetun" \
   -e VPN_SERVICE_PROVIDER=protonvpn \
   -e VPN_TYPE=openvpn \
@@ -123,6 +128,8 @@ docker run -d --name gluetun \
   --restart unless-stopped \
   ghcr.io/v1kt0r-ux/pr0tun1.2:latest
 ```
+
+The HTTP proxy and Shadowsocks are off by default. If you enable them with `HTTPPROXY=on` or `SHADOWSOCKS=on`, also set `HTTPPROXY_USER` and `HTTPPROXY_PASSWORD` or `SHADOWSOCKS_PASSWORD`, otherwise anyone reaching the published ports can use your VPN connection.
 
 Check the VPN public IP address with `docker exec gluetun wget -qO- https://ipinfo.io/ip`.
 
