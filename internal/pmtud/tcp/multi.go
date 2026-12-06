@@ -7,9 +7,9 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/pmtud/constants"
-	"github.com/N1g31/pr0tun/internal/pmtud/ip"
-	"github.com/N1g31/pr0tun/internal/pmtud/test"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/ip"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/test"
 )
 
 type testUnit struct {

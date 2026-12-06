@@ -1,6 +1,6 @@
 package loopstate
 
-import "github.com/N1g31/pr0tun/internal/models"
+import "github.com/v1kt0r-ux/pr0tun/internal/models"
 
 // GetStatus gets the status thread safely.
 func (s *State) GetStatus() (status models.LoopStatus) {

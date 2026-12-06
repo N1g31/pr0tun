@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net/netip"
 
-	"github.com/N1g31/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
 )
 
 func (r *Routing) VPNLocalGatewayIP(vpnIntf string) (ip netip.Addr, err error) {

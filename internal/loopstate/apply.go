@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/N1g31/pr0tun/internal/constants"
-	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 // ApplyStatus sends signals to the running loop depending on the

@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/netlink"
-	"github.com/N1g31/pr0tun/internal/pmtud/constants"
-	"github.com/N1g31/pr0tun/internal/pmtud/ip"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/ip"
 	gomock "go.uber.org/mock/gomock"
 )
 

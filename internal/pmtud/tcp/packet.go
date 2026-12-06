@@ -5,8 +5,8 @@ import (
 	"math/rand/v2"
 	"net/netip"
 
-	"github.com/N1g31/pr0tun/internal/pmtud/constants"
-	"github.com/N1g31/pr0tun/internal/pmtud/ip"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/ip"
 )
 
 // createSYNPacket creates a TCP SYN packet for initiating a handshake.

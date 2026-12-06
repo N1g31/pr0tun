@@ -3,8 +3,8 @@ package amneziawg
 import (
 	"fmt"
 
-	"github.com/N1g31/pr0tun/internal/wireguard"
 	amneziatun "github.com/amnezia-vpn/amneziawg-go/v3/tun"
+	"github.com/v1kt0r-ux/pr0tun/internal/wireguard"
 )
 
 // createTUN creates a TUN device. When gso is false, IFF_VNET_HDR is

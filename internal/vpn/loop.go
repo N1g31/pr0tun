@@ -4,13 +4,13 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/constants"
-	"github.com/N1g31/pr0tun/internal/loopstate"
-	"github.com/N1g31/pr0tun/internal/models"
-	"github.com/N1g31/pr0tun/internal/netlink"
-	"github.com/N1g31/pr0tun/internal/vpn/state"
 	"github.com/qdm12/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/loopstate"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/vpn/state"
 )
 
 type Loop struct {

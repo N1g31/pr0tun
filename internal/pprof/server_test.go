@@ -7,13 +7,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/httpserver"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/httpserver"
 	"go.uber.org/mock/gomock"
 )
 
-//go:generate mockgen -destination=logger_mock_test.go -package $GOPACKAGE github.com/N1g31/pr0tun/internal/httpserver Logger
+//go:generate mockgen -destination=logger_mock_test.go -package $GOPACKAGE github.com/v1kt0r-ux/pr0tun/internal/httpserver Logger
 
 func Test_Server(t *testing.T) {
 	t.Parallel()

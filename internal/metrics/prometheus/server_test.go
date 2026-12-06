@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
 	dto "github.com/prometheus/client_model/go"
 	"github.com/qdm12/goservices"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
 	gomock "go.uber.org/mock/gomock"
 	"google.golang.org/protobuf/proto"
 )

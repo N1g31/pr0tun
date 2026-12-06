@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/constants/providers"
 	"github.com/qdm12/gosettings"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/validate"
 	"github.com/qdm12/gotree"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
 )
 
 // Updater contains settings to configure the VPN

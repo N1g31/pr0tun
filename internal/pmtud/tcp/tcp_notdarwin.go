@@ -3,7 +3,7 @@
 package tcp
 
 import (
-	"github.com/N1g31/pr0tun/internal/pmtud/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/constants"
 )
 
 func stripIPv4Header(reply []byte) (result []byte, ok bool) {

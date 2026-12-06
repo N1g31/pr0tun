@@ -5,7 +5,7 @@ import (
 	"net"
 	"net/netip"
 
-	"github.com/N1g31/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
 )
 
 func ipIsPrivate(ip netip.Addr) bool {

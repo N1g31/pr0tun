@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/constants"
-	"github.com/N1g31/pr0tun/internal/constants/providers"
-	"github.com/N1g31/pr0tun/internal/constants/vpn"
-	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/vpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 // FilterServers filter servers for the given provider and according

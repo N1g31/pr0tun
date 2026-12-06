@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/N1g31/pr0tun/internal/constants/providers"
 	"github.com/qdm12/gosettings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
 )
 
 type Settings struct {

@@ -1,6 +1,6 @@
 package publicip
 
-import "github.com/N1g31/pr0tun/internal/models"
+import "github.com/v1kt0r-ux/pr0tun/internal/models"
 
 // GetData returns the public IP data obtained from the last
 // fetch. It is notably used by the HTTP control server.

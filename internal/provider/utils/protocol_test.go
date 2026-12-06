@@ -3,10 +3,10 @@ package utils
 import (
 	"testing"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/constants"
-	"github.com/N1g31/pr0tun/internal/constants/vpn"
 	"github.com/stretchr/testify/assert"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/vpn"
 )
 
 func Test_getProtocol(t *testing.T) {

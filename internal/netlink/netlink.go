@@ -1,8 +1,8 @@
 package netlink
 
 import (
-	"github.com/N1g31/pr0tun/internal/mod"
 	"github.com/qdm12/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/mod"
 )
 
 type NetLink struct {

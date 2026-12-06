@@ -1,9 +1,9 @@
 package storage
 
 import (
-	"github.com/N1g31/pr0tun/internal/configuration/settings/validation"
-	"github.com/N1g31/pr0tun/internal/constants/providers"
-	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings/validation"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 func (s *Storage) GetFilterChoices(provider string) models.FilterChoices {

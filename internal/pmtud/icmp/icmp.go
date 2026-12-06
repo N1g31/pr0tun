@@ -7,7 +7,7 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/pmtud/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/constants"
 )
 
 // PathMTUDiscover discovers the path MTU to the given IP address

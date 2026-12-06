@@ -3,7 +3,7 @@ package vpn
 import (
 	"context"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
 )
 
 func (l *Loop) GetSettings() (settings settings.VPN) {

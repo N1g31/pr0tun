@@ -1,4 +1,4 @@
-module github.com/N1g31/pr0tun
+module github.com/v1kt0r-ux/pr0tun
 
 go 1.27
 

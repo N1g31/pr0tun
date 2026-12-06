@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/httpserver"
-	"github.com/N1g31/pr0tun/internal/models"
-	"github.com/N1g31/pr0tun/internal/server/middlewares/auth"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/httpserver"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/server/middlewares/auth"
 )
 
 func New(ctx context.Context, settings settings.ControlServer, logger Logger,

@@ -4,13 +4,13 @@ package metrics
 import (
 	"fmt"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/metrics/noop"
-	"github.com/N1g31/pr0tun/internal/metrics/prometheus"
-	"github.com/N1g31/pr0tun/internal/metrics/tunstats"
 	promclient "github.com/prometheus/client_golang/prometheus"
 	"github.com/qdm12/goservices"
 	"github.com/qdm12/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/metrics/noop"
+	"github.com/v1kt0r-ux/pr0tun/internal/metrics/prometheus"
+	"github.com/v1kt0r-ux/pr0tun/internal/metrics/tunstats"
 )
 
 // ParentLogger is the interface to create a new logger

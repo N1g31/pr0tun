@@ -6,13 +6,13 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/constants/openvpn"
-	"github.com/N1g31/pr0tun/internal/constants/providers"
-	"github.com/N1g31/pr0tun/internal/openvpn/extract"
 	"github.com/qdm12/gosettings"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/validate"
 	"github.com/qdm12/gotree"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/openvpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/openvpn/extract"
 )
 
 // OpenVPN contains settings to configure the OpenVPN client.

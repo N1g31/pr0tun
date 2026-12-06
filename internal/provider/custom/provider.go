@@ -1,9 +1,9 @@
 package custom
 
 import (
-	"github.com/N1g31/pr0tun/internal/constants/providers"
-	"github.com/N1g31/pr0tun/internal/provider/common"
-	"github.com/N1g31/pr0tun/internal/provider/utils"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/common"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/utils"
 )
 
 type Provider struct {
