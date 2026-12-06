@@ -284,6 +284,5 @@ RUN apk add --no-cache --update -l wget && \
     deluser openvpn && \
     mkdir /pr0tun && \
     ln -s /pr0tun /gluetun && \
-    ln -s /tmp/pr0tun /tmp/gluetun && \
     ln -s /pr0tun-entrypoint /gluetun-entrypoint
 COPY --from=build /tmp/gobuild/entrypoint /pr0tun-entrypoint

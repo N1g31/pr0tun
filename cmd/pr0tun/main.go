@@ -15,35 +15,6 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	"github.com/N1g31/pr0tun/internal/alpine"
-	"github.com/N1g31/pr0tun/internal/boringpoll"
-	"github.com/N1g31/pr0tun/internal/cli"
-	"github.com/N1g31/pr0tun/internal/command"
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/configuration/sources/files"
-	"github.com/N1g31/pr0tun/internal/configuration/sources/secrets"
-	"github.com/N1g31/pr0tun/internal/constants"
-	copenvpn "github.com/N1g31/pr0tun/internal/constants/openvpn"
-	"github.com/N1g31/pr0tun/internal/dns"
-	"github.com/N1g31/pr0tun/internal/firewall"
-	"github.com/N1g31/pr0tun/internal/healthcheck"
-	"github.com/N1g31/pr0tun/internal/httpproxy"
-	"github.com/N1g31/pr0tun/internal/metrics"
-	"github.com/N1g31/pr0tun/internal/models"
-	"github.com/N1g31/pr0tun/internal/netlink"
-	"github.com/N1g31/pr0tun/internal/openvpn"
-	"github.com/N1g31/pr0tun/internal/openvpn/extract"
-	"github.com/N1g31/pr0tun/internal/portforward"
-	"github.com/N1g31/pr0tun/internal/pprof"
-	"github.com/N1g31/pr0tun/internal/provider"
-	"github.com/N1g31/pr0tun/internal/publicip"
-	"github.com/N1g31/pr0tun/internal/routing"
-	"github.com/N1g31/pr0tun/internal/server"
-	"github.com/N1g31/pr0tun/internal/shadowsocks"
-	"github.com/N1g31/pr0tun/internal/socks5"
-	"github.com/N1g31/pr0tun/internal/storage"
-	updater "github.com/N1g31/pr0tun/internal/updater/loop"
-	"github.com/N1g31/pr0tun/internal/vpn"
 	_ "github.com/breml/rootcerts"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/reader/sources/env"
@@ -53,6 +24,35 @@ import (
 	"github.com/qdm12/goshutdown/order"
 	"github.com/qdm12/gosplash"
 	"github.com/qdm12/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/alpine"
+	"github.com/v1kt0r-ux/pr0tun/internal/boringpoll"
+	"github.com/v1kt0r-ux/pr0tun/internal/cli"
+	"github.com/v1kt0r-ux/pr0tun/internal/command"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/sources/files"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/sources/secrets"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	copenvpn "github.com/v1kt0r-ux/pr0tun/internal/constants/openvpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/dns"
+	"github.com/v1kt0r-ux/pr0tun/internal/firewall"
+	"github.com/v1kt0r-ux/pr0tun/internal/healthcheck"
+	"github.com/v1kt0r-ux/pr0tun/internal/httpproxy"
+	"github.com/v1kt0r-ux/pr0tun/internal/metrics"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/openvpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/openvpn/extract"
+	"github.com/v1kt0r-ux/pr0tun/internal/portforward"
+	"github.com/v1kt0r-ux/pr0tun/internal/pprof"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider"
+	"github.com/v1kt0r-ux/pr0tun/internal/publicip"
+	"github.com/v1kt0r-ux/pr0tun/internal/routing"
+	"github.com/v1kt0r-ux/pr0tun/internal/server"
+	"github.com/v1kt0r-ux/pr0tun/internal/shadowsocks"
+	"github.com/v1kt0r-ux/pr0tun/internal/socks5"
+	"github.com/v1kt0r-ux/pr0tun/internal/storage"
+	updater "github.com/v1kt0r-ux/pr0tun/internal/updater/loop"
+	"github.com/v1kt0r-ux/pr0tun/internal/vpn"
 )
 
 //nolint:gochecknoglobals
@@ -562,6 +562,13 @@ func createDirectories() error {
 		}
 	case err != nil:
 		return fmt.Errorf("checking /tmp/pr0tun: %w", err)
+	}
+
+	// /tmp/gluetun is kept for backward compatibility, and is created at
+	// runtime since /tmp may be a freshly mounted filesystem.
+	err = os.Symlink("/tmp/pr0tun", "/tmp/gluetun")
+	if err != nil && !errors.Is(err, os.ErrExist) {
+		return fmt.Errorf("creating /tmp/gluetun symlink: %w", err)
 	}
 
 	// /pr0tun is not shared with nonrootuser
