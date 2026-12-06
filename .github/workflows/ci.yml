@@ -198,7 +198,7 @@ jobs:
           images: |
             ${{ steps.image.outputs.name }}
           tags: |
-            type=ref,event=branch
+            type=ref,event=branch,prefix=branch-
             type=ref,event=pr
             type=sha,prefix=sha-
             type=semver,pattern=v{{major}}.{{minor}}.{{patch}}
