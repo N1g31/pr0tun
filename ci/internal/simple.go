@@ -8,10 +8,8 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/docker/docker/api/types/container"
-	"github.com/docker/docker/api/types/network"
-	"github.com/docker/docker/client"
-	v1 "github.com/opencontainers/image-spec/specs-go/v1"
+	"github.com/moby/moby/api/types/container"
+	"github.com/moby/moby/client"
 )
 
 func ptrTo[T any](v T) *T { return &v }
@@ -27,11 +25,11 @@ func runContainerTest(ctx context.Context, env []string,
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
-	client, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
+	dockerClient, err := client.New(client.FromEnv)
 	if err != nil {
 		return fmt.Errorf("creating Docker client: %w", err)
 	}
-	defer client.Close()
+	defer dockerClient.Close()
 
 	config := &container.Config{
 		Image:       "pr0tun",
@@ -42,11 +40,10 @@ func runContainerTest(ctx context.Context, env []string,
 		AutoRemove: true,
 		CapAdd:     []string{"NET_ADMIN", "NET_RAW"},
 	}
-	networkConfig := (*network.NetworkingConfig)(nil)
-	platform := (*v1.Platform)(nil)
-	const containerName = "" // auto-generated name
-
-	response, err := client.ContainerCreate(ctx, config, hostConfig, networkConfig, platform, containerName)
+	response, err := dockerClient.ContainerCreate(ctx, client.ContainerCreateOptions{
+		Config:     config,
+		HostConfig: hostConfig,
+	})
 	if err != nil {
 		return fmt.Errorf("creating container: %w", err)
 	}
@@ -54,39 +51,39 @@ func runContainerTest(ctx context.Context, env []string,
 		fmt.Println("Warning during container creation:", warning)
 	}
 	containerID := response.ID
-	defer stopContainer(client, containerID)
+	defer stopContainer(dockerClient, containerID)
 
 	beforeStartTime := time.Now()
 
-	err = client.ContainerStart(ctx, containerID, container.StartOptions{})
+	_, err = dockerClient.ContainerStart(ctx, containerID, client.ContainerStartOptions{})
 	if err != nil {
 		return fmt.Errorf("starting container: %w", err)
 	}
 
-	return waitForLogLines(ctx, client, containerID, beforeStartTime, regexps, logger)
+	return waitForLogLines(ctx, dockerClient, containerID, beforeStartTime, regexps, logger)
 }
 
-func stopContainer(client *client.Client, containerID string) {
+func stopContainer(dockerClient *client.Client, containerID string) {
 	const stopTimeout = 5 * time.Second // must be higher than 3s, see above [container.Config]'s StopTimeout field
 	stopCtx, stopCancel := context.WithTimeout(context.Background(), stopTimeout)
 	defer stopCancel()
 
-	err := client.ContainerStop(stopCtx, containerID, container.StopOptions{})
+	_, err := dockerClient.ContainerStop(stopCtx, containerID, client.ContainerStopOptions{})
 	if err != nil {
 		fmt.Println("failed to stop container:", err)
 	}
 }
 
-func waitForLogLines(ctx context.Context, client *client.Client, containerID string,
+func waitForLogLines(ctx context.Context, dockerClient *client.Client, containerID string,
 	beforeStartTime time.Time, regexps []*regexp.Regexp, logger Logger,
 ) error {
-	logOptions := container.LogsOptions{
+	logOptions := client.ContainerLogsOptions{
 		ShowStdout: true,
 		Follow:     true,
 		Since:      beforeStartTime.Format(time.RFC3339Nano),
 	}
 
-	reader, err := client.ContainerLogs(ctx, containerID, logOptions)
+	reader, err := dockerClient.ContainerLogs(ctx, containerID, logOptions)
 	if err != nil {
 		return fmt.Errorf("error getting container logs: %w", err)
 	}
@@ -124,12 +121,13 @@ func waitForLogLines(ctx context.Context, client *client.Client, containerID str
 		logSeenLines(linesSeen)
 
 		// Check if the container is still running
-		inspect, err := client.ContainerInspect(ctx, containerID)
+		inspect, err := dockerClient.ContainerInspect(ctx, containerID, client.ContainerInspectOptions{})
 		if err != nil {
 			return fmt.Errorf("inspecting container: %w", err)
 		}
-		if !inspect.State.Running {
-			return fmt.Errorf("container stopped unexpectedly while waiting for log line. Exit code: %d", inspect.State.ExitCode)
+		if !inspect.Container.State.Running {
+			return fmt.Errorf("container stopped unexpectedly while waiting for log line. Exit code: %d",
+				inspect.Container.State.ExitCode)
 		}
 	}
 

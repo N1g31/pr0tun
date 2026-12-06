@@ -5,11 +5,12 @@ on:
       - published
   push:
     branches:
-      - master
-      - "v[0-9]+.[0-9]+"
+      - "**"
     paths:
       - .github/workflows/ci.yml
+      - ci/**
       - cmd/**
+      - devrun/**
       - internal/**
       - pkg/**
       - .dockerignore
@@ -20,7 +21,9 @@ on:
   pull_request:
     paths:
       - .github/workflows/ci.yml
+      - ci/**
       - cmd/**
+      - devrun/**
       - internal/**
       - pkg/**
       - .dockerignore
@@ -125,15 +128,32 @@ jobs:
 
       - name: Run pr0tun container with ProtonVPN Wireguard and port forwarding
           configuration
-        run:
-          echo -e "${{ secrets.PROTONVPN_WIREGUARD_PRIVATE_KEY }}" | ./ci/runner
-          protonvpn-wireguard-port-forwarding
+        env:
+          PROTONVPN_WIREGUARD_PRIVATE_KEY: ${{ secrets.PROTONVPN_WIREGUARD_PRIVATE_KEY }}
+        run: echo -e "$PROTONVPN_WIREGUARD_PRIVATE_KEY" | ./ci/runner protonvpn-wireguard-port-forwarding
 
       - name: Run pr0tun container with ProtonVPN OpenVPN and port forwarding
           configuration
-        run: echo -e "${{ secrets.PROTONVPN_OPENVPN_USER }}\n${{
-          secrets.PROTONVPN_OPENVPN_PASSWORD }}" | ./ci/runner
-          protonvpn-openvpn-port-forwarding
+        env:
+          PROTONVPN_OPENVPN_USER: ${{ secrets.PROTONVPN_OPENVPN_USER }}
+          PROTONVPN_OPENVPN_PASSWORD: ${{ secrets.PROTONVPN_OPENVPN_PASSWORD }}
+        run: echo -e "$PROTONVPN_OPENVPN_USER\n$PROTONVPN_OPENVPN_PASSWORD" | ./ci/runner protonvpn-openvpn-port-forwarding
+
+  vulncheck:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        directory: [".", "ci", "devrun"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ${{ matrix.directory }}/go.mod
+      - name: Run govulncheck
+        working-directory: ${{ matrix.directory }}
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
   codeql:
     runs-on: ubuntu-latest
@@ -153,14 +173,8 @@ jobs:
       - uses: github/codeql-action/analyze@v4
 
   publish:
-    if: |
-      github.repository == 'v1kt0r-ux/pr0tun' &&
-      (
-        (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) ||
-        github.event_name == 'release' ||
-        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
-      )
-    needs: [verify, codeql]
+    if: github.event_name == 'push' || github.event_name == 'release'
+    needs: [verify, vulncheck, codeql]
     permissions:
       actions: read
       contents: read
@@ -168,6 +182,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - name: Image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
 
       # extract metadata (tags, labels) for Docker
       # https://github.com/docker/metadata-action
@@ -178,9 +196,11 @@ jobs:
           flavor: |
             latest=${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
           images: |
-            ghcr.io/v1kt0r-ux/pr0tun
+            ${{ steps.image.outputs.name }}
           tags: |
+            type=ref,event=branch,prefix=branch-
             type=ref,event=pr
+            type=sha,prefix=sha-
             type=semver,pattern=v{{major}}.{{minor}}.{{patch}}
             type=semver,pattern=v{{major}}.{{minor}}
             type=semver,pattern=v{{major}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.') }}
@@ -197,11 +217,10 @@ jobs:
 
       - name: Short commit
         id: shortcommit
-        run: |
+        env:
           # Use the PR head SHA if it exists, otherwise fallback to GITHUB_SHA
-          FULL_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
-          SHORT_SHA=
-          echo "value=$(echo $FULL_SHA | cut -c1-7)" >> $GITHUB_OUTPUT
+          FULL_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: echo "value=${FULL_SHA:0:7}" >> "$GITHUB_OUTPUT"
 
       - name: Build and push final image
         uses: docker/build-push-action@v7
