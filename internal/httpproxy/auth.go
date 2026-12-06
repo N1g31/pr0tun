@@ -1,8 +1,9 @@
 package httpproxy
 
 import (
+	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/base64"
-	"fmt"
 	"net/http"
 	"strings"
 )
@@ -25,19 +26,25 @@ func (h *handler) isAuthorized(responseWriter http.ResponseWriter, request *http
 		responseWriter.WriteHeader(http.StatusUnauthorized)
 		return false
 	}
-	usernamePassword := strings.Split(string(b), ":")
-	const expectedFields = 2
-	if len(usernamePassword) != expectedFields {
+	username, password, ok := strings.Cut(string(b), ":")
+	if !ok {
 		responseWriter.WriteHeader(http.StatusBadRequest)
 		return false
 	}
-	if h.username != usernamePassword[0] || h.password != usernamePassword[1] {
-		h.logger.Info(fmt.Sprintf("Username (%q) or password (%q) mismatch from %s",
-			usernamePassword[0], usernamePassword[1], request.RemoteAddr))
-		h.logger.Debug("username provided \"" + usernamePassword[0] +
-			"\" and password provided \"" + usernamePassword[1] + "\"")
+	usernameMatches := secretsEqual(h.username, username)
+	passwordMatches := secretsEqual(h.password, password)
+	if !usernameMatches || !passwordMatches {
+		h.logger.Info("Username or password mismatch from " + request.RemoteAddr)
 		responseWriter.WriteHeader(http.StatusUnauthorized)
 		return false
 	}
 	return true
+}
+
+// secretsEqual compares two secrets in constant time, hashing them
+// first so the comparison duration does not leak their lengths.
+func secretsEqual(expected, provided string) bool {
+	expectedDigest := sha256.Sum256([]byte(expected))
+	providedDigest := sha256.Sum256([]byte(provided))
+	return subtle.ConstantTimeCompare(expectedDigest[:], providedDigest[:]) == 1
 }
