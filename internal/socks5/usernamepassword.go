@@ -1,6 +1,7 @@
 package socks5
 
 import (
+	"crypto/sha256"
 	"crypto/subtle"
 	"errors"
 	"fmt"
@@ -64,7 +65,10 @@ func usernamePasswordSubnegotiate(conn io.ReadWriter, username, password string)
 	return nil
 }
 
-// secretsEqual compares two secrets in constant time.
+// secretsEqual compares two secrets in constant time, hashing them
+// first so the comparison duration does not leak their lengths.
 func secretsEqual(expected string, provided []byte) bool {
-	return subtle.ConstantTimeCompare([]byte(expected), provided) == 1
+	expectedDigest := sha256.Sum256([]byte(expected))
+	providedDigest := sha256.Sum256(provided)
+	return subtle.ConstantTimeCompare(expectedDigest[:], providedDigest[:]) == 1
 }
