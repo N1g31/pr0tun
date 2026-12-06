@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/routing"
+	"github.com/N1g31/pr0tun/internal/routing"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

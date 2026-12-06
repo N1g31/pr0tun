@@ -141,7 +141,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum(gluetun_tun_rx_bytes_total) by (instance,interface)",
+          "expr": "sum(pr0tun_tun_rx_bytes_total) by (instance,interface)",
           "legendFormat": "Downloaded ({{instance}})",
           "range": true,
           "refId": "A"
@@ -153,7 +153,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(gluetun_tun_tx_bytes_total) by (instance,interface)",
+          "expr": "sum(pr0tun_tun_tx_bytes_total) by (instance,interface)",
           "hide": false,
           "instant": false,
           "legendFormat": "Uploaded ({{instance}})",
@@ -254,7 +254,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum by (instance) (rate(gluetun_tun_rx_bytes_total[1m]))",
+          "expr": "sum by (instance) (rate(pr0tun_tun_rx_bytes_total[1m]))",
           "legendFormat": "Download ({{instance}})",
           "range": true,
           "refId": "A"
@@ -266,7 +266,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum by (instance) (rate(gluetun_tun_tx_bytes_total[1m]))",
+          "expr": "sum by (instance) (rate(pr0tun_tun_tx_bytes_total[1m]))",
           "hide": false,
           "instant": false,
           "legendFormat": "Upload ({{instance}})",

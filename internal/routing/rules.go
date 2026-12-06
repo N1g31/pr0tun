@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net/netip"
 
-	"github.com/qdm12/gluetun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/netlink"
 )
 
 func (r *Routing) addIPRule(src, dst netip.Prefix, table, priority uint32) error {

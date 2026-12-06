@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/provider/common"
-	"github.com/qdm12/gluetun/internal/provider/custom"
-	"github.com/qdm12/gluetun/internal/provider/protonvpn"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/N1g31/pr0tun/internal/provider/common"
+	"github.com/N1g31/pr0tun/internal/provider/custom"
+	"github.com/N1g31/pr0tun/internal/provider/protonvpn"
 )
 
 type Providers struct {

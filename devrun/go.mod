@@ -1,4 +1,4 @@
-module github.com/qdm12/gluetun/devrun
+module github.com/N1g31/pr0tun/devrun
 
 go 1.27
 

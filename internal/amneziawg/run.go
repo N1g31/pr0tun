@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"net"
 
+	"github.com/N1g31/pr0tun/internal/cleanup"
+	"github.com/N1g31/pr0tun/internal/wireguard"
 	amneziaconn "github.com/amnezia-vpn/amneziawg-go/v3/conn"
 	amneziadevice "github.com/amnezia-vpn/amneziawg-go/v3/device"
-	"github.com/qdm12/gluetun/internal/cleanup"
-	"github.com/qdm12/gluetun/internal/wireguard"
 )
 
 // Run runs the amneziawg interface and waits until the context is done, then it cleans up the

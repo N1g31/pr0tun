@@ -5,7 +5,7 @@ import (
 	"net/netip"
 	"os/exec"
 
-	"github.com/qdm12/gluetun/internal/command"
+	"github.com/N1g31/pr0tun/internal/command"
 )
 
 type Service interface {

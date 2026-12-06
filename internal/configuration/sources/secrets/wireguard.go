@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/qdm12/gluetun/internal/configuration/sources/files"
+	"github.com/N1g31/pr0tun/internal/configuration/sources/files"
 )
 
 func (s *Source) lazyLoadWireguardConf() files.WireguardConfig {

@@ -6,9 +6,9 @@ import (
 	"net/netip"
 	"sync"
 
-	"github.com/qdm12/gluetun/internal/firewall/iptables"
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/routing"
+	"github.com/N1g31/pr0tun/internal/firewall/iptables"
+	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/N1g31/pr0tun/internal/routing"
 )
 
 type Config struct {

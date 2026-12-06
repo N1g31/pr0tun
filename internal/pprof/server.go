@@ -6,7 +6,7 @@ import (
 	"net/http/pprof"
 	"runtime"
 
-	"github.com/qdm12/gluetun/internal/httpserver"
+	"github.com/N1g31/pr0tun/internal/httpserver"
 )
 
 // New creates a new Pprof server and configure profiling

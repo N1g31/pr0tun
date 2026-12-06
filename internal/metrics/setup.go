@@ -4,11 +4,11 @@ package metrics
 import (
 	"fmt"
 
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/metrics/noop"
+	"github.com/N1g31/pr0tun/internal/metrics/prometheus"
+	"github.com/N1g31/pr0tun/internal/metrics/tunstats"
 	promclient "github.com/prometheus/client_golang/prometheus"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/metrics/noop"
-	"github.com/qdm12/gluetun/internal/metrics/prometheus"
-	"github.com/qdm12/gluetun/internal/metrics/tunstats"
 	"github.com/qdm12/goservices"
 	"github.com/qdm12/log"
 )

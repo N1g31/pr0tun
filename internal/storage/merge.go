@@ -5,9 +5,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/format"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/format"
+	"github.com/N1g31/pr0tun/internal/models"
 )
 
 func (s *Storage) mergeServers(hardcoded, persisted models.AllServers) models.AllServers {

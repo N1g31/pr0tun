@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/configuration/sources/files"
+	"github.com/N1g31/pr0tun/internal/configuration/sources/files"
 )
 
 type Source struct {

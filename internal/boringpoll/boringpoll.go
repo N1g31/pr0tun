@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
 )
 
 type BoringPoll struct {

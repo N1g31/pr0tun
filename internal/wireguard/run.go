@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/qdm12/gluetun/internal/cleanup"
-	"github.com/qdm12/gluetun/internal/netlink"
-	gtun "github.com/qdm12/gluetun/internal/tun"
+	"github.com/N1g31/pr0tun/internal/cleanup"
+	"github.com/N1g31/pr0tun/internal/netlink"
+	gtun "github.com/N1g31/pr0tun/internal/tun"
 	"golang.zx2c4.com/wireguard/conn"
 	"golang.zx2c4.com/wireguard/device"
 	"golang.zx2c4.com/wireguard/wgctrl"

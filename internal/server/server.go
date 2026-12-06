@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/httpserver"
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/server/middlewares/auth"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/httpserver"
+	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/N1g31/pr0tun/internal/server/middlewares/auth"
 )
 
 func New(ctx context.Context, settings settings.ControlServer, logger Logger,

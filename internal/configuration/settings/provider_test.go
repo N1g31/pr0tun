@@ -4,9 +4,9 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/constants"
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/constants/vpn"
+	"github.com/N1g31/pr0tun/internal/constants"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/constants/vpn"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/reader/sources/env"
 	"github.com/stretchr/testify/assert"
@@ -90,7 +90,7 @@ func Test_Provider_setDefaults(t *testing.T) {
 		PortForwarding: PortForwarding{
 			Enabled:        new(false),
 			Provider:       new(""),
-			Filepath:       new("/tmp/gluetun/forwarded_port"),
+			Filepath:       new("/tmp/pr0tun/forwarded_port"),
 			UpCommand:      new(""),
 			DownCommand:    new(""),
 			ListeningPorts: []uint16{0},

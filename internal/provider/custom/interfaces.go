@@ -1,6 +1,6 @@
 package custom
 
-import "github.com/qdm12/gluetun/internal/models"
+import "github.com/N1g31/pr0tun/internal/models"
 
 type Extractor interface {
 	Data(filepath string) (lines []string,

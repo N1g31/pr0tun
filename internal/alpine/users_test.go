@@ -39,9 +39,9 @@ func Test_Alpine_CreateUser(t *testing.T) {
 		},
 		"existing_user_with_different_username": {
 			lookupID: func(string) (*user.User, error) {
-				return &user.User{Uid: "1000", Username: "gluetun"}, nil
+				return &user.User{Uid: "1000", Username: "pr0tun"}, nil
 			},
-			createdUsername: "gluetun",
+			createdUsername: "pr0tun",
 			expectedPasswd:  initialPasswd,
 		},
 		"username_taken_by_different_uid": {

@@ -4,7 +4,7 @@ import (
 	"encoding/binary"
 	"net/netip"
 
-	"github.com/qdm12/gluetun/internal/pmtud/constants"
+	"github.com/N1g31/pr0tun/internal/pmtud/constants"
 )
 
 func HeaderLength(ipv4 bool) uint32 {

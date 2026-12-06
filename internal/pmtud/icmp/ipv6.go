@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/pmtud/constants"
+	"github.com/N1g31/pr0tun/internal/pmtud/constants"
 	"golang.org/x/net/icmp"
 	"golang.org/x/net/ipv6"
 )

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/httpserver"
+	"github.com/N1g31/pr0tun/internal/httpserver"
 	"github.com/stretchr/testify/assert"
 )
 

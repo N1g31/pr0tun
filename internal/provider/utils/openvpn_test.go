@@ -4,10 +4,10 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants"
-	"github.com/qdm12/gluetun/internal/constants/openvpn"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/constants"
+	"github.com/N1g31/pr0tun/internal/constants/openvpn"
+	"github.com/N1g31/pr0tun/internal/models"
 	"github.com/stretchr/testify/assert"
 )
 

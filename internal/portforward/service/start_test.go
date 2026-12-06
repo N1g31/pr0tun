@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/netlink"
-	"github.com/qdm12/gluetun/internal/provider/utils"
+	"github.com/N1g31/pr0tun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/provider/utils"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	gomock "go.uber.org/mock/gomock"

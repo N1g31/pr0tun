@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/publicip/api"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/N1g31/pr0tun/internal/publicip/api"
 )
 
 type Loop struct {

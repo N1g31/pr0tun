@@ -5,14 +5,14 @@ import (
 	"net/netip"
 	"os/exec"
 
-	"github.com/qdm12/gluetun/internal/command"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/netlink"
-	"github.com/qdm12/gluetun/internal/pmtud/tcp"
-	portforward "github.com/qdm12/gluetun/internal/portforward"
-	"github.com/qdm12/gluetun/internal/provider"
-	"github.com/qdm12/gluetun/internal/provider/utils"
+	"github.com/N1g31/pr0tun/internal/command"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/N1g31/pr0tun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/pmtud/tcp"
+	portforward "github.com/N1g31/pr0tun/internal/portforward"
+	"github.com/N1g31/pr0tun/internal/provider"
+	"github.com/N1g31/pr0tun/internal/provider/utils"
 )
 
 type Firewall interface {

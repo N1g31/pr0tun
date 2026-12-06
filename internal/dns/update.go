@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
 	"github.com/qdm12/dns/v2/pkg/blockbuilder"
 	"github.com/qdm12/dns/v2/pkg/middlewares/filter/update"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
 )
 
 func (l *Loop) updateFiles(ctx context.Context, settings settings.DNS) (err error) {

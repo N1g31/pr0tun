@@ -11,8 +11,8 @@ import (
 	"os"
 	"time"
 
+	"github.com/N1g31/pr0tun/internal/pmtud/constants"
 	"github.com/jsimonetti/rtnetlink"
-	"github.com/qdm12/gluetun/internal/pmtud/constants"
 )
 
 // OpenHTTPS opens temporary restrictive firewall output for one HTTPS destination.

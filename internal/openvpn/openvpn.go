@@ -1,7 +1,7 @@
 package openvpn
 
 import (
-	"github.com/qdm12/gluetun/internal/constants/openvpn"
+	"github.com/N1g31/pr0tun/internal/constants/openvpn"
 )
 
 type Configurator struct {

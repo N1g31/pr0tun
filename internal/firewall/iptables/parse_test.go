@@ -83,29 +83,29 @@ func Test_parseIptablesInstruction(t *testing.T) {
 			},
 		},
 		"connmark_match_inverted": {
-			s: "-A GLUETUN_PUBLIC_ONLY -m connmark ! --mark 0x567 -j DROP",
+			s: "-A PR0TUN_PUBLIC_ONLY -m connmark ! --mark 0x567 -j DROP",
 			instruction: iptablesInstruction{
 				table:     "filter",
-				chain:     "GLUETUN_PUBLIC_ONLY",
+				chain:     "PR0TUN_PUBLIC_ONLY",
 				operation: opAppend,
 				connMark:  mark{value: 0x567, invert: true},
 				target:    "DROP",
 			},
 		},
 		"connmark_match_no_value": {
-			s: "-A GLUETUN_PUBLIC_ONLY -m connmark -j DROP",
+			s: "-A PR0TUN_PUBLIC_ONLY -m connmark -j DROP",
 			instruction: iptablesInstruction{
 				table:     "filter",
-				chain:     "GLUETUN_PUBLIC_ONLY",
+				chain:     "PR0TUN_PUBLIC_ONLY",
 				operation: opAppend,
 				target:    "DROP",
 			},
 		},
 		"connmark_set_mark_jump": {
-			s: "-A GLUETUN_PUBLIC_ONLY -m conntrack --ctstate NEW -j CONNMARK --set-mark 0x567",
+			s: "-A PR0TUN_PUBLIC_ONLY -m conntrack --ctstate NEW -j CONNMARK --set-mark 0x567",
 			instruction: iptablesInstruction{
 				table:     "filter",
-				chain:     "GLUETUN_PUBLIC_ONLY",
+				chain:     "PR0TUN_PUBLIC_ONLY",
 				operation: opAppend,
 				ctstate:   []string{"NEW"},
 				target:    "CONNMARK",
@@ -113,11 +113,11 @@ func Test_parseIptablesInstruction(t *testing.T) {
 			},
 		},
 		"reject_with_tcp_reset": {
-			s: "-A GLUETUN_PUBLIC_ONLY -p tcp -m conntrack --ctstate RELATED,ESTABLISHED " +
+			s: "-A PR0TUN_PUBLIC_ONLY -p tcp -m conntrack --ctstate RELATED,ESTABLISHED " +
 				"-j REJECT --reject-with tcp-reset",
 			instruction: iptablesInstruction{
 				table:      "filter",
-				chain:      "GLUETUN_PUBLIC_ONLY",
+				chain:      "PR0TUN_PUBLIC_ONLY",
 				operation:  opAppend,
 				protocol:   "tcp",
 				ctstate:    []string{"RELATED", "ESTABLISHED"},

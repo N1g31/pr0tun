@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/backoff"
+	"github.com/N1g31/pr0tun/internal/backoff"
 )
 
 // Delay before the next try at running a port forwarding service following a

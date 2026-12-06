@@ -4,7 +4,7 @@ import (
 	"net/netip"
 	"slices"
 
-	"github.com/qdm12/gluetun/internal/pmtud/constants"
+	"github.com/N1g31/pr0tun/internal/pmtud/constants"
 )
 
 func GetFamilies(dsts []netip.AddrPort) (families []int) {

@@ -6,7 +6,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/command"
+	"github.com/N1g31/pr0tun/internal/command"
 	"github.com/stretchr/testify/require"
 	gomock "go.uber.org/mock/gomock"
 )

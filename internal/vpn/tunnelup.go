@@ -8,13 +8,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/constants"
-	"github.com/qdm12/gluetun/internal/constants/vpn"
-	"github.com/qdm12/gluetun/internal/netlink"
-	"github.com/qdm12/gluetun/internal/pmtud"
-	pconstants "github.com/qdm12/gluetun/internal/pmtud/constants"
-	"github.com/qdm12/gluetun/internal/pmtud/tcp"
-	"github.com/qdm12/gluetun/internal/version"
+	"github.com/N1g31/pr0tun/internal/constants"
+	"github.com/N1g31/pr0tun/internal/constants/vpn"
+	"github.com/N1g31/pr0tun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/pmtud"
+	pconstants "github.com/N1g31/pr0tun/internal/pmtud/constants"
+	"github.com/N1g31/pr0tun/internal/pmtud/tcp"
+	"github.com/N1g31/pr0tun/internal/version"
 	"github.com/qdm12/log"
 )
 

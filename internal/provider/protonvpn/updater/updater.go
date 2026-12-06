@@ -3,7 +3,7 @@ package updater
 import (
 	"net/http"
 
-	"github.com/qdm12/gluetun/internal/provider/common"
+	"github.com/N1g31/pr0tun/internal/provider/common"
 )
 
 type Updater struct {

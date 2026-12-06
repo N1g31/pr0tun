@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"reflect"
 
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/N1g31/pr0tun/internal/models"
 )
 
 func countServers(allServers models.AllServers) (count int) {

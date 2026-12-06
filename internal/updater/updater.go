@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/provider/common"
-	"github.com/qdm12/gluetun/internal/updater/unzip"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/provider/common"
+	"github.com/N1g31/pr0tun/internal/updater/unzip"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
 )

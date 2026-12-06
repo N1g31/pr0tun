@@ -1,9 +1,9 @@
 package pmtud
 
 import (
-	"github.com/qdm12/gluetun/internal/constants"
-	"github.com/qdm12/gluetun/internal/constants/vpn"
-	pconstants "github.com/qdm12/gluetun/internal/pmtud/constants"
+	"github.com/N1g31/pr0tun/internal/constants"
+	"github.com/N1g31/pr0tun/internal/constants/vpn"
+	pconstants "github.com/N1g31/pr0tun/internal/pmtud/constants"
 )
 
 // MaxTheoreticalVPNMTU returns the theoretical maximum MTU for a VPN tunnel

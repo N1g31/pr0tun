@@ -3,7 +3,7 @@ package amneziawg
 import (
 	"net/netip"
 
-	"github.com/qdm12/gluetun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/netlink"
 )
 
 //go:generate mockgen -destination=netlinker_mock_test.go -package amneziawg . NetLinker

@@ -6,8 +6,8 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/qdm12/gluetun/internal/netlink"
-	"github.com/qdm12/gluetun/internal/provider/utils"
+	"github.com/N1g31/pr0tun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/provider/utils"
 )
 
 func (s *Service) Start(ctx context.Context) (runError <-chan error, err error) {

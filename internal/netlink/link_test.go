@@ -5,7 +5,7 @@ package netlink
 import (
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/testcapabilities"
+	"github.com/N1g31/pr0tun/internal/testcapabilities"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

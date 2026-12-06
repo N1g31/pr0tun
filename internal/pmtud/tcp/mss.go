@@ -7,9 +7,9 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/firewall/iptables"
-	"github.com/qdm12/gluetun/internal/pmtud/constants"
-	"github.com/qdm12/gluetun/internal/pmtud/ip"
+	"github.com/N1g31/pr0tun/internal/firewall/iptables"
+	"github.com/N1g31/pr0tun/internal/pmtud/constants"
+	"github.com/N1g31/pr0tun/internal/pmtud/ip"
 )
 
 // findHighestMSSDestination finds the destination with the highest

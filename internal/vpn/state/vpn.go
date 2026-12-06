@@ -4,8 +4,8 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/constants"
 )
 
 func (s *State) GetSettings() (vpn settings.VPN) {

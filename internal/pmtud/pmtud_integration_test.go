@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/command"
-	"github.com/qdm12/gluetun/internal/firewall"
-	"github.com/qdm12/gluetun/internal/firewall/iptables"
+	"github.com/N1g31/pr0tun/internal/command"
+	"github.com/N1g31/pr0tun/internal/firewall"
+	"github.com/N1g31/pr0tun/internal/firewall/iptables"
 	"github.com/qdm12/log"
 	"github.com/stretchr/testify/require"
 )

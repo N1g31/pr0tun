@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/portforward/service"
-	"github.com/qdm12/gluetun/internal/provider/protonvpn"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/portforward/service"
+	"github.com/N1g31/pr0tun/internal/provider/protonvpn"
 )
 
 // ErrServiceNotRunning is given back to a [Loop.SetPortsForwarded] call asking for

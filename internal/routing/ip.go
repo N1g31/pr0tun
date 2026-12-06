@@ -5,7 +5,7 @@ import (
 	"net"
 	"net/netip"
 
-	"github.com/qdm12/gluetun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/netlink"
 )
 
 func ipIsPrivate(ip netip.Addr) bool {

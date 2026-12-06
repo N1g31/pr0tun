@@ -1,7 +1,7 @@
 package netlink
 
 import (
-	"github.com/qdm12/gluetun/internal/mod"
+	"github.com/N1g31/pr0tun/internal/mod"
 	"github.com/qdm12/log"
 )
 

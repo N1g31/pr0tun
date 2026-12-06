@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/netip"
 
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/N1g31/pr0tun/internal/models"
 )
 
 // FetchMultiInfo obtains the public IP address information for every IP

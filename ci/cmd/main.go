@@ -6,7 +6,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/qdm12/gluetun/ci/internal"
+	"github.com/N1g31/pr0tun/ci/internal"
 	"github.com/qdm12/log"
 )
 

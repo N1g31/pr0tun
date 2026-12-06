@@ -4,7 +4,7 @@ import (
 	"net/netip"
 	"sync"
 
-	"github.com/qdm12/gluetun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/netlink"
 )
 
 type NetLinker interface {

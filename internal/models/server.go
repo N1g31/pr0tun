@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/constants/vpn"
+	"github.com/N1g31/pr0tun/internal/constants/vpn"
 )
 
 type Server struct {

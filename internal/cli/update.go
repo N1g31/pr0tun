@@ -11,13 +11,13 @@ import (
 	"strings"
 	"time"
 
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/openvpn/extract"
+	"github.com/N1g31/pr0tun/internal/provider"
+	"github.com/N1g31/pr0tun/internal/updater"
 	"github.com/qdm12/dns/v2/pkg/doh"
 	dnsprovider "github.com/qdm12/dns/v2/pkg/provider"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/openvpn/extract"
-	"github.com/qdm12/gluetun/internal/provider"
-	"github.com/qdm12/gluetun/internal/updater"
 )
 
 type UpdaterLogger interface {

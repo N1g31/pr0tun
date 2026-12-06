@@ -8,19 +8,19 @@ package tunstats
 import (
 	"fmt"
 
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/constants/vpn"
+	"github.com/N1g31/pr0tun/internal/netlink"
 	"github.com/prometheus/client_golang/prometheus"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants/vpn"
-	"github.com/qdm12/gluetun/internal/netlink"
 )
 
 const (
 	labelInterface = "interface"
 
-	metricRxBytesName = "gluetun_tun_rx_bytes_total"
+	metricRxBytesName = "pr0tun_tun_rx_bytes_total"
 	metricRxBytesHelp = "Cumulative number of bytes received over the VPN network interface."
 
-	metricTxBytesName = "gluetun_tun_tx_bytes_total"
+	metricTxBytesName = "pr0tun_tun_tx_bytes_total"
 	metricTxBytesHelp = "Cumulative number of bytes sent over the VPN network interface."
 )
 

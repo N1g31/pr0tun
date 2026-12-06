@@ -91,14 +91,14 @@ func Test_Settings_String(t *testing.T) {
 ├── Control server settings:
 |   ├── Listening address: :8000
 |   ├── Logging: yes
-|   └── Authentication file path: /gluetun/auth/config.toml
+|   └── Authentication file path: /pr0tun/auth/config.toml
 ├── Storage settings:
-|   └── Servers directory path: /gluetun/servers/
+|   └── Servers directory path: /pr0tun/servers/
 ├── OS Alpine settings:
 |   ├── Process UID: 1000
 |   └── Process GID: 1000
 ├── Public IP settings:
-|   ├── IP file path: /tmp/gluetun/ip
+|   ├── IP file path: /tmp/pr0tun/ip
 |   ├── Public IP data base API: ipinfo
 |   └── Public IP data backup APIs:
 |       ├── cloudflare

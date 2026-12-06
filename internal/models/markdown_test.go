@@ -3,8 +3,8 @@ package models
 import (
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/constants/vpn"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/constants/vpn"
 	"github.com/stretchr/testify/assert"
 )
 

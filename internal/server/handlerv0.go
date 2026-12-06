@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/qdm12/gluetun/internal/constants"
+	"github.com/N1g31/pr0tun/internal/constants"
 )
 
 func newHandlerV0(ctx context.Context, logger infoWarner,

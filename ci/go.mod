@@ -1,4 +1,4 @@
-module github.com/qdm12/gluetun/ci
+module github.com/N1g31/pr0tun/ci
 
 go 1.27
 

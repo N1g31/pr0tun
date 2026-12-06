@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

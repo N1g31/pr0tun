@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/netip"
 
-	"github.com/qdm12/gluetun/internal/command"
-	"github.com/qdm12/gluetun/internal/provider/utils"
+	"github.com/N1g31/pr0tun/internal/command"
+	"github.com/N1g31/pr0tun/internal/provider/utils"
 )
 
 type PortAllower interface {

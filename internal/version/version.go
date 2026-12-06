@@ -7,8 +7,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/format"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/N1g31/pr0tun/internal/format"
+	"github.com/N1g31/pr0tun/internal/models"
 )
 
 const githubRepositoryAPIURL = "https://api.github.com/repos/v1kt0r-ux/pr0tun"

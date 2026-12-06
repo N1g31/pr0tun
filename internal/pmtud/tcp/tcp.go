@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"net/netip"
 
-	"github.com/qdm12/gluetun/internal/pmtud/constants"
-	"github.com/qdm12/gluetun/internal/pmtud/ip"
+	"github.com/N1g31/pr0tun/internal/pmtud/constants"
+	"github.com/N1g31/pr0tun/internal/pmtud/ip"
 )
 
 func startRawSockets(families []int, excludeMark int) (familyToSocket map[int]fileDescriptor, stop func(), err error) {

@@ -1,7 +1,7 @@
 package portforward
 
 import (
-	"github.com/qdm12/gluetun/internal/portforward/service"
+	"github.com/N1g31/pr0tun/internal/portforward/service"
 	"github.com/qdm12/gosettings"
 )
 

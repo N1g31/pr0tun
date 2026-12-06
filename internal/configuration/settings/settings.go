@@ -3,8 +3,8 @@ package settings
 import (
 	"fmt"
 
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/pprof"
+	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/N1g31/pr0tun/internal/pprof"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gotree"
 )

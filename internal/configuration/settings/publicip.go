@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/qdm12/gluetun/internal/publicip/api"
+	"github.com/N1g31/pr0tun/internal/publicip/api"
 	"github.com/qdm12/gosettings"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gotree"
@@ -84,7 +84,7 @@ func (p *PublicIP) overrideWith(other PublicIP) {
 
 func (p *PublicIP) setDefaults() {
 	p.Enabled = gosettings.DefaultPointer(p.Enabled, true)
-	p.IPFilepath = gosettings.DefaultPointer(p.IPFilepath, "/tmp/gluetun/ip")
+	p.IPFilepath = gosettings.DefaultPointer(p.IPFilepath, "/tmp/pr0tun/ip")
 	p.APIs = gosettings.DefaultSlice(p.APIs, []PublicIPAPI{
 		{Name: string(api.IPInfo)},
 		{Name: string(api.Cloudflare)},

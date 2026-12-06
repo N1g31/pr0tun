@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/models"
 )
 
 // sortServersByTier sorts the servers in place by their priority

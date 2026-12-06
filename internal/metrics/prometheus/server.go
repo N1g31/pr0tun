@@ -3,8 +3,8 @@
 package prometheus
 
 import (
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
 	"github.com/qdm12/goservices/httpserver"
 )
 

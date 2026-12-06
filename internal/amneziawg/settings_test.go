@@ -4,7 +4,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/wireguard"
+	"github.com/N1g31/pr0tun/internal/wireguard"
 	"github.com/stretchr/testify/assert"
 )
 

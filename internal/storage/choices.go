@@ -1,9 +1,9 @@
 package storage
 
 import (
-	"github.com/qdm12/gluetun/internal/configuration/settings/validation"
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/N1g31/pr0tun/internal/configuration/settings/validation"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/models"
 )
 
 func (s *Storage) GetFilterChoices(provider string) models.FilterChoices {

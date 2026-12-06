@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/healthcheck/dns"
-	"github.com/qdm12/gluetun/internal/healthcheck/icmp"
+	"github.com/N1g31/pr0tun/internal/healthcheck/dns"
+	"github.com/N1g31/pr0tun/internal/healthcheck/icmp"
 )
 
 type Checker struct {

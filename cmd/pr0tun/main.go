@@ -15,36 +15,36 @@ import (
 	"time"
 	_ "time/tzdata"
 
+	"github.com/N1g31/pr0tun/internal/alpine"
+	"github.com/N1g31/pr0tun/internal/boringpoll"
+	"github.com/N1g31/pr0tun/internal/cli"
+	"github.com/N1g31/pr0tun/internal/command"
+	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/N1g31/pr0tun/internal/configuration/sources/files"
+	"github.com/N1g31/pr0tun/internal/configuration/sources/secrets"
+	"github.com/N1g31/pr0tun/internal/constants"
+	copenvpn "github.com/N1g31/pr0tun/internal/constants/openvpn"
+	"github.com/N1g31/pr0tun/internal/dns"
+	"github.com/N1g31/pr0tun/internal/firewall"
+	"github.com/N1g31/pr0tun/internal/healthcheck"
+	"github.com/N1g31/pr0tun/internal/httpproxy"
+	"github.com/N1g31/pr0tun/internal/metrics"
+	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/N1g31/pr0tun/internal/netlink"
+	"github.com/N1g31/pr0tun/internal/openvpn"
+	"github.com/N1g31/pr0tun/internal/openvpn/extract"
+	"github.com/N1g31/pr0tun/internal/portforward"
+	"github.com/N1g31/pr0tun/internal/pprof"
+	"github.com/N1g31/pr0tun/internal/provider"
+	"github.com/N1g31/pr0tun/internal/publicip"
+	"github.com/N1g31/pr0tun/internal/routing"
+	"github.com/N1g31/pr0tun/internal/server"
+	"github.com/N1g31/pr0tun/internal/shadowsocks"
+	"github.com/N1g31/pr0tun/internal/socks5"
+	"github.com/N1g31/pr0tun/internal/storage"
+	updater "github.com/N1g31/pr0tun/internal/updater/loop"
+	"github.com/N1g31/pr0tun/internal/vpn"
 	_ "github.com/breml/rootcerts"
-	"github.com/qdm12/gluetun/internal/alpine"
-	"github.com/qdm12/gluetun/internal/boringpoll"
-	"github.com/qdm12/gluetun/internal/cli"
-	"github.com/qdm12/gluetun/internal/command"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/configuration/sources/files"
-	"github.com/qdm12/gluetun/internal/configuration/sources/secrets"
-	"github.com/qdm12/gluetun/internal/constants"
-	copenvpn "github.com/qdm12/gluetun/internal/constants/openvpn"
-	"github.com/qdm12/gluetun/internal/dns"
-	"github.com/qdm12/gluetun/internal/firewall"
-	"github.com/qdm12/gluetun/internal/healthcheck"
-	"github.com/qdm12/gluetun/internal/httpproxy"
-	"github.com/qdm12/gluetun/internal/metrics"
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/netlink"
-	"github.com/qdm12/gluetun/internal/openvpn"
-	"github.com/qdm12/gluetun/internal/openvpn/extract"
-	"github.com/qdm12/gluetun/internal/portforward"
-	"github.com/qdm12/gluetun/internal/pprof"
-	"github.com/qdm12/gluetun/internal/provider"
-	"github.com/qdm12/gluetun/internal/publicip"
-	"github.com/qdm12/gluetun/internal/routing"
-	"github.com/qdm12/gluetun/internal/server"
-	"github.com/qdm12/gluetun/internal/shadowsocks"
-	"github.com/qdm12/gluetun/internal/socks5"
-	"github.com/qdm12/gluetun/internal/storage"
-	updater "github.com/qdm12/gluetun/internal/updater/loop"
-	"github.com/qdm12/gluetun/internal/vpn"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/reader/sources/env"
 	"github.com/qdm12/goshutdown"
@@ -173,7 +173,7 @@ func _main(ctx context.Context, buildInfo models.BuildInformation,
 		Version:      buildInfo.Version,
 		Commit:       buildInfo.Commit,
 		Created:      buildInfo.Created,
-		Announcement: "Your servers data files are now migrated to /gluetun/servers/",
+		Announcement: "Your servers data files are now migrated to /pr0tun/servers/",
 		AnnounceExp:  announcementExp,
 	}
 	for _, line := range gosplash.MakeLines(splashSettings) {
@@ -543,32 +543,32 @@ type infoer interface {
 }
 
 func createDirectories() error {
-	// create /tmp/gluetun if it does not exist with correct
+	// create /tmp/pr0tun if it does not exist with correct
 	// permissions for sharing with nonrootuser
-	_, err := os.Stat("/tmp/gluetun")
+	_, err := os.Stat("/tmp/pr0tun")
 	switch {
 	case errors.Is(err, os.ErrNotExist):
 		// TODO v4: remove world permission (0770 or 2770)
 		// TODO v4: chown root:PGID for sharing with nonrootuser
 		const tmpPermission = fs.FileMode(0o774)
-		err = os.MkdirAll("/tmp/gluetun", tmpPermission)
+		err = os.MkdirAll("/tmp/pr0tun", tmpPermission)
 		if err != nil {
-			return fmt.Errorf("creating /tmp/gluetun: %w", err)
+			return fmt.Errorf("creating /tmp/pr0tun: %w", err)
 		}
 		// chmod explicitly since MkdirAll is subject to the umask
-		err = os.Chmod("/tmp/gluetun", tmpPermission)
+		err = os.Chmod("/tmp/pr0tun", tmpPermission)
 		if err != nil {
-			return fmt.Errorf("setting /tmp/gluetun permissions: %w", err)
+			return fmt.Errorf("setting /tmp/pr0tun permissions: %w", err)
 		}
 	case err != nil:
-		return fmt.Errorf("checking /tmp/gluetun: %w", err)
+		return fmt.Errorf("checking /tmp/pr0tun: %w", err)
 	}
 
-	// /gluetun is not shared with nonrootuser
-	const gluetunPermission = fs.FileMode(0o755)
-	err = os.MkdirAll("/gluetun", gluetunPermission)
+	// /pr0tun is not shared with nonrootuser
+	const dataDirectoryPermission = fs.FileMode(0o755)
+	err = os.MkdirAll("/pr0tun", dataDirectoryPermission)
 	if err != nil {
-		return fmt.Errorf("creating /gluetun: %w", err)
+		return fmt.Errorf("creating /pr0tun: %w", err)
 	}
 
 	return nil

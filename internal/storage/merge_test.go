@@ -3,8 +3,8 @@ package storage
 import (
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/N1g31/pr0tun/internal/models"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
 )

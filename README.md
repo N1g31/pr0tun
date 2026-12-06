@@ -63,7 +63,7 @@ services:
       - 127.0.0.1:8388:8388/udp # Shadowsocks
       - 127.0.0.1:1080:1080/tcp # SOCKS5
     volumes:
-      - ./pr0tun:/gluetun
+      - ./pr0tun:/pr0tun
     environment:
       - VPN_SERVICE_PROVIDER=protonvpn
       # Wireguard:
@@ -109,7 +109,7 @@ docker run -d --name pr0tun \
   --cap-add=NET_ADMIN \
   --device /dev/net/tun:/dev/net/tun \
   -p 127.0.0.1:8888:8888/tcp -p 127.0.0.1:8388:8388/tcp -p 127.0.0.1:8388:8388/udp \
-  -v "$(pwd)/pr0tun:/gluetun" \
+  -v "$(pwd)/pr0tun:/pr0tun" \
   -e VPN_SERVICE_PROVIDER=protonvpn \
   -e VPN_TYPE=wireguard \
   -e WIREGUARD_PRIVATE_KEY=your_private_key \
@@ -125,7 +125,7 @@ docker run -d --name pr0tun \
   --cap-add=NET_ADMIN \
   --device /dev/net/tun:/dev/net/tun \
   -p 127.0.0.1:8888:8888/tcp -p 127.0.0.1:8388:8388/tcp -p 127.0.0.1:8388:8388/udp \
-  -v "$(pwd)/pr0tun:/gluetun" \
+  -v "$(pwd)/pr0tun:/pr0tun" \
   -e VPN_SERVICE_PROVIDER=protonvpn \
   -e VPN_TYPE=openvpn \
   -e OPENVPN_USER=your_openvpn_username \
@@ -142,7 +142,7 @@ Check the VPN public IP address with `docker exec pr0tun wget -qO- https://ipinf
 Any other Wireguard, AmneziaWG or OpenVPN server can be used with `VPN_SERVICE_PROVIDER=custom`:
 
 - OpenVPN: mount your `.ovpn` file and set `VPN_TYPE=openvpn` and `OPENVPN_CUSTOM_CONFIG` to its path in the container
-- Wireguard: set `VPN_TYPE=wireguard` and the `WIREGUARD_*` variables, or mount your configuration file at `/gluetun/wireguard/wg0.conf`
+- Wireguard: set `VPN_TYPE=wireguard` and the `WIREGUARD_*` variables, or mount your configuration file at `/pr0tun/wireguard/wg0.conf`
 
 See [the upstream custom provider documentation](https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers/custom.md) for details.
 
@@ -159,11 +159,12 @@ Then replace `ghcr.io/v1kt0r-ux/pr0tun:latest` with `pr0tun` in the examples abo
 ## Configuration
 
 All options and their defaults are listed as `ENV` instructions in the [Dockerfile](Dockerfile).
-pr0tun keeps Gluetun's environment variables and paths, so the [upstream Gluetun wiki](https://github.com/qdm12/gluetun-wiki) applies for any option not described here.
+pr0tun keeps Gluetun's environment variables, so the [upstream Gluetun wiki](https://github.com/qdm12/gluetun-wiki) applies for any option not described here.
 
 Notes:
 
-- The data directory inside the container is still `/gluetun`, which holds the servers data and the control server authentication file.
+- The data directory inside the container is `/pr0tun`, which holds the servers data and the control server authentication file. The legacy `/gluetun`, `/tmp/gluetun` and `/gluetun-entrypoint` paths are symlinks to their pr0tun equivalents, so existing volume mounts keep working.
+- Prometheus metrics are prefixed with `pr0tun_` instead of `gluetun_`.
 - The HTTP proxy, Shadowsocks and SOCKS5 servers are off by default. If you enable them, also set their credentials, otherwise anyone reaching the published ports can use your VPN connection.
 - OpenVPN 2.7 is used by default. Set `OPENVPN_VERSION=2.5` to use OpenVPN 2.5 instead.
 - Set `VERSION_INFORMATION=off` to disable the check for a newer pr0tun version, done once the VPN is connected.
