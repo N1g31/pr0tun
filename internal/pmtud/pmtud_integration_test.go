@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/command"
-	"github.com/qdm12/gluetun/internal/firewall"
-	"github.com/qdm12/gluetun/internal/firewall/iptables"
 	"github.com/qdm12/log"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/command"
+	"github.com/v1kt0r-ux/pr0tun/internal/firewall"
+	"github.com/v1kt0r-ux/pr0tun/internal/firewall/iptables"
 )
 
 func Test_PathMTUDiscover(t *testing.T) {

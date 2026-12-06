@@ -3,7 +3,7 @@ package publicip
 import (
 	"errors"
 
-	"github.com/qdm12/gluetun/internal/statusfile"
+	"github.com/v1kt0r-ux/pr0tun/internal/statusfile"
 )
 
 // persistPublicIP writes the content to the public IP address file.

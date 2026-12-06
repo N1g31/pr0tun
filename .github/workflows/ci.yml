@@ -101,7 +101,7 @@ jobs:
 
   verify-private:
     if: |
-      github.repository == 'passteque/gluetun' &&
+      github.repository == 'v1kt0r-ux/pr0tun' &&
       (
         github.event_name == 'push' ||
         github.event_name == 'release' ||

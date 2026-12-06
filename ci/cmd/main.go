@@ -6,8 +6,8 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/qdm12/gluetun/ci/internal"
 	"github.com/qdm12/log"
+	"github.com/v1kt0r-ux/pr0tun/ci/internal"
 )
 
 func main() {

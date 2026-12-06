@@ -1,6 +1,8 @@
 package socks5
 
 import (
+	"crypto/subtle"
+	"errors"
 	"fmt"
 	"io"
 )
@@ -29,9 +31,6 @@ func usernamePasswordSubnegotiate(conn io.ReadWriter, username, password string)
 	if err != nil {
 		_, _ = conn.Write([]byte{version, status})
 		return fmt.Errorf("reading username bytes: %w", err)
-	} else if username != string(usernameBytes) {
-		_, _ = conn.Write([]byte{version, status})
-		return fmt.Errorf("username received is not valid")
 	}
 
 	const passwordHeaderLength = 1
@@ -47,9 +46,13 @@ func usernamePasswordSubnegotiate(conn io.ReadWriter, username, password string)
 	if err != nil {
 		_, _ = conn.Write([]byte{version, status})
 		return fmt.Errorf("reading password bytes: %w", err)
-	} else if password != string(passwordBytes) {
+	}
+
+	usernameMatches := secretsEqual(username, usernameBytes)
+	passwordMatches := secretsEqual(password, passwordBytes)
+	if !usernameMatches || !passwordMatches {
 		_, _ = conn.Write([]byte{version, status})
-		return fmt.Errorf("password not valid for username %q", string(usernameBytes))
+		return errors.New("username or password not valid")
 	}
 
 	status = 0
@@ -59,4 +62,9 @@ func usernamePasswordSubnegotiate(conn io.ReadWriter, username, password string)
 	}
 
 	return nil
+}
+
+// secretsEqual compares two secrets in constant time.
+func secretsEqual(expected string, provided []byte) bool {
+	return subtle.ConstantTimeCompare([]byte(expected), provided) == 1
 }

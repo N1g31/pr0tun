@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 type roundTripFunc func(request *http.Request) (*http.Response, error)

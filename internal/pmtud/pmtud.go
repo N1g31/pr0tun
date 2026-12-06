@@ -7,10 +7,10 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/firewall/iptables"
-	"github.com/qdm12/gluetun/internal/pmtud/constants"
-	"github.com/qdm12/gluetun/internal/pmtud/icmp"
-	"github.com/qdm12/gluetun/internal/pmtud/tcp"
+	"github.com/v1kt0r-ux/pr0tun/internal/firewall/iptables"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/icmp"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/tcp"
 )
 
 // PathMTUDiscover discovers the maximum MTU using both ICMP and TCP.

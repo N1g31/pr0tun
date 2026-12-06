@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 // flushToFile flushes the merged servers data to files

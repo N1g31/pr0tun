@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/qdm12/gluetun/internal/configuration/sources/files"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/sources/files"
 )
 
 func (s *Source) lazyLoadAmneziawgConf() files.AmneziawgConfig {

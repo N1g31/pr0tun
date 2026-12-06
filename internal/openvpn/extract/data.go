@@ -3,7 +3,7 @@ package extract
 import (
 	"fmt"
 
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 // Data extracts the lines and connection from the OpenVPN configuration file.

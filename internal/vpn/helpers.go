@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/constants"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 func ptrTo[T any](value T) *T { return &value }

@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/server/middlewares/auth"
-	"github.com/qdm12/gluetun/internal/server/middlewares/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/server/middlewares/auth"
+	"github.com/v1kt0r-ux/pr0tun/internal/server/middlewares/log"
 )
 
 func newHandler(ctx context.Context, logger Logger, logging bool,

@@ -3,12 +3,12 @@ package cli
 import (
 	"fmt"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/configuration/sources/files"
-	"github.com/qdm12/gluetun/internal/configuration/sources/secrets"
-	"github.com/qdm12/gluetun/internal/storage"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/reader/sources/env"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/sources/files"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/sources/secrets"
+	"github.com/v1kt0r-ux/pr0tun/internal/storage"
 )
 
 type storageSetupLogger interface {

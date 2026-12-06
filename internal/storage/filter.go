@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants"
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/constants/vpn"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/vpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 // FilterServers filter servers for the given provider and according

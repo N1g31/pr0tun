@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/netlink"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
 	"go.uber.org/mock/gomock"
 )
 

@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/qdm12/gluetun/internal/portforward"
-	"github.com/qdm12/gluetun/internal/portforward/service"
-	pfutils "github.com/qdm12/gluetun/internal/provider/utils"
+	"github.com/v1kt0r-ux/pr0tun/internal/portforward"
+	"github.com/v1kt0r-ux/pr0tun/internal/portforward/service"
+	pfutils "github.com/v1kt0r-ux/pr0tun/internal/provider/utils"
 )
 
 func getPortForwarder(provider Provider, providers Providers, //nolint:ireturn

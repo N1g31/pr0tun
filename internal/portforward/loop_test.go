@@ -12,14 +12,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/netlink"
-	"github.com/qdm12/gluetun/internal/portforward/service"
-	"github.com/qdm12/gluetun/internal/provider/protonvpn"
-	"github.com/qdm12/gluetun/internal/provider/utils"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/portforward/service"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/protonvpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/utils"
 	"go.uber.org/mock/gomock"
 )
 

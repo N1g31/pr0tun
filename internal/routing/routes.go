@@ -5,7 +5,7 @@ import (
 	"net/netip"
 	"strconv"
 
-	"github.com/qdm12/gluetun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
 )
 
 func (r *Routing) addRouteVia(destination netip.Prefix, gateway netip.Addr,

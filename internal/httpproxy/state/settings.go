@@ -4,8 +4,8 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
 )
 
 func (s *State) GetSettings() (settings settings.HTTPProxy) {

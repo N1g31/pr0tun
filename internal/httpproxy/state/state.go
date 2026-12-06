@@ -4,8 +4,8 @@ import (
 	"context"
 	"sync"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 func New(statusApplier StatusApplier,

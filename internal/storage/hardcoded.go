@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 
 	serversmodule "github.com/qdm12/gluetun-servers/pkg/servers"
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 func parseHardcodedServers(serversPath string) (allServers models.AllServers) {

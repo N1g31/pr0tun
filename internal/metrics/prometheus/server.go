@@ -4,8 +4,8 @@ package prometheus
 
 import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
 	"github.com/qdm12/goservices/httpserver"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
 )
 
 // New creates a new Prometheus HTTP server service

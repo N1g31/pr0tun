@@ -1,6 +1,6 @@
 package cli
 
-import "github.com/qdm12/gluetun/internal/configuration/settings"
+import "github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
 
 type Source interface {
 	Read() (settings settings.Settings, err error)

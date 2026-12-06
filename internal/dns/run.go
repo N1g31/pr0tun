@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/qdm12/dns/v2/pkg/nameserver"
-	"github.com/qdm12/gluetun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
 )
 
 func (l *Loop) Run(ctx context.Context, done chan<- struct{}) {

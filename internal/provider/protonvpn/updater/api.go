@@ -17,7 +17,7 @@ import (
 	srp "github.com/ProtonMail/go-srp"
 	"github.com/pquerna/otp"
 	"github.com/pquerna/otp/totp"
-	"github.com/qdm12/gluetun/internal/provider/common"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/common"
 )
 
 // apiClient is a minimal Proton VPN API client which can handle all the

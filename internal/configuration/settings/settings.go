@@ -3,10 +3,10 @@ package settings
 import (
 	"fmt"
 
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/pprof"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gotree"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/pprof"
 )
 
 type Settings struct {

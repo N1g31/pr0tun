@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/pmtud/test"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/test"
 	"golang.org/x/net/icmp"
 )
 

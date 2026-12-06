@@ -3,7 +3,7 @@ package validation
 import (
 	"sort"
 
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 func sortedInsert(ss []string, s string) []string {

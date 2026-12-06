@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 const (
@@ -150,10 +150,10 @@ func (c *Config) AcceptEstablishedRelatedTraffic(ctx context.Context) error {
 }
 
 // publicOnlyChainName is the name of the custom iptables chain created by the
-// public output traffic fallbacks. It is prefixed with GLUETUN to avoid
+// public output traffic fallbacks. It is prefixed with PR0TUN to avoid
 // clashing with a chain of the same name that a user or another application
 // may have created.
-const publicOnlyChainName = "GLUETUN_PUBLIC_ONLY"
+const publicOnlyChainName = "PR0TUN_PUBLIC_ONLY"
 
 // AcceptOutputPublicOnlyNewTraffic adds rules to mark new output connections, and to accept
 // established or related packets with this mark only. This effectively forces
