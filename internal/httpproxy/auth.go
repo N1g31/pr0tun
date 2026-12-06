@@ -1,6 +1,7 @@
 package httpproxy
 
 import (
+	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/base64"
 	"net/http"
@@ -40,7 +41,10 @@ func (h *handler) isAuthorized(responseWriter http.ResponseWriter, request *http
 	return true
 }
 
-// secretsEqual compares two secrets in constant time.
+// secretsEqual compares two secrets in constant time, hashing them
+// first so the comparison duration does not leak their lengths.
 func secretsEqual(expected, provided string) bool {
-	return subtle.ConstantTimeCompare([]byte(expected), []byte(provided)) == 1
+	expectedDigest := sha256.Sum256([]byte(expected))
+	providedDigest := sha256.Sum256([]byte(provided))
+	return subtle.ConstantTimeCompare(expectedDigest[:], providedDigest[:]) == 1
 }
