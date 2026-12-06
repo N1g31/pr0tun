@@ -8,14 +8,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/constants"
-	"github.com/qdm12/gluetun/internal/constants/vpn"
-	"github.com/qdm12/gluetun/internal/netlink"
-	"github.com/qdm12/gluetun/internal/pmtud"
-	pconstants "github.com/qdm12/gluetun/internal/pmtud/constants"
-	"github.com/qdm12/gluetun/internal/pmtud/tcp"
-	"github.com/qdm12/gluetun/internal/version"
 	"github.com/qdm12/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/vpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud"
+	pconstants "github.com/v1kt0r-ux/pr0tun/internal/pmtud/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/tcp"
+	"github.com/v1kt0r-ux/pr0tun/internal/version"
 )
 
 type tunnelUpData struct {

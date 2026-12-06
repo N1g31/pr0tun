@@ -10,9 +10,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/routing"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/routing"
 )
 
 // testNetlinker is a test double for the Netlinker interface.

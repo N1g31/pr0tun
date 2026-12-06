@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/constants/providers"
-	"github.com/qdm12/gluetun/internal/constants/vpn"
-	"github.com/qdm12/gluetun/internal/models"
 	"github.com/qdm12/gosettings"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/validate"
 	"github.com/qdm12/gotree"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/vpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 type ServerSelection struct {

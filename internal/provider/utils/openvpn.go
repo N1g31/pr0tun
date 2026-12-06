@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/constants"
-	"github.com/qdm12/gluetun/internal/constants/openvpn"
-	"github.com/qdm12/gluetun/internal/models"
-	"github.com/qdm12/gluetun/internal/openvpn/pkcs8"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/openvpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/openvpn/pkcs8"
 )
 
 type OpenVPNProviderSettings struct {

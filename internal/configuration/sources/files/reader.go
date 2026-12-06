@@ -28,7 +28,7 @@ func New(warner Warner) (source *Source) {
 	}
 
 	return &Source{
-		rootDirectory: "/gluetun",
+		rootDirectory: "/pr0tun",
 		environ:       environ,
 		warner:        warner,
 	}

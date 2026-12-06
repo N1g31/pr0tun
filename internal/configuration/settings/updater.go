@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/constants/providers"
 	"github.com/qdm12/gosettings"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/validate"
 	"github.com/qdm12/gotree"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
 )
 
 // Updater contains settings to configure the VPN
@@ -41,7 +41,7 @@ type Updater struct {
 	ProtonTOTPSecret *string
 	// ProtonTOTPCode is the temporary 6-digit TOTP code to use for
 	// two-factor authentication with the Proton API, as shown in the
-	// authenticator app. It can only be set with the `gluetun update`
+	// authenticator app. It can only be set with the `pr0tun update`
 	// -proton-totp-code flag, not with environment variables, since it is
 	// only valid for a short time. The TOTP secret takes precedence when
 	// both are set.

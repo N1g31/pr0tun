@@ -8,10 +8,10 @@ import (
 	"time"
 
 	dto "github.com/prometheus/client_model/go"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
 	"github.com/qdm12/goservices"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
 	gomock "go.uber.org/mock/gomock"
 	"google.golang.org/protobuf/proto"
 )
@@ -68,7 +68,7 @@ func Test_New_Serve(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	gatherer := NewMockGatherer(ctrl)
 	testCounterFamily := &dto.MetricFamily{
-		Name: new("gluetun_test_counter"),
+		Name: new("pr0tun_test_counter"),
 		Help: new("A test counter."),
 		Type: dto.MetricType_COUNTER.Enum(),
 		Metric: []*dto.Metric{
@@ -103,8 +103,8 @@ func Test_New_Serve(t *testing.T) {
 	assert.Equal(t, http.StatusOK, response.StatusCode)
 	body, err := io.ReadAll(response.Body)
 	require.NoError(t, err)
-	assert.Contains(t, string(body), "# TYPE gluetun_test_counter counter")
-	assert.Contains(t, string(body), "gluetun_test_counter 42")
+	assert.Contains(t, string(body), "# TYPE pr0tun_test_counter counter")
+	assert.Contains(t, string(body), "pr0tun_test_counter 42")
 
 	err = server.Stop()
 	assert.NoError(t, err)

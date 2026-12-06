@@ -5,12 +5,12 @@ import (
 	"fmt"
 
 	promclient "github.com/prometheus/client_golang/prometheus"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
-	"github.com/qdm12/gluetun/internal/metrics/noop"
-	"github.com/qdm12/gluetun/internal/metrics/prometheus"
-	"github.com/qdm12/gluetun/internal/metrics/tunstats"
 	"github.com/qdm12/goservices"
 	"github.com/qdm12/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/metrics/noop"
+	"github.com/v1kt0r-ux/pr0tun/internal/metrics/prometheus"
+	"github.com/v1kt0r-ux/pr0tun/internal/metrics/tunstats"
 )
 
 // ParentLogger is the interface to create a new logger

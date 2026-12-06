@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/wireguard"
+	"github.com/v1kt0r-ux/pr0tun/internal/wireguard"
 )
 
 type Settings struct {

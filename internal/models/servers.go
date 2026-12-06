@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"sort"
 
-	"github.com/qdm12/gluetun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
 )
 
 type AllServers struct {

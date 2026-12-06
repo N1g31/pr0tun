@@ -7,7 +7,7 @@
             "command": "go",
             "args": [
                 "run",
-                "./cmd/gluetun/main.go",
+                "./cmd/pr0tun/main.go",
                 "update",
                 "${input:updateMode}",
                 "-providers",

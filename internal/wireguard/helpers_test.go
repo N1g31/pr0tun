@@ -4,7 +4,7 @@ import (
 	"math/rand/v2"
 	"net/netip"
 
-	"github.com/qdm12/gluetun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
 )
 
 func ptrTo[T any](x T) *T { return &x }

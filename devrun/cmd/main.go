@@ -6,7 +6,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/qdm12/gluetun/devrun/internal"
+	"github.com/v1kt0r-ux/pr0tun/devrun/internal"
 )
 
 func main() {

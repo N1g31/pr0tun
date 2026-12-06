@@ -50,11 +50,11 @@ func (s *Storage) overrideWith(other Storage) {
 	s.LegacyServersFilepath = gosettings.OverrideWithComparable(s.LegacyServersFilepath, other.LegacyServersFilepath)
 }
 
-const defaultLegacyServersFilepath = "/gluetun/servers.json"
+const defaultLegacyServersFilepath = "/pr0tun/servers.json"
 
 func (s *Storage) SetDefaults() {
 	s.ServersEnabled = gosettings.DefaultPointer(s.ServersEnabled, true)
-	const defaultServersPath = "/gluetun/servers/"
+	const defaultServersPath = "/pr0tun/servers/"
 	s.ServersPath = gosettings.DefaultComparable(s.ServersPath, defaultServersPath)
 	s.LegacyServersFilepath = gosettings.DefaultComparable(s.LegacyServersFilepath, defaultLegacyServersFilepath)
 }

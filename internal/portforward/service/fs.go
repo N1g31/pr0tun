@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/qdm12/gluetun/internal/statusfile"
+	"github.com/v1kt0r-ux/pr0tun/internal/statusfile"
 )
 
 func (s *Service) writePortForwardedFile(ports []uint16) (err error) {

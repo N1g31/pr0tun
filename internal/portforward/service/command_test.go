@@ -6,8 +6,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/command"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/command"
 	gomock "go.uber.org/mock/gomock"
 )
 

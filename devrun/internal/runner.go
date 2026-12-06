@@ -4,25 +4,25 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"net/netip"
 	"os"
 	"strings"
 	"time"
 
-	"github.com/docker/docker/api/types/container"
-	"github.com/docker/docker/api/types/mount"
-	"github.com/docker/docker/api/types/network"
-	"github.com/docker/docker/client"
-	"github.com/docker/docker/pkg/stdcopy"
 	"github.com/docker/go-connections/nat"
-	v1 "github.com/opencontainers/image-spec/specs-go/v1"
+	"github.com/moby/moby/api/pkg/stdcopy"
+	"github.com/moby/moby/api/types/container"
+	"github.com/moby/moby/api/types/mount"
+	"github.com/moby/moby/api/types/network"
+	"github.com/moby/moby/client"
 	"golang.org/x/term"
 )
 
 type containerOptions struct {
 	env     []string
 	binds   []string
-	ports   nat.PortMap
-	dns     []string
+	ports   network.PortMap
+	dns     []netip.Addr
 	devices []container.DeviceMapping
 	labels  map[string]string
 	capAdd  []string
@@ -71,7 +71,7 @@ func Run(ctx context.Context, provider, vpnType string, extraArgs []string,
 //	--cap-add CAPABILITY      - add Linux capability (e.g., "SYS_PTRACE")
 func parseExtraArgs(args []string) (opts containerOptions, err error) { //nolint:gocognit,gocyclo
 	opts = containerOptions{
-		ports:  make(nat.PortMap),
+		ports:  make(network.PortMap),
 		labels: make(map[string]string),
 	}
 
@@ -122,9 +122,15 @@ func parseExtraArgs(args []string) (opts containerOptions, err error) { //nolint
 				return opts, fmt.Errorf("flag %q requires an argument", arg)
 			}
 			i++
-			opts.dns = append(opts.dns, args[i])
+			opts.dns, err = appendDNS(opts.dns, args[i])
+			if err != nil {
+				return opts, err
+			}
 		case strings.HasPrefix(arg, "--dns="):
-			opts.dns = append(opts.dns, strings.TrimPrefix(arg, "--dns="))
+			opts.dns, err = appendDNS(opts.dns, strings.TrimPrefix(arg, "--dns="))
+			if err != nil {
+				return opts, err
+			}
 
 		case arg == "--device":
 			if i+1 >= len(args) {
@@ -160,17 +166,44 @@ func parseExtraArgs(args []string) (opts containerOptions, err error) { //nolint
 	return opts, nil
 }
 
-func parsePortMapping(portMap nat.PortMap, spec string) error {
-	port, bindings, err := nat.ParsePortSpecs([]string{spec})
+func appendDNS(dns []netip.Addr, value string) ([]netip.Addr, error) {
+	address, err := netip.ParseAddr(value)
+	if err != nil {
+		return dns, fmt.Errorf("parsing DNS server address: %w", err)
+	}
+	return append(dns, address), nil
+}
+
+func parsePortMapping(portMap network.PortMap, spec string) error {
+	natPorts, natBindings, err := nat.ParsePortSpecs([]string{spec})
 	if err != nil {
 		return err
 	}
-	for p, binding := range bindings {
-		portMap[p] = binding
+	for natPort, natPortBindings := range natBindings {
+		port, err := network.ParsePort(string(natPort))
+		if err != nil {
+			return fmt.Errorf("parsing port: %w", err)
+		}
+		bindings := make([]network.PortBinding, 0, len(natPortBindings))
+		for _, natBinding := range natPortBindings {
+			binding := network.PortBinding{HostPort: natBinding.HostPort}
+			if natBinding.HostIP != "" {
+				binding.HostIP, err = netip.ParseAddr(natBinding.HostIP)
+				if err != nil {
+					return fmt.Errorf("parsing host IP address: %w", err)
+				}
+			}
+			bindings = append(bindings, binding)
+		}
+		portMap[port] = bindings
 	}
-	for p := range port {
-		if _, exists := portMap[p]; !exists {
-			portMap[p] = []nat.PortBinding{}
+	for natPort := range natPorts {
+		port, err := network.ParsePort(string(natPort))
+		if err != nil {
+			return fmt.Errorf("parsing port: %w", err)
+		}
+		if _, exists := portMap[port]; !exists {
+			portMap[port] = []network.PortBinding{}
 		}
 	}
 	return nil
@@ -207,7 +240,7 @@ func parseLabel(labels map[string]string, kv string) {
 }
 
 func runContainer(ctx context.Context, opts containerOptions, forceKill <-chan struct{}) error {
-	dockerClient, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
+	dockerClient, err := client.New(client.FromEnv)
 	if err != nil {
 		return fmt.Errorf("creating docker client: %w", err)
 	}
@@ -241,12 +274,13 @@ func runContainer(ctx context.Context, opts containerOptions, forceKill <-chan s
 	}
 	hostConfig.Devices = opts.devices
 
-	networkConfig := &network.NetworkingConfig{}
-
-	platform := (*v1.Platform)(nil)
-
 	const containerName = "pr0tun"
-	response, err := dockerClient.ContainerCreate(ctx, containerConfig, hostConfig, networkConfig, platform, containerName)
+	response, err := dockerClient.ContainerCreate(ctx, client.ContainerCreateOptions{
+		Config:           containerConfig,
+		HostConfig:       hostConfig,
+		NetworkingConfig: &network.NetworkingConfig{},
+		Name:             containerName,
+	})
 	if err != nil {
 		return fmt.Errorf("creating container: %w", err)
 	}
@@ -255,7 +289,7 @@ func runContainer(ctx context.Context, opts containerOptions, forceKill <-chan s
 	}
 	containerID := response.ID
 
-	err = dockerClient.ContainerStart(ctx, containerID, container.StartOptions{})
+	_, err = dockerClient.ContainerStart(ctx, containerID, client.ContainerStartOptions{})
 	if err != nil {
 		return fmt.Errorf("starting container: %w", err)
 	}
@@ -263,7 +297,7 @@ func runContainer(ctx context.Context, opts containerOptions, forceKill <-chan s
 	fmt.Printf("Container started (id: %.12s)\n", containerID)
 
 	streamLogsErr := make(chan error, 1)
-	go func() {
+	go func() { //nolint:gosec // logs must keep streaming while the container stops after ctx is canceled
 		streamLogsErr <- streamLogs(context.Background(), dockerClient, containerID, hasTTY)
 	}()
 
@@ -317,15 +351,17 @@ func stopContainer(dockerClient *client.Client, containerID string) error {
 	stopCtx, stopCancel := context.WithTimeout(context.Background(), stopTimeout)
 	defer stopCancel()
 	timeoutSeconds := int(stopTimeout.Seconds())
-	return dockerClient.ContainerStop(stopCtx, containerID, container.StopOptions{Timeout: &timeoutSeconds})
+	_, err := dockerClient.ContainerStop(stopCtx, containerID, client.ContainerStopOptions{Timeout: &timeoutSeconds})
+	return err
 }
 
 func killContainer(dockerClient *client.Client, containerID string) error {
-	return dockerClient.ContainerKill(context.Background(), containerID, "KILL")
+	_, err := dockerClient.ContainerKill(context.Background(), containerID, client.ContainerKillOptions{Signal: "KILL"})
+	return err
 }
 
 func streamLogs(ctx context.Context, dockerClient *client.Client, containerID string, hasTTY bool) error {
-	logOptions := container.LogsOptions{
+	logOptions := client.ContainerLogsOptions{
 		ShowStdout: true,
 		ShowStderr: true,
 		Follow:     true,

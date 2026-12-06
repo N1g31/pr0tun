@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qdm12/gluetun/internal/natpmp"
-	"github.com/qdm12/gluetun/internal/provider/utils"
+	"github.com/v1kt0r-ux/pr0tun/internal/natpmp"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/utils"
 )
 
 var ErrPortForwardedChange = errors.New("external port changed")

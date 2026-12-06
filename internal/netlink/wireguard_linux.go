@@ -6,7 +6,7 @@ import (
 	"os"
 
 	"github.com/mdlayher/genetlink"
-	"github.com/qdm12/gluetun/internal/mod"
+	"github.com/v1kt0r-ux/pr0tun/internal/mod"
 )
 
 func (n *NetLink) IsWireguardSupported() (ok bool, err error) {

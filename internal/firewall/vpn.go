@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 func (c *Config) SetVPNConnection(ctx context.Context,

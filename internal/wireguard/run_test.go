@@ -8,10 +8,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/netlink"
-	"github.com/qdm12/gluetun/internal/testcapabilities"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/testcapabilities"
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 )
 

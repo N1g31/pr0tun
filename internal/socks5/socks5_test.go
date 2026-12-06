@@ -934,7 +934,7 @@ func Test_usernamePasswordSubnegotiate(t *testing.T) {
 			),
 			username:    "user",
 			password:    "pass",
-			expectedErr: "username received is not valid",
+			expectedErr: "username or password not valid",
 		},
 		"wrong_password": {
 			packet: concatBytes(
@@ -945,7 +945,7 @@ func Test_usernamePasswordSubnegotiate(t *testing.T) {
 			),
 			username:    "user",
 			password:    "pass",
-			expectedErr: "password not valid",
+			expectedErr: "username or password not valid",
 		},
 		"truncated_header": {
 			packet:      []byte{authUsernamePasswordSubNegotiation1},

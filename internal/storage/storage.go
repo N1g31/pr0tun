@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/qdm12/gluetun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 type Storage struct {
@@ -38,7 +38,7 @@ func New(logger Logger, disk bool, directoryPath, legacyFilepath string) (storag
 	// of the provider files, as defined by the configured directory path.
 	serversPath := directoryPath
 	if serversPath == "" {
-		const defaultServersPath = "/gluetun/servers/"
+		const defaultServersPath = "/pr0tun/servers/"
 		serversPath = defaultServersPath
 	}
 

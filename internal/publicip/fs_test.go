@@ -9,9 +9,9 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/qdm12/gluetun/internal/testuser"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/testuser"
 	"go.uber.org/mock/gomock"
 )
 

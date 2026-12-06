@@ -2,11 +2,12 @@ name: No trigger file paths
 on:
   push:
     branches:
-      - master
-      - "v[0-9]+.[0-9]+"
+      - "**"
     paths-ignore:
       - .github/workflows/ci.yml
+      - ci/**
       - cmd/**
+      - devrun/**
       - internal/**
       - pkg/**
       - .dockerignore
@@ -17,7 +18,9 @@ on:
   pull_request:
     paths-ignore:
       - .github/workflows/ci.yml
+      - ci/**
       - cmd/**
+      - devrun/**
       - internal/**
       - pkg/**
       - .dockerignore

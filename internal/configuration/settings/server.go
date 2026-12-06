@@ -8,10 +8,10 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/qdm12/gluetun/internal/server/middlewares/auth"
 	"github.com/qdm12/gosettings"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gotree"
+	"github.com/v1kt0r-ux/pr0tun/internal/server/middlewares/auth"
 )
 
 // ControlServer contains settings to customize the control server operation.
@@ -25,7 +25,7 @@ type ControlServer struct {
 	// AuthFilePath is the path to the file containing the authentication
 	// configuration for the middleware.
 	// It cannot be empty in the internal state and defaults to
-	// /gluetun/auth/config.toml.
+	// /pr0tun/auth/config.toml.
 	AuthFilePath string
 	// AuthDefaultRole is a JSON encoded object defining the default role
 	// that applies to all routes without a previously user-defined role assigned to.
@@ -89,7 +89,7 @@ func (c *ControlServer) overrideWith(other ControlServer) {
 func (c *ControlServer) setDefaults() {
 	c.Address = gosettings.DefaultPointer(c.Address, ":8000")
 	c.Log = gosettings.DefaultPointer(c.Log, true)
-	c.AuthFilePath = gosettings.DefaultComparable(c.AuthFilePath, "/gluetun/auth/config.toml")
+	c.AuthFilePath = gosettings.DefaultComparable(c.AuthFilePath, "/pr0tun/auth/config.toml")
 	c.AuthDefaultRole = gosettings.DefaultComparable(c.AuthDefaultRole, "{}")
 	if c.AuthDefaultRole != "{}" {
 		var role auth.Role

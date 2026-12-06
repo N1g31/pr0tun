@@ -28,7 +28,6 @@ updates:
         patterns:
           - "github.com/breml/rootcerts"
           - "github.com/fatih/color"
-          - "github.com/golang/mock"
           - "github.com/klauspost/compress"
           - "github.com/klauspost/pgzip"
           - "github.com/pelletier/go-toml/v2"
@@ -39,3 +38,11 @@ updates:
           - "github.com/stretchr/testify"
           - "github.com/ulikunitz/xz"
           - "gopkg.in/ini.v1"
+  - package-ecosystem: "gomod"
+    directory: "/ci"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "gomod"
+    directory: "/devrun"
+    schedule:
+      interval: "weekly"

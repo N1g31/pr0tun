@@ -1,4 +1,4 @@
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 ARG GO_ALPINE_VERSION=3.24
 ARG GO_VERSION=1.27
 ARG XCPUTRANSLATE_VERSION=v0.9.0
@@ -60,7 +60,7 @@ RUN GOARCH="$(xcputranslate translate -field arch -targetplatform ${TARGETPLATFO
     -X 'main.version=$VERSION' \
     -X 'main.created=$CREATED' \
     -X 'main.commit=$COMMIT' \
-    " -o entrypoint cmd/gluetun/main.go
+    " -o entrypoint cmd/pr0tun/main.go
 
 FROM alpine:${ALPINE_VERSION}
 ARG VERSION=unknown
@@ -155,7 +155,7 @@ ENV VPN_SERVICE_PROVIDER=protonvpn \
     VPN_PORT_FORWARDING_DOWN_COMMAND= \
     VPN_PORT_FORWARDING_LISTENING_PORTS=0 \
     VPN_PORT_FORWARDING_PORTS_COUNT=1 \
-    VPN_PORT_FORWARDING_STATUS_FILE="/tmp/gluetun/forwarded_port" \
+    VPN_PORT_FORWARDING_STATUS_FILE="/tmp/pr0tun/forwarded_port" \
     # PMTUD
     PMTUD_ICMP_ADDRESSES=1.1.1.1,8.8.8.8 \
     PMTUD_TCP_ADDRESSES=1.1.1.1:443,8.8.8.8:443,1.1.1.1:53,8.8.8.8:53,[2606:4700:4700::1111]:53,[2001:4860:4860::8888]:53,[2606:4700:4700::1111]:443,[2001:4860:4860::8888]:443 \
@@ -242,7 +242,7 @@ ENV VPN_SERVICE_PROVIDER=protonvpn \
     # Control server
     HTTP_CONTROL_SERVER_LOG=on \
     HTTP_CONTROL_SERVER_ADDRESS=":8000" \
-    HTTP_CONTROL_SERVER_AUTH_CONFIG_FILEPATH=/gluetun/auth/config.toml \
+    HTTP_CONTROL_SERVER_AUTH_CONFIG_FILEPATH=/pr0tun/auth/config.toml \
     HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE="{}" \
     # Server data updater
     UPDATER_PERIOD=0 \
@@ -253,13 +253,13 @@ ENV VPN_SERVICE_PROVIDER=protonvpn \
     UPDATER_PROTONVPN_PASSWORD= \
     UPDATER_PROTONVPN_TOTP_SECRET= \
     # Public IP
-    PUBLICIP_FILE="/tmp/gluetun/ip" \
+    PUBLICIP_FILE="/tmp/pr0tun/ip" \
     PUBLICIP_ENABLED=on \
     PUBLICIP_API=ipinfo,ifconfigco,ip2location,cloudflare \
     PUBLICIP_API_TOKEN= \
     # Storage
     STORAGE_SERVERS_ENABLED=on \
-    STORAGE_SERVERS_DIRECTORY_PATH=/gluetun/servers/ \
+    STORAGE_SERVERS_DIRECTORY_PATH=/pr0tun/servers/ \
     # Pprof
     PPROF_ENABLED=no \
     PPROF_BLOCK_PROFILE_RATE=0 \
@@ -270,9 +270,9 @@ ENV VPN_SERVICE_PROVIDER=protonvpn \
     TZ= \
     PUID=1000 \
     PGID=1000
-ENTRYPOINT ["/gluetun-entrypoint"]
+ENTRYPOINT ["/pr0tun-entrypoint"]
 EXPOSE 8000/tcp 8888/tcp 8388/tcp 8388/udp 1080/tcp 1080/udp
-HEALTHCHECK --interval=5s --timeout=5s --start-period=10s --retries=3 CMD /gluetun-entrypoint healthcheck
+HEALTHCHECK --interval=5s --timeout=5s --start-period=10s --retries=3 CMD /pr0tun-entrypoint healthcheck
 ARG TARGETPLATFORM
 RUN apk add --no-cache --update -l wget && \
     apk add --no-cache --update -X "https://dl-cdn.alpinelinux.org/alpine/v3.17/main" openvpn\~2.5 && \
@@ -282,5 +282,7 @@ RUN apk add --no-cache --update -l wget && \
     mv /usr/sbin/openvpn /usr/sbin/openvpn2.7 && \
     rm -rf /var/cache/apk/* /etc/openvpn/*.sh /usr/lib/openvpn/plugins/openvpn-plugin-down-root.so && \
     deluser openvpn && \
-    mkdir /gluetun
-COPY --from=build /tmp/gobuild/entrypoint /gluetun-entrypoint
+    mkdir /pr0tun && \
+    ln -s /pr0tun /gluetun && \
+    ln -s /pr0tun-entrypoint /gluetun-entrypoint
+COPY --from=build /tmp/gobuild/entrypoint /pr0tun-entrypoint

@@ -6,7 +6,7 @@ import (
 	"net/netip"
 
 	"github.com/jsimonetti/rtnetlink"
-	"github.com/qdm12/gluetun/internal/pmtud/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/constants"
 )
 
 // SrcAddr determines the appropriate source IP address to use when sending a packet to the

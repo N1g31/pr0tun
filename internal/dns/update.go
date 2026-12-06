@@ -6,7 +6,7 @@ import (
 
 	"github.com/qdm12/dns/v2/pkg/blockbuilder"
 	"github.com/qdm12/dns/v2/pkg/middlewares/filter/update"
-	"github.com/qdm12/gluetun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
 )
 
 func (l *Loop) updateFiles(ctx context.Context, settings settings.DNS) (err error) {

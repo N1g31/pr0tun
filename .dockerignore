@@ -1,8 +1,10 @@
 .devcontainer
 .git
 .github
-docker-compose.yml
+.vscode
+ci
+devrun
+metrics
 Dockerfile
 LICENSE
-README.md
-devrun
+*.md
