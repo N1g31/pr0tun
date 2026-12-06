@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
 )

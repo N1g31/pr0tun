@@ -1,10 +1,10 @@
 package protonvpn
 
 import (
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/constants/openvpn"
-	"github.com/N1g31/pr0tun/internal/models"
-	"github.com/N1g31/pr0tun/internal/provider/utils"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/openvpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/utils"
 )
 
 func (p *Provider) OpenVPNConfig(connection models.Connection,

@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
 )
 
 func newVPNHandler(ctx context.Context, looper VPNLooper,

@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"net/netip"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/models"
-	"github.com/N1g31/pr0tun/internal/netlink"
-	"github.com/N1g31/pr0tun/internal/provider"
-	"github.com/N1g31/pr0tun/internal/wireguard"
 	"github.com/qdm12/gosettings"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider"
+	"github.com/v1kt0r-ux/pr0tun/internal/wireguard"
 )
 
 // setupWireguard sets Wireguard up using the configurators and settings given.

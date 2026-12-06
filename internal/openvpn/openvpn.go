@@ -1,7 +1,7 @@
 package openvpn
 
 import (
-	"github.com/N1g31/pr0tun/internal/constants/openvpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/openvpn"
 )
 
 type Configurator struct {

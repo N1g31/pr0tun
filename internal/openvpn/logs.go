@@ -3,8 +3,8 @@ package openvpn
 import (
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/constants"
 	"github.com/fatih/color"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
 )
 
 type logLevel uint8

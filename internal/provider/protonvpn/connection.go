@@ -3,9 +3,9 @@ package protonvpn
 import (
 	"context"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/models"
-	"github.com/N1g31/pr0tun/internal/provider/utils"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/utils"
 )
 
 func (p *Provider) GetConnection(ctx context.Context, selection settings.ServerSelection, ipv6Supported bool) (

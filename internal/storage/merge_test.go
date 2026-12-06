@@ -3,9 +3,9 @@ package storage
 import (
 	"testing"
 
-	"github.com/N1g31/pr0tun/internal/constants/providers"
-	"github.com/N1g31/pr0tun/internal/models"
 	"github.com/stretchr/testify/assert"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/providers"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 	"go.uber.org/mock/gomock"
 )
 

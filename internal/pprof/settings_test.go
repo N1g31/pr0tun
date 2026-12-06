@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/httpserver"
 	"github.com/stretchr/testify/assert"
+	"github.com/v1kt0r-ux/pr0tun/internal/httpserver"
 )
 
 func Test_Settings_SetDefaults(t *testing.T) {

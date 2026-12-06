@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/statusfile"
+	"github.com/v1kt0r-ux/pr0tun/internal/statusfile"
 )
 
 func (c *Configurator) WriteConfig(lines []string) error {

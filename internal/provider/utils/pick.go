@@ -8,9 +8,9 @@ import (
 	"net/netip"
 	"sync"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/constants/vpn"
-	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/vpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 // ConnectionPicker is a struct that holds the state of the connection pool cycler.

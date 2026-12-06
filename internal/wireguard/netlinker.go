@@ -3,7 +3,7 @@ package wireguard
 import (
 	"net/netip"
 
-	"github.com/N1g31/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
 )
 
 //go:generate mockgen -destination=netlinker_mock_test.go -package wireguard . NetLinker

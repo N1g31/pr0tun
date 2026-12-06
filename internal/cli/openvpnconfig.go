@@ -7,12 +7,12 @@ import (
 	"net/netip"
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/netlink"
-	"github.com/N1g31/pr0tun/internal/openvpn/extract"
-	"github.com/N1g31/pr0tun/internal/provider"
-	"github.com/N1g31/pr0tun/internal/updater/resolver"
 	"github.com/qdm12/gosettings/reader"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/openvpn/extract"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider"
+	"github.com/v1kt0r-ux/pr0tun/internal/updater/resolver"
 )
 
 type OpenvpnConfigLogger interface {

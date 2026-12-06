@@ -3,8 +3,8 @@ package provider
 import (
 	"context"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 // Provider contains methods to read and modify the openvpn configuration to connect as a client.

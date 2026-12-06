@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/N1g31/pr0tun/internal/portforward"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/portforward"
 	"go.uber.org/mock/gomock"
 )
 

@@ -3,12 +3,12 @@ package cli
 import (
 	"fmt"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/configuration/sources/files"
-	"github.com/N1g31/pr0tun/internal/configuration/sources/secrets"
-	"github.com/N1g31/pr0tun/internal/storage"
 	"github.com/qdm12/gosettings/reader"
 	"github.com/qdm12/gosettings/reader/sources/env"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/sources/files"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/sources/secrets"
+	"github.com/v1kt0r-ux/pr0tun/internal/storage"
 )
 
 type storageSetupLogger interface {

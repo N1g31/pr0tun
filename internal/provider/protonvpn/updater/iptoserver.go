@@ -3,8 +3,8 @@ package updater
 import (
 	"net/netip"
 
-	"github.com/N1g31/pr0tun/internal/constants/vpn"
-	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/vpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 type ipToServers map[string][2]models.Server // first server is OpenVPN, second is Wireguard.

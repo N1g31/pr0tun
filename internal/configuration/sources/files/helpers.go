@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/openvpn/extract"
+	"github.com/v1kt0r-ux/pr0tun/internal/openvpn/extract"
 )
 
 // ReadFromFile reads the content of the file as a string,

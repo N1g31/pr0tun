@@ -1,6 +1,6 @@
 package custom
 
-import "github.com/N1g31/pr0tun/internal/models"
+import "github.com/v1kt0r-ux/pr0tun/internal/models"
 
 type Extractor interface {
 	Data(filepath string) (lines []string,

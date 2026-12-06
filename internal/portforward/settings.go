@@ -1,8 +1,8 @@
 package portforward
 
 import (
-	"github.com/N1g31/pr0tun/internal/portforward/service"
 	"github.com/qdm12/gosettings"
+	"github.com/v1kt0r-ux/pr0tun/internal/portforward/service"
 )
 
 type Settings struct {

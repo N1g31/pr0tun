@@ -3,7 +3,7 @@ package updater
 import (
 	"net/http"
 
-	"github.com/N1g31/pr0tun/internal/provider/common"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/common"
 )
 
 type Updater struct {

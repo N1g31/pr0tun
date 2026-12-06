@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
 )
 
 func (l *Loop) RunRestartTicker(ctx context.Context, done chan<- struct{}) {

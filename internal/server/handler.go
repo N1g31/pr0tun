@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/N1g31/pr0tun/internal/models"
-	"github.com/N1g31/pr0tun/internal/server/middlewares/auth"
-	"github.com/N1g31/pr0tun/internal/server/middlewares/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/server/middlewares/auth"
+	"github.com/v1kt0r-ux/pr0tun/internal/server/middlewares/log"
 )
 
 func newHandler(ctx context.Context, logger Logger, logging bool,

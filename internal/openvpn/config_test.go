@@ -9,10 +9,10 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/N1g31/pr0tun/internal/testcapabilities"
-	"github.com/N1g31/pr0tun/internal/testuser"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/v1kt0r-ux/pr0tun/internal/testcapabilities"
+	"github.com/v1kt0r-ux/pr0tun/internal/testuser"
 )
 
 func Test_Configurator_WriteConfig(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"context"
 	"sync"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 func New(statusApplier StatusApplier,

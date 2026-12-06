@@ -3,10 +3,10 @@ package vpn
 import (
 	"context"
 
-	"github.com/N1g31/pr0tun/internal/constants"
-	"github.com/N1g31/pr0tun/internal/constants/vpn"
-	"github.com/N1g31/pr0tun/internal/models"
 	"github.com/qdm12/log"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants/vpn"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 func (l *Loop) Run(ctx context.Context, done chan<- struct{}) {

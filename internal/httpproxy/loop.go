@@ -4,11 +4,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/constants"
-	"github.com/N1g31/pr0tun/internal/httpproxy/state"
-	"github.com/N1g31/pr0tun/internal/loopstate"
-	"github.com/N1g31/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/httpproxy/state"
+	"github.com/v1kt0r-ux/pr0tun/internal/loopstate"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
 )
 
 type Loop struct {

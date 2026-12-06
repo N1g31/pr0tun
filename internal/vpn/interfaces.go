@@ -5,14 +5,14 @@ import (
 	"net/netip"
 	"os/exec"
 
-	"github.com/N1g31/pr0tun/internal/command"
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/models"
-	"github.com/N1g31/pr0tun/internal/netlink"
-	"github.com/N1g31/pr0tun/internal/pmtud/tcp"
-	portforward "github.com/N1g31/pr0tun/internal/portforward"
-	"github.com/N1g31/pr0tun/internal/provider"
-	"github.com/N1g31/pr0tun/internal/provider/utils"
+	"github.com/v1kt0r-ux/pr0tun/internal/command"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/models"
+	"github.com/v1kt0r-ux/pr0tun/internal/netlink"
+	"github.com/v1kt0r-ux/pr0tun/internal/pmtud/tcp"
+	portforward "github.com/v1kt0r-ux/pr0tun/internal/portforward"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider"
+	"github.com/v1kt0r-ux/pr0tun/internal/provider/utils"
 )
 
 type Firewall interface {

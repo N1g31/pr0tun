@@ -4,8 +4,8 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/N1g31/pr0tun/internal/configuration/settings"
-	"github.com/N1g31/pr0tun/internal/constants"
+	"github.com/v1kt0r-ux/pr0tun/internal/configuration/settings"
+	"github.com/v1kt0r-ux/pr0tun/internal/constants"
 )
 
 func (s *State) GetSettings() (settings settings.HTTPProxy) {

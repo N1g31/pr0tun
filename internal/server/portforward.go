@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/N1g31/pr0tun/internal/portforward"
+	"github.com/v1kt0r-ux/pr0tun/internal/portforward"
 )
 
 func newPortForwardHandler(ctx context.Context,
